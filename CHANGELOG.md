@@ -7,6 +7,24 @@ support; `0.1.2` added the latest-DSH preview and fixed wallpaper UI/layering;
 Earlier development rounds used temporary internal version numbers for evidence
 packaging; they are folded into the `0.1.0` entry.
 
+## [0.2.5] — release candidate (not published)
+
+`0.2.5` is a bug-fix release candidate for the online wallpaper studio. It is not published yet; `0.2.4` remains current.
+
+### Fixed
+
+- **Random / Refresh rotation.** Wikimedia caches an identical
+  `generator=random` request URL, so repeated clicks returned the same batch.
+  Random requests now carry a per-request cache buster; the acceptance probe
+  records two distinct random request URLs.
+- **Unusable result cards.** Results with no reusable licence/attribution and
+  result thumbnails that fail to load are filtered out instead of rendering as
+  dead image cards; the ready count reflects only usable results.
+- **HD display.** Wikimedia results use the API-resized 1280px rendition rather
+  than hotlink-rate-limited originals. Direct results fall back to the provider thumbnail with an explicit error when the original cannot load.
+- The `0.2.4 → 0.2.5` Web update is accepted through the running Host's plugin
+  manager.
+
 ## [0.2.4] — 2026-12-13
 
 `0.2.4` is a client/Host compatibility release. It adds exact-certified DSH

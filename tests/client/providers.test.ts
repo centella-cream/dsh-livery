@@ -287,7 +287,7 @@ describe('Wikimedia Commons provider', () => {
         url: 'https://creativecommons.org/licenses/by-sa/4.0',
       },
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Quiet_sea.jpg',
-      fullUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Quiet_sea.jpg',
+      fullUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Quiet_sea.jpg/1280px-Quiet_sea.jpg',
       thumbUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Quiet_sea.jpg/1280px-Quiet_sea.jpg',
       width: 4000,
       height: 3000,
@@ -448,17 +448,29 @@ describe('Wikimedia Commons provider', () => {
     expectImageUrlsAllowlisted(outcome.results)
   })
 
-  it('serves a random namespace-6 gallery when no query is given', async () => {
+  it('serves a cache-busted random namespace-6 gallery when no query is given', async () => {
     const calls = stubHosts({ 'commons.wikimedia.org': () => wikimediaPage() })
-    const outcome = await wikimedia().fetchPage(pageRequest())
-    if (!('results' in outcome)) throw new Error('expected results')
-    expect(outcome.results).toHaveLength(1)
-    const params = calls[0]!.url.searchParams
-    expect(params.get('generator')).toBe('random')
-    expect(params.get('grnnamespace')).toBe('6')
-    expect(params.get('grnlimit')).toBe('12')
-    expect(params.get('gsrsearch')).toBeNull()
-    expect(params.get('origin')).toBe('*')
+    const now = vi.spyOn(Date, 'now').mockReturnValueOnce(1).mockReturnValueOnce(2)
+    try {
+      const first = await wikimedia().fetchPage(pageRequest())
+      const second = await wikimedia().fetchPage(pageRequest())
+      if (!('results' in first) || !('results' in second)) throw new Error('expected results')
+      expect(first.results).toHaveLength(1)
+      expect(second.results).toHaveLength(1)
+    } finally {
+      now.mockRestore()
+    }
+    expect(calls).toHaveLength(2)
+    for (const call of calls) {
+      const params = call.url.searchParams
+      expect(params.get('generator')).toBe('random')
+      expect(params.get('grnnamespace')).toBe('6')
+      expect(params.get('grnlimit')).toBe('12')
+      expect(params.get('gsrsearch')).toBeNull()
+      expect(params.get('origin')).toBe('*')
+    }
+    expect(calls[0]!.url.searchParams.get('_')).toBe('1')
+    expect(calls[1]!.url.searchParams.get('_')).toBe('2')
   })
 
   it('maps MediaWiki JSON errors and HTTP failures to typed failures', async () => {

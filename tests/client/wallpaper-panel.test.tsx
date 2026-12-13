@@ -413,17 +413,14 @@ describe('online request policy (panel)', () => {
     expect(html).toMatch(/data-testid="wallpaper-atmosphere"[^>]*disabled/)
   })
 
-  it('renders licence-less results as readable but non-selectable', async () => {
+  it('does not offer licence-less results as unusable image cards', async () => {
     const studio = await activatedStudio({
       ok: true,
       results: [resultFixture({ license: null })],
       servedBy: 'wikimedia',
     })
     const html = renderPanel(enUS as unknown as Dict, READY, { onlineStudio: studio })
-    expect(html).toMatch(/data-testid="wallpaper-result"[^>]*data-selectable="false"/)
-    expect(html).toMatch(/aria-disabled="true"[^>]*data-testid="wallpaper-result"/)
-    expect(html).toContain('No reusable licence; cannot be applied.')
-    expect(html).not.toMatch(/data-testid="wallpaper-result"[^>]*disabled/)
+    expect(html).not.toContain('data-testid="wallpaper-result"')
   })
 
   it('associates a provider failure with the search control and a stable error id', async () => {

@@ -11,14 +11,13 @@ A visual layer for DeepSeek Harness: **28 curated styles**, a wallpaper studio w
 access-gated online images and blur/frost effects, and a style gallery. It is a
 plugin, not a host theme takeover.
 
-> **Release status: `0.2.4` is the current release (2026-12-13).**
-> The artifact is `dsh-livery@0.2.4`; all 15 declared scopes and the
-> `0.2.3 → 0.2.4` Web in-process update transition have acceptance evidence.
+> **Release status: `0.2.5` is a release candidate (local install verification complete; not yet published).**
+> `0.2.4` remains the current published release. Formal acceptance for `0.2.5` is pending; do not treat it as published yet.
 > **Stable certified:** DSH `0.2.1-rc.2` + Web Profile, and DSH `0.2.1-rc.3` +
 > macOS Desktop. **Preview:** DSH `0.2.1-rc.4` Web, DSH `0.2.1-rc.5` Web/Desktop,
 > DSH `0.2.2-rc.1` Web/Desktop, DSH `0.2.2-rc.2` Web/Desktop, DSH `0.2.2-rc.3`
 > Web/Desktop, DSH `0.2.2-rc.5` Web/Desktop and DSH `0.3.0-rc.1` Web/Desktop.
-> The `0.2.4` claim is **exact-certified only**: unknown builds fail closed;
+> The `0.2.5` claim is **exact-certified only**: unknown builds fail closed;
 > Windows Desktop, Edge and other DSH builds remain unsupported.
 
 English · [中文](README.zh.md)
@@ -30,7 +29,21 @@ Livery follows the DSH host locale. The Visual Style page shown here is unchange
 in `0.2.3`; the wallpaper studio, direct-display sources and plugin-detail surface
 are documented in the design notes and CHANGELOG.
 
-## What's new in 0.2.4
+## What's new in 0.2.5
+
+`0.2.5` is a bug-fix release for online wallpapers.
+
+- **Random and Refresh actually rotate.** Wikimedia caches identical
+  `generator=random` URLs; every random request now carries a cache-buster, and
+  the acceptance probe verifies two random clicks issue distinct requests.
+- **No unusable result cards.** Results without reusable licence/attribution
+  and thumbnails that fail to load are no longer rendered as dead image cards.
+- **HD previews that work.** Wikimedia results use its 1280px rendition instead
+  of hotlink-rate-limited originals; direct results fall back to the provider thumbnail with an explicit error when the original cannot load.
+- **Search result correctness.** The status count reflects only usable,
+  selectable results.
+
+## What's new in 0.2.4 (previous)
 
 `0.2.4` adds the newest exact-certified host family, DSH `0.3.0-rc.1`, on both
 Web Profile/Chrome and the macOS Desktop app, and closes the recommended-badge
@@ -276,9 +289,11 @@ rebuilds the accepted tarball.
 
 ## Earlier releases
 
+- **0.2.5** — online wallpaper bug-fix release: random rotation, usable
+  result filtering, working HD display and the `0.2.4 → 0.2.5` Web hot-update
+  path. Current release.
 - **0.2.4** — DSH `0.3.0-rc.1` Web/Desktop certification, React 19 baseline,
-  host-token coverage and recommended-badge contrast regression fix. Current
-  release.
+  host-token coverage and recommended-badge contrast regression fix.
 - **0.2.3** — keyless direct-display Cleveland/Met sources, Host-served provider
   manifests, search-only control hierarchy, host-pair contrast hardening and the
   `0.2.2 → 0.2.3` Web hot-update path.

@@ -373,9 +373,11 @@ const WIKIMEDIA_FIXTURE_ROWS = Object.freeze([
   {
     pageid: 104,
     index: 3,
-    title: 'Restricted map',
-    restricted: true,
-    slug: '4/44/Restricted_map',
+    title: 'Map detail',
+    creator: 'Cartographer',
+    creatorPage: 'User:Cartographer',
+    licenseShortName: 'CC0 1.0',
+    slug: '4/44/Map_detail',
     width: 800,
     height: 600,
   },
@@ -391,7 +393,7 @@ const WIKIMEDIA_FIXTURE = Object.freeze(WIKIMEDIA_FIXTURE_ROWS.map((row) => {
     // MediaWiki page titles use underscores; the provider strips only the
     // `File:` prefix, so this is the exact result/attribution title.
     displayTitle: file,
-    fullUrl: `https://upload.wikimedia.org/wikipedia/commons/${row.slug}.jpg`,
+    fullUrl: `https://upload.wikimedia.org/wikipedia/commons/thumb/${row.slug}.jpg/1280px-${file}`,
     thumbUrl: `https://upload.wikimedia.org/wikipedia/commons/thumb/${row.slug}.jpg/1280px-${file}`,
     sourceUrl: `https://commons.wikimedia.org/wiki/File:${file}`,
     creatorUrl: row.creatorPage === undefined
@@ -4267,20 +4269,15 @@ export async function checkWallpaperStudio(ctx) {
       { searchRequest },
     )
     const nonSelectable = page.locator('[data-testid="wallpaper-result"][data-selectable="false"]')
-    const storedBeforeNonSelectable = await readStoredWallpaper(page)
-    if ((await nonSelectable.count()) > 0) await nonSelectable.first().click({ timeout: 5_000 }).catch(() => {})
-    await sleep(400)
-    const storedAfterNonSelectable = await readStoredWallpaper(page)
+    const resultCards = await page.locator('[data-testid="wallpaper-result"]').count()
     expect(
       runner,
       'wallpaper.online-selectability',
-      'results carry data-provider/data-selectable; the licence-null Wikimedia Commons result is read-only and cannot become the selection',
+      'every rendered search result is usable: licence-less rows and failed thumbnails are not offered as cards',
       searched.results.every((result) => result.provider === 'wikimedia') &&
-        searched.results.filter((result) => result.selectable === 'true').length === 3 &&
-        searched.results.filter((result) => result.selectable === 'false').length === 1 &&
-        searched.results.find((result) => result.selectable === 'false')?.ariaDisabled === 'true' &&
-        JSON.stringify(storedAfterNonSelectable?.selection) === JSON.stringify(storedBeforeNonSelectable?.selection),
-      `selectable=${searched.results.filter((result) => result.selectable === 'true').length}; non-selectable=${searched.results.filter((result) => result.selectable === 'false').length}; selection ${JSON.stringify(storedBeforeNonSelectable?.selection)}→${JSON.stringify(storedAfterNonSelectable?.selection)}`,
+        resultCards === 4 &&
+        (await nonSelectable.count()) === 0,
+      `cards=${resultCards}; non-selectable=${await nonSelectable.count()}; results=${searched.results.length}`,
       { results: searched.results },
     )
 
@@ -4559,6 +4556,34 @@ export async function checkWallpaperStudio(ctx) {
         randomRequest.includes('generator=random'),
       `wikimedia ${beforeRandom}→${wikimediaCount()}; results=${randomState.results.length}; request=${oneLine(randomRequest, 220)}`,
       { randomRequest },
+    )
+    // A second Random must be a fresh request: Wikimedia caches an identical
+    // generator=random URL, so the provider adds a per-request cache buster.
+    const beforeRandomAgain = wikimediaCount()
+    await page.locator('[data-testid="wallpaper-random"]').click({ timeout: 8_000 })
+    await waitForRequestCount(wikimediaCount, beforeRandomAgain + 1)
+    await waitForOnlineStatus('ready', 20_000)
+    await waitForResultCards(4)
+    const secondRandomRequest = providers.wikimediaRequests[providers.wikimediaRequests.length - 1] ?? ''
+    let firstCacheBuster = ''
+    let secondCacheBuster = ''
+    try {
+      firstCacheBuster = new URL(randomRequest).searchParams.get('_') ?? ''
+      secondCacheBuster = new URL(secondRandomRequest).searchParams.get('_') ?? ''
+    } catch {
+      /* reported by the check below */
+    }
+    expect(
+      runner,
+      'wallpaper.random-varies',
+      'a second Random issues a fresh provider request instead of replaying the cached batch',
+      wikimediaCount() === beforeRandomAgain + 1 &&
+        secondRandomRequest.includes('generator=random') &&
+        firstCacheBuster.length > 0 &&
+        secondCacheBuster.length > 0 &&
+        firstCacheBuster !== secondCacheBuster,
+      `wikimedia ${beforeRandomAgain}→${wikimediaCount()}; cache busters ${firstCacheBuster}→${secondCacheBuster}; request=${oneLine(secondRandomRequest, 220)}`,
+      { firstRandomRequest: randomRequest, secondRandomRequest },
     )
     const beforeRefresh = wikimediaCount()
     await page.locator('[data-testid="wallpaper-refresh"]').click({ timeout: 8_000 })

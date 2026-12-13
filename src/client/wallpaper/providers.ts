@@ -563,6 +563,10 @@ function wikimediaRandomUrl(pageSize: number): string {
     generator: 'random',
     grnnamespace: '6',
     grnlimit: String(pageSize),
+    // Wikimedia's API/CDN caches a parameterless random request, so every
+    // `generator=random` call within the cache window returns the same batch.
+    // A per-request cache buster makes Random and Refresh actually rotate.
+    _: String(Date.now()),
   })
   return `${WIKIMEDIA_API_BASE}?${params.toString()}`
 }
@@ -628,12 +632,17 @@ function mapWikimediaPage(raw: unknown): WallpaperProviderResult | undefined {
   if (typeof info.mime !== 'string' || !WIKIMEDIA_RASTER_MIMES.includes(info.mime.toLowerCase())) {
     return undefined
   }
-  const fullUrl = safeHttpsUrl(info.url)
-  if (fullUrl === undefined || !isAllowedImageUrl(fullUrl, WIKIMEDIA_IMAGE_POLICY)) return undefined
+  const originalUrl = safeHttpsUrl(info.url)
+  if (originalUrl !== undefined && !isAllowedImageUrl(originalUrl, WIKIMEDIA_IMAGE_POLICY)) return undefined
   const verifiedThumb = safeHttpsUrl(info.thumburl)
   const thumbUrl = verifiedThumb !== undefined && isAllowedImageUrl(verifiedThumb, WIKIMEDIA_IMAGE_POLICY)
     ? verifiedThumb
-    : fullUrl
+    : originalUrl
+  // The API already asks for a 1280px rendition. Use that rendition for the
+  // cached full-size fetch too: Wikimedia rate-limits/hotlink-blocks many
+  // original files, which made selected HD wallpapers fail after being offered.
+  const fullUrl = thumbUrl
+  if (fullUrl === undefined || !isAllowedImageUrl(fullUrl, WIKIMEDIA_IMAGE_POLICY)) return undefined
   const titleValue = page.title
   const rawTitle = typeof titleValue === 'string' ? titleValue : ''
   const displayTitle = displayText(rawTitle.replace(/^File:/iu, ''), MAX_TITLE_CHARS) ?? 'Untitled'
@@ -659,7 +668,7 @@ function mapWikimediaPage(raw: unknown): WallpaperProviderResult | undefined {
     license,
     sourceUrl,
     fullUrl,
-    thumbUrl,
+    thumbUrl: fullUrl,
     ...(width === undefined ? {} : { width }),
     ...(height === undefined ? {} : { height }),
   }

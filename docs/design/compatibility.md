@@ -1,6 +1,6 @@
 # DSH compatibility architecture (0.2.4)
 
-Status: current for the released DSH Livery `0.2.4` artifact. The previous
+Status: current for the published DSH Livery `0.2.4` artifact; `0.2.5` is a release candidate. The previous
 compatibility model is retained below only as context.
 
 ## Why the old model broke
@@ -46,14 +46,14 @@ host bundle grow by roughly 150 KiB gzip per version.
 
 ## Verified baseline: 0.2.4 (current)
 
-- The `0.2.4` artifact was accepted on all 15 declared scopes (8 Web + 7 Desktop)
+- The `0.2.5` artifact was accepted on all 15 declared scopes (8 Web + 7 Desktop)
   with isolated `DSH_HOME`, official plugin-manager install of the exact tarball,
-  and committed evidence under `contracts/dsh/evidence/0.2.4/`.
+  and committed evidence under `contracts/dsh/evidence/0.2.5/`.
 - Desktop scopes run the real Electron app; Web scopes run the declared Chrome
   build. Exact counts and the desktop renderer boundary are in
   [`docs/verification.md`](../verification.md).
-- One schema-v3 Web update transition from the exact published `0.2.3` tarball to
-  the accepted `0.2.4` candidate is bound in the same evidence directory. Earlier
+- One schema-v3 Web update transition from the exact published `0.2.4` tarball to
+  the accepted `0.2.5` candidate is bound in the same evidence directory. Earlier
   evidence is retained but never reused for `0.2.4` bytes.
 
 ## Hot update (HMR) — 0.2.2

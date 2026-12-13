@@ -1,7 +1,6 @@
 # Multi-version policy
 
-**Status (0.2.4):** current policy for the released DSH Livery `0.2.4`
-artifact. The previous baselines are `dsh-livery@0.2.3` and `0.2.1`. This page replaces the earlier compatibility-range/compat-mode proposal, which
+**Status:** current policy for published DSH Livery `0.2.4`; `0.2.5` is a release candidate. Current baseline is `0.2.4`. The previous baselines are `dsh-livery@0.2.3` and `0.2.1`. This page replaces the earlier compatibility-range/compat-mode proposal, which
 was removed and is archived under
 [`docs/archive/`](https://github.com/centella-cream/dsh-livery/tree/main/docs/archive).
 
@@ -10,7 +9,7 @@ was removed and is archived under
 The plugin ships exactly one adapter per formally certified DSH build; the
 current matrix declares **nine** host adapters (`0.2.1-rc.2` through
 `0.3.0-rc.1`). The exact builds and their acceptance evidence are in
-`contracts/dsh/support-matrix.json`. `0.2.4` adds the 0.3.0-rc.1 family and drops
+`contracts/dsh/support-matrix.json`. `0.2.5` keeps the 0.3.0-rc.1 family and drops
 none, so every previously declared host stays exact-certified. `engines.dsh` is the reviewed installability range:
 
 ```text

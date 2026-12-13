@@ -1,23 +1,22 @@
 # Documentation
 
-**`0.2.4` is the current release (`dsh-livery@0.2.4`).** The authoritative
+**`0.2.5` is a release candidate (not yet published); `0.2.4` is the current published release.** The authoritative
 support policy is `contracts/dsh/support-matrix.json`; the exact accepted artifact
-and probe evidence are recorded in `contracts/dsh/evidence/0.2.4/` and
+and probe evidence are recorded in `contracts/dsh/evidence/0.2.5/` and
 `docs/verification.md`.
 
-`0.2.4` adds exact-certified DSH `0.3.0-rc.1` support on Web Profile/Chrome and
-the macOS Desktop app, keeps every previous 0.2.x scope, and fixes the
-recommended-question badge contrast regression for palettes where the accent and
-info colours coincide. It declares 15 scopes (8 Web + 7 Desktop).
+`0.2.5` is a bug-fix release candidate for online wallpapers: random/refresh rotation,
+usable-result filtering and working HD display. It keeps the same 15 scopes
+(8 Web + 7 Desktop) and the `0.2.4 → 0.2.5` Web update transition.
 
-## Livery 0.2.4 acceptance scope
+## Livery 0.2.5 candidate scope
 
-This table records the DSH host builds against which the **`0.2.4` artifact** was
+This table records the DSH host builds against which the **`0.2.5` artifact** was
 accepted against the formal support policy (see
 `contracts/dsh/support-matrix.json` and [multi-version policy](design/multi-version.md)
 for stable vs preview rules).
 
-| Host | Scope | Status (Livery `0.2.4`) |
+| Host | Scope | Status (Livery `0.2.5`) |
 |---|---|---|
 | DSH `0.2.1-rc.2` | Web Profile, Chrome 156.0.8078.48, Node 22.23.1 | Stable certified (npm `latest`); Web accepted |
 | DSH `0.2.1-rc.3` | Desktop app, macOS, Electron 44.7.0 / Node 24.21.0, Chromium 152.0.7977.130 | Stable certified renderer surface (GitHub-tagged); Desktop accepted |
@@ -29,10 +28,7 @@ for stable vs preview rules).
 | DSH `0.2.2-rc.5` | Web + Desktop macOS, Chrome 156.0.8078.48 / Electron 44.7.0 / Node 22.23.1 / 24.21.0 / Chromium 152.0.7977.130 | Preview (npm `latest`); Web + Desktop accepted |
 | DSH `0.3.0-rc.1` | Web + Desktop macOS, Chrome 156.0.8078.48 / Electron 44.11.5 / Node 22.23.1 / 24.22.3 / Chromium 152.0.7977.169 | Preview (npm `next`, GitHub prerelease); Web + Desktop accepted |
 
-These are nine host adapters and 15 scopes (8 Web + 7 Desktop). `0.2.4` adds the
-0.3.0-rc.1 family and keeps all previous exact declarations, plus one accepted
-`0.2.3 → 0.2.4` Web update transition. DSH Desktop Windows, Web Edge and any
-other DSH build are not supported.
+These are nine host adapters and 15 scopes (8 Web + 7 Desktop).
 ## Current documents
 
 - **[Verification](verification.md)** — release scope, exact artifact binding,
@@ -48,7 +44,7 @@ other DSH build are not supported.
   vs next-preview rules, how to add a DSH release without dropping older ones.
 - **[Style system](design/style-system.md)** — the 28 styles across palette,
   typography, shape, material and type scale.
-- **[Host contrast audit](design/host-contrast-audit.md)** — host-component token pairs checked against the stock host, with the badge/send/error regressions fixed for 0.3.0 and 0.2.4.
+- **[Host contrast audit](design/host-contrast-audit.md)** — host-component token pairs checked against the stock host, with the badge/send/error regressions fixed for 0.3.0 and the 0.2.4/0.2.5 line.
 - **[Style gallery and GUI recipes](design/style-gallery.md)** — compact catalog,
   style-DNA labels and the terminal/brutal/pill/editorial surface recipes.
 - **[Design references](research/design-references.md)** — palette attributions
@@ -67,6 +63,7 @@ other DSH build are not supported.
   Slot proof covers 6 of 8 hosts: `0.2.1-rc.2` (Web) is covered by the runtime
   detail check; `0.2.1-rc.3` (Desktop) has no runtime detail check, so it is a
   documented per-scope limitation, not a passed claim.
+- **[0.2.5 plan](design/0.2.5-plan.md)** — online wallpaper random rotation, usable-result filtering, HD fallback and the 0.2.4 → 0.2.5 update path.
 - **[0.2.4 plan](design/0.2.4-plan.md)** — DSH 0.3.0-rc.1 adapter, React 19 baseline, host-token inheritance and recommended-badge regression fix.
 - **[0.2.3 plan](design/0.2.3-plan.md)** — shipped 0.2.3 release notes for two keyless direct wallpaper
   sources (Cleveland + Met), data-driven provider manifests with **no client

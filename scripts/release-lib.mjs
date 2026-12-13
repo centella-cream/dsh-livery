@@ -172,6 +172,7 @@ export const REQUIRED_WEB_CHECKS = Object.freeze([
   'merged.preset-style-roundtrip',
   'merged.preset-v2-attribution',
   'wallpaper.online-auto-random',
+  'wallpaper.random-varies',
   'wallpaper.online-first-batch',
   'wallpaper.provider-selector',
   'wallpaper.provider-served-by',

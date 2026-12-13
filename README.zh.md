@@ -10,12 +10,12 @@
 DeepSeek Harness 的视觉层插件：**28 套精选风格**、带访问门禁的在线图片与虚化/磨砂效果的壁纸
 工作室，以及视觉风格画廊。它以插件形式提供视觉层，**不接管宿主主题**。
 
-> **发布状态：`0.2.4` 是当前版本（2026-12-13）。**
-> 制品为 `dsh-livery@0.2.4`；15 个声明 scope 与 `0.2.3 → 0.2.4` Web 进程内更新转换均已绑定验收证据。
+> **发布状态：`0.2.5` 是发布候选（本地安装验证完成，尚未发布）。**
+> `0.2.4` 仍是当前已发布版本。`0.2.5` 的正式验收尚未完成，请勿当作已发布版本。
 > **稳定认证：** DSH `0.2.1-rc.2` + Web Profile，DSH `0.2.1-rc.3` + macOS Desktop。
 > **预览：** DSH `0.2.1-rc.4` Web、DSH `0.2.1-rc.5` Web/Desktop、DSH `0.2.2-rc.1`
 > Web/Desktop、DSH `0.2.2-rc.2` Web/Desktop、DSH `0.2.2-rc.3` Web/Desktop、DSH `0.2.2-rc.5`
-> Web/Desktop、DSH `0.3.0-rc.1` Web/Desktop。`0.2.4` 只接受 exact-certified 宿主：
+> Web/Desktop、DSH `0.3.0-rc.1` Web/Desktop。`0.2.5` 只接受 exact-certified 宿主：
 > 未知构建整体 fail closed；Windows Desktop、Edge 和其他 DSH 构建不在支持范围内。
 
 [English](README.md) · 中文
@@ -24,7 +24,16 @@ DeepSeek Harness 的视觉层插件：**28 套精选风格**、带访问门禁�
 
 截图为中文界面；英文 README 使用英文界面。Livery 跟随 DSH 宿主语言。这里的视觉风格页在 `0.2.3` 中未改变；新的壁纸工作室与插件详情面见设计文档和 CHANGELOG。
 
-## 0.2.4 更新
+## 0.2.5 更新
+
+`0.2.5` 是在线壁纸的修复版本。
+
+- **随机/换一批真正轮换。** Wikimedia 会缓存相同 `generator=random` URL；现在每次随机请求带缓存破坏参数，验收探针会验证连续两次随机请求不同。
+- **不再显示不可用图片卡片。** 没有可复用许可/归属的结果、缩略图加载失败的结果不再作为死卡片显示。
+- **高清显示修复。** Wikimedia 使用 API 的 1280px 渲染图而不是会被热链限流的原图；直连结果会先尝试原图，失败时回退到缩略图并显示明确错误。
+- **搜索结果状态准确。** 状态数量只统计可用、可选择的结果。
+
+## 0.2.4 更新（上一版）
 
 `0.2.4` 增加最新的 exact-certified 宿主系列 DSH `0.3.0-rc.1`（Web Profile/Chrome 与 macOS Desktop app），并修复“推荐”徽标在 accent 与 info 颜色重合时的文字/背景同色回归。
 
@@ -192,7 +201,8 @@ Web 更新验收：无页面重载、观察到 stale startup frame、catalog 重
 
 ## 早期版本
 
-- **0.2.4** — DSH `0.3.0-rc.1` Web/Desktop 认证、React 19 基线、宿主 token 覆盖与“推荐”徽标对比度回归修复。当前版本。
+- **0.2.5** — 在线壁纸修复：随机轮换、不可用结果过滤、高清显示修复与 `0.2.4 → 0.2.5` Web 热更新路径。当前版本。
+- **0.2.4** — DSH `0.3.0-rc.1` Web/Desktop 认证、React 19 基线、宿主 token 覆盖与“推荐”徽标对比度回归修复。
 - **0.2.3** — 免密钥直连 Cleveland/Met 图源、Host 提供的 provider manifest、仅搜索控件层级、
   宿主 token 对对比度加固与 `0.2.2 → 0.2.3` Web 热更新路径。
 - **0.2.2** — 壁纸工作室（8 精选 + 16 Classic、Follow style、Wikimedia Commons）、

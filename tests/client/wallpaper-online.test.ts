@@ -355,7 +355,7 @@ describe('online studio — real provider transport (no network)', () => {
       expect(snapshot.status).toBe('ready')
       expect(snapshot.servedBy).toBe('wikimedia')
       expect(snapshot.results).toHaveLength(1)
-      expect(snapshot.results[0]?.fullUrl).toBe('https://upload.wikimedia.org/sea.jpg')
+      expect(snapshot.results[0]?.fullUrl).toBe('https://upload.wikimedia.org/sea-thumb.jpg')
       expect(calls).toHaveLength(1)
       expect(calls[0]).toContain('commons.wikimedia.org')
     } finally {

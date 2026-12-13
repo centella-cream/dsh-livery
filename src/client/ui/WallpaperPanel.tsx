@@ -1,5 +1,5 @@
-/** One online result thumbnail; a failed remote image falls back to the skeleton. */
-function ResultThumbnail({ src }: { readonly src: string }): JSX.Element {
+/** One online result thumbnail; a failed remote image is removed from the grid. */
+function ResultThumbnail({ src, onBroken }: { readonly src: string; readonly onBroken: () => void }): JSX.Element {
   const [failed, setFailed] = useState(false)
   return (
     <span className={THUMB}>
@@ -15,9 +15,15 @@ function ResultThumbnail({ src }: { readonly src: string }): JSX.Element {
           referrerPolicy="no-referrer"
           onLoad={(event) => {
             const image = event.currentTarget
-            if (image.naturalWidth * image.naturalHeight > 40_000_000) setFailed(true)
+            if (image.naturalWidth * image.naturalHeight > 40_000_000) {
+              setFailed(true)
+              onBroken()
+            }
           }}
-          onError={() => setFailed(true)}
+          onError={() => {
+            setFailed(true)
+            onBroken()
+          }}
         />
       )}
     </span>
@@ -332,14 +338,21 @@ export function WallpaperPanel({ t, snapshot, runtime, onlineStudio: injectedStu
   const recentRef = useRef(recent)
   recentRef.current = recent
   const [cachedUrls, setCachedUrls] = useState<Record<string, string>>({})
-  const resultPageCount = Math.max(1, Math.ceil(online.results.length / RESULT_PAGE_SIZE))
+  const [brokenThumbs, setBrokenThumbs] = useState<ReadonlySet<string>>(new Set())
+  const resultKey = (result: WallpaperProviderResult): string => `${result.providerId}:${result.id}`
+  const visibleResults = online.results.filter(result => result.license !== null && !brokenThumbs.has(resultKey(result)))
+  const resultPageCount = Math.max(1, Math.ceil(visibleResults.length / RESULT_PAGE_SIZE))
   const safeResultPage = Math.min(resultPage, resultPageCount - 1)
-  const boundedResults = online.results.slice(
+  const boundedResults = visibleResults.slice(
     safeResultPage * RESULT_PAGE_SIZE,
     (safeResultPage + 1) * RESULT_PAGE_SIZE,
   )
-  useEffect(() => { setResultPage(0); setActiveResult(0) }, [online.results])
+  useEffect(() => { setResultPage(0); setActiveResult(0); setBrokenThumbs(new Set()) }, [online.results])
   useEffect(() => { setActiveResult(0) }, [safeResultPage])
+  const markBrokenResult = (result: WallpaperProviderResult): void => {
+    const key = resultKey(result)
+    setBrokenThumbs(previous => previous.has(key) ? previous : new Set([...previous, key]))
+  }
 
   const objectUrlsRef = useRef<Map<string, string>>(new Map())
   const pendingUploadDeletes = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map())
@@ -959,7 +972,7 @@ export function WallpaperPanel({ t, snapshot, runtime, onlineStudio: injectedStu
     : online.status === 'loading'
       ? t('wallpaper.status.loading')
       : online.status === 'ready'
-        ? t('wallpaper.status.ready', { count: online.results.length })
+        ? t('wallpaper.status.ready', { count: visibleResults.length })
         : online.status === 'empty'
           ? t('wallpaper.status.empty')
           : t('wallpaper.status.failed')
@@ -1433,7 +1446,7 @@ export function WallpaperPanel({ t, snapshot, runtime, onlineStudio: injectedStu
                   </div>
                 </div>
               )}
-              {online.results.length > 0 && (
+              {boundedResults.length > 0 && (
                 <div
                   className={GRID}
                   role="listbox"
@@ -1445,40 +1458,32 @@ export function WallpaperPanel({ t, snapshot, runtime, onlineStudio: injectedStu
                     if (next !== index && buttons[next] !== undefined) { event.preventDefault(); setActiveResult(next); buttons[next]!.focus() }
                   }}
                 >
-                  {boundedResults.map((result, index) => {
-                    const selectable = result.license !== null
-                    return (
-                      <button
-                        key={`${result.providerId}:${result.id}`}
-                        type="button"
-                        className={CARD}
-                        role="option"
-                        tabIndex={index === activeResult ? 0 : -1}
-                        aria-selected={selectedRemote === result.fullUrl}
-                        aria-disabled={!selectable}
-                        data-testid="wallpaper-result"
-                        data-provider={result.providerId}
-                        data-wallpaper-url={result.fullUrl}
-                        data-selectable={selectable ? 'true' : 'false'}
-                        aria-label={t('wallpaper.attribution', {
-                          title: result.title,
-                          creator: result.creator ?? t('wallpaper.attributionUnknown'),
-                          license: result.license?.name ?? t('wallpaper.licenseUnknown'),
-                          source: providerDisplayName(result.providerId, snapshot.locale) ?? result.providerId,
-                        })}
-                        onFocus={() => setActiveResult(index)}
-                        onClick={() => selectResult(result)}
-                      >
-                        <ResultThumbnail src={result.thumbUrl} />
-                        <span className="livery-card__body">
-                          <span className={NAME}>{result.title}</span>
-                        </span>
-                        {!selectable && (
-                          <span className="livery-ui-card__hint">{t('wallpaper.unselectable')}</span>
-                        )}
-                      </button>
-                    )
-                  })}
+                  {boundedResults.map((result, index) => (
+                    <button
+                      key={resultKey(result)}
+                      type="button"
+                      className={CARD}
+                      role="option"
+                      tabIndex={index === activeResult ? 0 : -1}
+                      aria-selected={selectedRemote === result.fullUrl}
+                      data-testid="wallpaper-result"
+                      data-provider={result.providerId}
+                      data-wallpaper-url={result.fullUrl}
+                      aria-label={t('wallpaper.attribution', {
+                        title: result.title,
+                        creator: result.creator ?? t('wallpaper.attributionUnknown'),
+                        license: result.license?.name ?? t('wallpaper.licenseUnknown'),
+                        source: providerDisplayName(result.providerId, snapshot.locale) ?? result.providerId,
+                      })}
+                      onFocus={() => setActiveResult(index)}
+                      onClick={() => selectResult(result)}
+                    >
+                      <ResultThumbnail src={result.thumbUrl} onBroken={() => markBrokenResult(result)} />
+                      <span className="livery-card__body">
+                        <span className={NAME}>{result.title}</span>
+                      </span>
+                    </button>
+                  ))}
                 </div>
               )}
               {online.results.length > RESULT_PAGE_SIZE && (
