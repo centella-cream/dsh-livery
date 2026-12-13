@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/dsh-livery.svg)](https://www.npmjs.com/package/dsh-livery)
 [![Node](https://img.shields.io/badge/node-%5E22.23.1%20%7C%7C%20%5E24.21.0-339933.svg)](package.json)
-[![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.2%20Web%20%2B%200.2.2--rc.5%20Desktop-6d6df6.svg)](#supported-dsh-builds)
+[![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.2%20Web%20%2B%200.3.0--rc.1%20Desktop-6d6df6.svg)](#supported-dsh-builds)
 
 > **Make your DSH beautiful to look at — and alive to use.**
 
@@ -11,15 +11,15 @@ A visual layer for DeepSeek Harness: **28 curated styles**, a wallpaper studio w
 access-gated online images and blur/frost effects, and a style gallery. It is a
 plugin, not a host theme takeover.
 
-> **Release status: `0.2.3` is the current release (2026-11-26).**
-> The artifact is `dsh-livery@0.2.3`; all 13 declared scopes and the
-> `0.2.2 → 0.2.3` Web in-process update transition have acceptance evidence.
+> **Release status: `0.2.4` is the current release (2026-12-13).**
+> The artifact is `dsh-livery@0.2.4`; all 15 declared scopes and the
+> `0.2.3 → 0.2.4` Web in-process update transition have acceptance evidence.
 > **Stable certified:** DSH `0.2.1-rc.2` + Web Profile, and DSH `0.2.1-rc.3` +
 > macOS Desktop. **Preview:** DSH `0.2.1-rc.4` Web, DSH `0.2.1-rc.5` Web/Desktop,
 > DSH `0.2.2-rc.1` Web/Desktop, DSH `0.2.2-rc.2` Web/Desktop, DSH `0.2.2-rc.3`
-> Web/Desktop and DSH `0.2.2-rc.5` Web/Desktop. The `0.2.3` claim is **exact-certified only**:
-> unknown builds fail closed; Windows Desktop, Edge and other DSH builds remain
-> unsupported.
+> Web/Desktop, DSH `0.2.2-rc.5` Web/Desktop and DSH `0.3.0-rc.1` Web/Desktop.
+> The `0.2.4` claim is **exact-certified only**: unknown builds fail closed;
+> Windows Desktop, Edge and other DSH builds remain unsupported.
 
 English · [中文](README.zh.md)
 
@@ -29,6 +29,26 @@ Screenshots are from the English UI; the Chinese README uses the Chinese UI.
 Livery follows the DSH host locale. The Visual Style page shown here is unchanged
 in `0.2.3`; the wallpaper studio, direct-display sources and plugin-detail surface
 are documented in the design notes and CHANGELOG.
+
+## What's new in 0.2.4
+
+`0.2.4` adds the newest exact-certified host family, DSH `0.3.0-rc.1`, on both
+Web Profile/Chrome and the macOS Desktop app, and closes the recommended-badge
+regression for palettes whose accent and info colours coincide.
+
+- **DSH 0.3.0-rc.1 support.** New frozen contract and catalog profile,
+  React 19 baseline through the host's `ui-react` row, the 0.3 client-module
+  loader ABI, and the new host component tokens (toolbar, JSON tree, menu group,
+  semantic amber/red) kept as deliberate host-owned inheritance.
+- **Recommended badge contrast.** The question-card badge foreground
+  (`button-info-fill`) is force-emitted and audited against its
+  `sidebar-nav-item-active-accent` chip for every profile/mode; Bauhaus now
+  renders dark text on its chip instead of a solid colour block.
+- **Public preview assets.** Generated preview SVGs register with the host's
+  anonymous route admission so the 0.3 browser can load them; catalog and
+  provider routes remain credential-required.
+- **Compatibility range.** `engines.dsh` is widened to `>=0.2.1-rc.2 <0.4.0`;
+  runtime remains exact-only and every declared 0.2.x scope stays certified.
 
 ## What's new in 0.2.3
 
@@ -196,6 +216,7 @@ version-string compatibility fallback.
 | DSH `0.2.2-rc.2` | Web + macOS Desktop | Node `22.23.1` / `24.21.0` | **Preview** (npm `next`) |
 | DSH `0.2.2-rc.3` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.7.0` / Node `24.21.0` / Chromium `152.0.7977.130` | **Preview** (npm `next`) |
 | DSH `0.2.2-rc.5` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.7.0` / Node `22.23.1` / `24.21.0` / Chromium `152.0.7977.130` | **Preview** (npm `latest`, GitHub prerelease) |
+| DSH `0.3.0-rc.1` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.11.5` / Node `22.23.1` / `24.22.3` / Chromium `152.0.7977.169` | **Preview** (npm `next`, GitHub prerelease) |
 
 Preview claims are not stability claims: they still require a listed exact
 adapter, and 0.3+ or API-divergent builds fail closed. Stable support requires a non-prerelease official GitHub
@@ -206,19 +227,19 @@ outside plugin certification. Full policy: [docs/design/multi-version.md](docs/d
 
 ## Install
 
-Latest published package: [`dsh-livery@0.2.3`](https://www.npmjs.com/package/dsh-livery).
+Latest published package: [`dsh-livery@0.2.4`](https://www.npmjs.com/package/dsh-livery).
 
 ### Web Profile
 
 ```bash
-dsh plugin --profile web add dsh-livery@0.2.3
+dsh plugin --profile web add dsh-livery@0.2.4
 dsh web
 ```
 
 ### Desktop app
 
 ```bash
-dsh plugin --profile desktop add dsh-livery@0.2.3
+dsh plugin --profile desktop add dsh-livery@0.2.4
 ```
 
 Restart the app after the package changes. You can also install by package name
@@ -229,14 +250,15 @@ tarball after verifying its published sha256. Never install an unverified tarbal
 
 ## Verification
 
-The `0.2.3` artifact passed full isolated acceptance on all 13 Web/Desktop
+The `0.2.4` artifact passed full isolated acceptance on all 15 Web/Desktop
 scopes: Web `0.2.1-rc.2`, `0.2.1-rc.4`, `0.2.1-rc.5`, `0.2.2-rc.1`,
-`0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, and Desktop `0.2.1-rc.3`,
-`0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, with
-**zero failed checks** in every scope. A real `0.2.2 → 0.2.3` Web update was
-also accepted through the running Host's plugin manager: no page reload, stale
-startup frame observed, catalog re-adopted and manager outcome `applied`.
-Evidence is bound under `contracts/dsh/evidence/0.2.3/`. Scope, exact counts,
+`0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and Desktop
+`0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`,
+`0.2.2-rc.5`, `0.3.0-rc.1`, with **zero failed checks** in every scope. A real
+`0.2.3 → 0.2.4` Web update was also accepted through the running Host's plugin
+manager: no page reload, stale startup frame observed, catalog re-adopted and
+manager outcome `applied`. Evidence is bound under
+`contracts/dsh/evidence/0.2.4/`. Scope, exact counts,
 artifact sha256 and limitations: [docs/verification.md](docs/verification.md).
 
 Release gates include `tsc`, the full test suite, token/contrast/CSS audits,
@@ -254,9 +276,12 @@ rebuilds the accepted tarball.
 
 ## Earlier releases
 
+- **0.2.4** — DSH `0.3.0-rc.1` Web/Desktop certification, React 19 baseline,
+  host-token coverage and recommended-badge contrast regression fix. Current
+  release.
 - **0.2.3** — keyless direct-display Cleveland/Met sources, Host-served provider
   manifests, search-only control hierarchy, host-pair contrast hardening and the
-  `0.2.2 → 0.2.3` Web hot-update path. Current release.
+  `0.2.2 → 0.2.3` Web hot-update path.
 - **0.2.2** — wallpaper studio (8 curated + 16 Classic, Follow style, Wikimedia
   Commons), provider/licence hardening, plugin-detail surface, opaque
   `MenuSurface`/jobs surfaces and the Web `0.2.1 → 0.2.2` hot-update repair.

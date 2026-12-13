@@ -356,7 +356,7 @@ describe.skipIf(!COMPILED)('generated boot per adapter', () => {
   it('fails closed for unsupported families (no compat injection)', () => {
     // Exact released contracts only: a readable in-range version with no shipped
     // adapter must not receive boot CSS, rows, or a synthetic compat identity.
-    for (const version of ['0.2.1', '0.2.0', '0.3.0-rc.1']) {
+    for (const version of ['0.2.1', '0.2.0', '0.3.0-rc.2']) {
       if (SUPPORTED_HOST_VERSIONS.includes(version)) continue
       const state = realBootState(version, 'fjord')
       const label = version

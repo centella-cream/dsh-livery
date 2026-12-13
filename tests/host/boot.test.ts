@@ -250,7 +250,7 @@ describe('computeBootState — unknown / uncertified host versions', () => {
     },
   )
 
-  it.each(['0.3.0-rc.1', '0.2.1', '0.2.0'])(
+  it.each(['0.3.0-rc.2', '0.2.1', '0.2.0'])(
     'fails closed for readable in-range uncertified version %s (no compat injection)',
     (version) => {
       // 0.2.2+ same-family versions use the newest certified adapter; older

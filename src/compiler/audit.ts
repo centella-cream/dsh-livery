@@ -110,6 +110,18 @@ const CORE_INHERITANCE_REASONS: Readonly<Record<string, string>> = {
   '--dsw-alias-file-diff-deleted-bg': 'diff colours are semantic added/deleted hues and are intentionally not re-themed',
   '--dsw-alias-file-diff-deleted-gutter': 'diff colours are semantic added/deleted hues and are intentionally not re-themed',
   '--dsw-alias-file-diff-deleted-marker': 'diff colours are semantic added/deleted hues and are intentionally not re-themed',
+  '--dsw-alias-button-tool-bar-fill': 'translucent host toolbar overlay; hue-free stock compositing stays correct over every livery surface',
+  '--dsw-alias-button-tool-bar-hover': 'translucent host toolbar hover overlay; hue-free stock compositing stays correct over every livery surface',
+  '--dsw-alias-menu-group-header-fill': 'translucent sticky menu-group header overlay; host-owned neutral compositing',
+  '--dsw-alias-json-tree-hover': 'JSON-tree hover wash; semantic host-owned alpha, hue-free',
+  '--dsw-alias-json-tree-icon': 'JSON-tree syntax colour; host semantic palette intentionally inherited',
+  '--dsw-alias-json-tree-keyword': 'JSON-tree syntax colour; host semantic palette intentionally inherited',
+  '--dsw-alias-json-tree-number': 'JSON-tree syntax colour; host semantic palette intentionally inherited',
+  '--dsw-alias-json-tree-property': 'JSON-tree syntax colour; host semantic palette intentionally inherited',
+  '--dsw-alias-json-tree-punctuation': 'JSON-tree syntax colour; host semantic palette intentionally inherited',
+  '--dsw-alias-json-tree-string': 'JSON-tree syntax colour; host semantic palette intentionally inherited',
+  '--dsw-static-amber-400': 'semantic warning palette step; host hue intentionally preserved',
+  '--dsw-static-red-600': 'semantic error palette step; host hue intentionally preserved',
 }
 
 /**

@@ -160,7 +160,7 @@ describe('resolveAdapter', () => {
   })
 
   it('returns undefined for an in-range uncertified version (exact-only policy)', () => {
-    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.1' })
+    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.2' })
     expect(resolveAdapter()).toBeUndefined()
   })
 })
@@ -174,14 +174,14 @@ describe('bootStateForConfig', () => {
   })
 
   it('fails closed for a readable in-range uncertified version (no compat injection)', () => {
-    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.1' })
+    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.2' })
     const state = bootStateForConfig({ skinId: { get: () => 'fjord' } } as unknown as LiveryHostConfig)
     expect(state.gate.accepted).toBe(false)
     expect(state.accepted).toBe(false)
     expect(state.rows).toEqual([])
     expect(state.gate.codes).toContain('gate.version-mismatch')
     expect(state.payload.adapterId).toBe('')
-    expect(state.payload.hostVersion).toBe('0.3.0-rc.1')
+    expect(state.payload.hostVersion).toBe('0.3.0-rc.2')
     expect(state.diagnostics.join('\n')).not.toContain('compat.mode')
     expect((state.payload as { compat?: boolean }).compat).toBeUndefined()
   })

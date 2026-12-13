@@ -65,6 +65,10 @@ const ROLE_TOKEN_NAMES: readonly string[] = [
   '--dsw-alias-brand-primary-new-colorprimary-new-color',
   '--dsw-alias-label-primary-foreground',
   '--dsw-alias-button-primary-hover',
+  // Host question cards paint their recommended badge text with this token.
+  // Force-emit it so the contrast-repaired value cannot be replaced by a later
+  // host alias resolution; the badge pair audit remains the authority.
+  '--dsw-alias-button-info-fill',
 ] as const
 
 /**
@@ -111,6 +115,22 @@ export const DELIBERATELY_INHERITED_TOKENS: readonly string[] = [
   '--dsw-static-violet-400',
   // 0.2.2-rc.2 file-upload progress track: pure alpha black, hue-free.
   '--dsw-specific-file-upload-track',
+  // 0.3.0 host primitives: neutral toolbar/group-header overlays and semantic
+  // JSON-tree syntax colours are host-owned, hue-stable surfaces. Inheriting the
+  // stock values keeps the host's semantic palette and its alpha compositing;
+  // repainting them from a livery seed would break those meanings.
+  '--dsw-alias-button-tool-bar-fill',
+  '--dsw-alias-button-tool-bar-hover',
+  '--dsw-alias-menu-group-header-fill',
+  '--dsw-alias-json-tree-hover',
+  '--dsw-alias-json-tree-icon',
+  '--dsw-alias-json-tree-keyword',
+  '--dsw-alias-json-tree-number',
+  '--dsw-alias-json-tree-property',
+  '--dsw-alias-json-tree-punctuation',
+  '--dsw-alias-json-tree-string',
+  '--dsw-static-amber-400',
+  '--dsw-static-red-600',
 ] as const
 
 /** Stock declaration record for one snapshot (shared helper). */

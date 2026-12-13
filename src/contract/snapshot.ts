@@ -136,21 +136,28 @@ export async function readThemeSheets(packagesRoot: string): Promise<CssSheet[]>
   const file = join(packagesRoot, 'dsh-client-ui-theme', 'lib', 'client.js')
   const text = await readFile(file, 'utf8')
   const sheets: CssSheet[] = []
-  // rc.2 moved the same theme sheets into minified `var <name>_css_default=`
-  // template literals; older builds use JSON double-quoted literals.
-  const pattern = /var\s+([A-Za-z0-9_]+)_css_default\s*=\s*("(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`);/g
   const decodeTemplate = (literal: string): string => literal
     .replace(/\\`/g, '`')
     .replace(/\\\\/g, '\\')
     .replace(/\\n/g, '\n')
     .replace(/\\r/g, '\r')
     .replace(/\\t/g, '\t')
-  for (const match of text.matchAll(pattern)) {
+  // 0.2.x emitted one `var <name>_css_default = "..."` sheet. 0.3.x moved
+  // the same theme CSS into a style-module map keyed by source path.
+  const legacyPattern = /var\s+([A-Za-z0-9_]+)_css_default\s*=\s*("(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`);/g
+  for (const match of text.matchAll(legacyPattern)) {
     const name = match[1]
     const literal = match[2]
     if (name === undefined || literal === undefined) continue
     const css = literal.startsWith('"') ? JSON.parse(literal) as string : decodeTemplate(literal.slice(1, -1))
     sheets.push({ name, css })
+  }
+  const modulePattern = /"([^"]+\.css)"\s*:\s*\{\s*text\s*:\s*(?:context|[A-Za-z_$][\w$]*)\s*=>\s*(`(?:[^`\\]|\\.)*`)/g
+  for (const match of text.matchAll(modulePattern)) {
+    const name = match[1]
+    const literal = match[2]
+    if (name === undefined || literal === undefined) continue
+    sheets.push({ name, css: decodeTemplate(literal.slice(1, -1)) })
   }
   if (sheets.length === 0) throw new Error(`no inline CSS sheets found in ${file}`)
   return sheets
@@ -389,10 +396,61 @@ async function findFrontendIndexJs(packagesRoot: string): Promise<{ path: string
 }
 
 /** Extract the shell's static module seed table (the only require-able words). */
-export function extractPlatformModules(shellJs: string): string[] {
-  const anchor = shellJs.indexOf('return{react:')
-  if (anchor < 0) throw new Error('platform module seed table not found in shell bundle')
-  const start = shellJs.indexOf('{', anchor)
+function objectKeys(source: string): string[] {
+  const modules: string[] = []
+  const keyPattern = /(?:^|,)\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z_$][\w$]*))\s*:/gu
+  for (const match of source.matchAll(keyPattern)) {
+    const name = match[1] ?? match[2] ?? match[3]
+    if (name !== undefined) modules.push(name)
+  }
+  return modules
+}
+
+function extractObjectKeysAfter(text: string, marker: string): string[] | null {
+  const anchor = text.indexOf(marker)
+  if (anchor < 0) return null
+  const start = text.indexOf('{', anchor)
+  if (start < 0) return null
+  let depth = 0
+  let end = start
+  for (let i = start; i < text.length; i += 1) {
+    const char = text[i]
+    if (char === '{') depth += 1
+    else if (char === '}') {
+      depth -= 1
+      if (depth === 0) {
+        end = i
+        break
+      }
+    }
+  }
+  return objectKeys(text.slice(start + 1, end))
+}
+
+export async function extractPlatformModules(shellJs: string, packagesRoot: string): Promise<string[]> {
+  const oldAnchor = shellJs.indexOf('return{react:')
+  if (oldAnchor >= 0) {
+    const start = shellJs.indexOf('{', oldAnchor)
+    let depth = 0
+    let end = start
+    for (let i = start; i < shellJs.length; i += 1) {
+      const char = shellJs[i]
+      if (char === '{') depth += 1
+      else if (char === '}') {
+        depth -= 1
+        if (depth === 0) {
+          end = i
+          break
+        }
+      }
+    }
+    return objectKeys(shellJs.slice(start + 1, end))
+  }
+  // 0.3.x moved the React baseline into the immediately-provided ui-react
+  // row; the shell keeps only cordis/zod/store in its frozen table.
+  const staticAnchor = shellJs.indexOf('function rw(){return Object.values({')
+  if (staticAnchor < 0) throw new Error('platform module seed table not found in shell bundle')
+  const start = shellJs.indexOf('{', shellJs.indexOf('Object.values(', staticAnchor))
   let depth = 0
   let end = start
   for (let i = start; i < shellJs.length; i += 1) {
@@ -406,14 +464,18 @@ export function extractPlatformModules(shellJs: string): string[] {
       }
     }
   }
-  const objectSource = shellJs.slice(start + 1, end)
-  const modules: string[] = []
-  const keyPattern = /(?:^|,)\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z_$][\w$]*))\s*:/gu
-  for (const match of objectSource.matchAll(keyPattern)) {
-    const name = match[1] ?? match[2] ?? match[3]
-    if (name !== undefined) modules.push(name)
+  const modules = objectKeys(shellJs.slice(start + 1, end))
+  const reactClient = await readFile(join(packagesRoot, 'dsh-client-ui-react', 'lib', 'client.js'), 'utf8')
+  const provides = extractObjectKeysAfter(reactClient, 'provides:')
+  if (provides === null) throw new Error('ui-react provides table not found')
+  modules.push(...provides)
+  for (const packageName of ['dsh-client-ui-slots', 'dsh-client-ui-primitives', 'dsh-client-ui-dockkit']) {
+    const manifestPath = join(packagesRoot, packageName, 'package.json')
+    if (!existsSync(manifestPath)) continue
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as { name?: string; dsh?: { client?: { immediately?: boolean } } }
+    if (manifest.dsh?.client?.immediately === true) modules.push(manifest.name ?? `@deepseek-ai/${packageName}`)
   }
-  return modules
+  return [...new Set(modules)]
 }
 
 async function collectLoaderAbi(packagesRoot: string): Promise<LoaderAbiContract> {
@@ -442,7 +504,7 @@ async function collectLoaderAbi(packagesRoot: string): Promise<LoaderAbiContract
     idEqualsPackageName: true,
     singleFile: true,
   }
-  const platformModules = extractPlatformModules(shell.text)
+  const platformModules = await extractPlatformModules(shell.text, packagesRoot)
   const platformHash = hashCanonical(platformModules)
   const evidence = [
     await sha256File(modulesClient),

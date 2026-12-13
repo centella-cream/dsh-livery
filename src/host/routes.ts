@@ -38,6 +38,12 @@ export interface LiveryWebServerLike {
     readonly kind: 'exact' | 'prefix'
     readonly path: string
     readonly handler: LiveryRouteHandler
+    /**
+     * Host route admission. 0.3.x defaults named routes to `required`; the
+     * generated preview assets are public, same-origin images and must be
+     * readable without a credential-bearing fetch.
+     */
+    readonly auth?: 'anonymous' | 'required' | 'deny' | ((request: unknown) => 'anonymous' | 'required' | 'deny')
   }): () => void
 }
 
@@ -541,6 +547,7 @@ export function registerLiveryRoutes(
       kind: 'prefix',
       path: previewRouteBase(),
       handler: handlers.preview,
+      auth: 'anonymous',
     }))
   } catch (error) {
     release()

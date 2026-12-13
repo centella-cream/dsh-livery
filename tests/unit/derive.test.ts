@@ -14,7 +14,7 @@ import {
   isStyleTokenName,
 } from '../../src/core/audit.js'
 import { METRICS, SURFACE_STYLE_DEFINITIONS, SURFACE_STYLES, surfaceStyleOf } from '../../src/core/registry.js'
-import { formatHex, parseColor, parseColorWithAlpha } from '../../src/core/color.js'
+import { contrastRatio, formatHex, parseColor, parseColorWithAlpha } from '../../src/core/color.js'
 import { summarizeContrast } from '../../src/core/contrast.js'
 import { hashCss, hashLivery, renderLiveryCss, styleTextFromFragments } from '../../src/core/render.js'
 import * as generatedLiveries from '../../src/generated/liveries.js'
@@ -445,6 +445,24 @@ describe('floating menu surface adaptation', () => {
           expect(tokens['--dsw-menu-surface-fill']).toBe(tokens['--dsw-alias-bg-layer-1'])
           expect(parseColorWithAlpha(tokens['--dsw-alias-fill-l1']!).alpha).toBe(1)
           expect(parseColorWithAlpha(tokens['--dsw-alias-fill-l2']!).alpha).toBe(1)
+        }
+      }
+    }
+  })
+})
+
+describe('recommended-question badge contrast', () => {
+  it('keeps the badge text distinct from its chip background in every profile', () => {
+    for (const profile of Object.values(generatedLiveries.CATALOG_PROFILES)) {
+      for (const livery of profile.liveries) {
+        for (const mode of MODES) {
+          const tokens = livery[mode].tokens
+          const foreground = tokens['--dsw-alias-button-info-fill']
+          const background = tokens['--dsw-specific-sidebar-nav-item-active-accent']
+          expect(foreground, `${profile.profileId}/${livery.id}/${mode}`).toBeDefined()
+          expect(background, `${profile.profileId}/${livery.id}/${mode}`).toBeDefined()
+          expect(foreground!.toLowerCase()).not.toBe(background!.toLowerCase())
+          expect(contrastRatio(parseColor(foreground!), parseColor(background!))).toBeGreaterThanOrEqual(4.5)
         }
       }
     }

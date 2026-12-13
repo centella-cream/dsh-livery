@@ -1,6 +1,6 @@
 # Host component contrast audit
 
-Status: current for the 0.2.3 candidate. This note records why the contrast
+Status: current for the released 0.2.4 artifact (DSH 0.3.0-rc.1 included). This note records why the contrast
 matrix gained host-specific pairs and where its boundary is.
 
 ## Problem
@@ -32,13 +32,19 @@ unreadable.
 4. Add the regressing pairs to `CONTRAST_CHECKS`, with a bounded foreground
    repair. The stock-derived parser is intentionally not shipped at runtime.
 
-## Pairs added for 0.2.3
+## Pairs added for 0.2.3 / retained in 0.2.4
 
 Minimum measured ratio across the 28 styles, light and dark:
 
 | Host usage | Pair | Min | Required |
 |---|---|---:|---:|
 | Recommended question badge | `button-info-fill` on `sidebar-nav-item-active-accent` | 4.53 | 4.5 |
+
+The 0.2.4 host adapter keeps that pair and force-emits the repaired foreground token
+so a later host alias cannot restore the identical-colour 0.2.2 Bauhaus case. The
+0.3.0-rc.1 profile adds no new contrast pair: its new toolbar/JSON-tree/menu-group
+and semantic amber/red tokens are host-owned inheritance, and the compiler asserts
+that each required host token is covered or explicitly exempt.
 | Selected sidebar accent | `sidebar-nav-item-active-accent` on `sidebar-fill` | 1.32 | 1.25 |
 | Input send icon | `label-on-color` on `button-info-fill` | 3.01 | 3 |
 | Attachment failure icon | `label-on-color` on `state-error-primary` | 3.04 | 3 |

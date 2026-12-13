@@ -1,20 +1,20 @@
 # Multi-version policy
 
-**Status (0.2.2):** current policy for the released DSH Livery `0.2.2`
-artifact. The previous baseline is `dsh-livery@0.2.1`. This page replaces the earlier compatibility-range/compat-mode proposal, which
+**Status (0.2.4):** current policy for the released DSH Livery `0.2.4`
+artifact. The previous baselines are `dsh-livery@0.2.3` and `0.2.1`. This page replaces the earlier compatibility-range/compat-mode proposal, which
 was removed and is archived under
 [`docs/archive/`](https://github.com/centella-cream/dsh-livery/tree/main/docs/archive).
 
 ## 1. Exact certified builds + reviewed compatibility range
 
 The plugin ships exactly one adapter per formally certified DSH build; the
-current matrix declares **eight** host adapters (`0.2.1-rc.2` through
-`0.2.2-rc.5`). The exact builds and their acceptance evidence are in
-`contracts/dsh/support-matrix.json`. `0.2.2` is a client-only release: it adds
-no host adapter and drops none, so the declared host set is unchanged. `engines.dsh` is the reviewed 0.2 installability range:
+current matrix declares **nine** host adapters (`0.2.1-rc.2` through
+`0.3.0-rc.1`). The exact builds and their acceptance evidence are in
+`contracts/dsh/support-matrix.json`. `0.2.4` adds the 0.3.0-rc.1 family and drops
+none, so every previously declared host stays exact-certified. `engines.dsh` is the reviewed installability range:
 
 ```text
->=0.2.1-rc.2 <0.3.0
+>=0.2.1-rc.2 <0.4.0
 ```
 
 A host inside that range but absent from the exact registry installs but fails
@@ -34,8 +34,9 @@ not inferred from a version string alone.
 | `0.2.2-rc.2` | npm `next` / prerelease | Preview (Web + Desktop) |
 | `0.2.2-rc.3` | npm `next` / prerelease | Preview (Web + Desktop) |
 | `0.2.2-rc.5` | npm `latest` | Preview (Web + Desktop) |
+| `0.3.0-rc.1` | npm `next` / GitHub prerelease | Preview (Web + Desktop) |
 
-This is the full eight-host matrix declared in `contracts/dsh/support-matrix.json`;
+This is the full nine-host matrix declared in `contracts/dsh/support-matrix.json`;
 `docs/verification.md` records which scopes are accepted for which Livery
 artifact. The distribution channel above is certification metadata for the exact
 build, not a promise that a prerelease version is the current channel head.
@@ -95,7 +96,7 @@ minimum sequence is:
    shared profile.
 5. **Run all declared scopes.** The release gate must re-run every previously
    declared scope plus the new one on the same exact candidate tarball (the
-   current matrix is 13 scopes: 7 Web + 6 Desktop across eight host adapters).
+   current matrix is 15 scopes: 8 Web + 7 Desktop across nine host adapters).
    Preserve the old evidence rather than replacing it with an unbound report;
    changing the adapter/matrix/package bytes invalidates every earlier acceptance
    run.
@@ -111,7 +112,7 @@ minimum sequence is:
 
 `contracts/dsh/<version>/contract.json` is the frozen source of truth for each
 shipped adapter's contract class hashes and capability facts; the current
-registry contains **eight** adapters. `src/generated/contract.ts` is regenerated
+registry contains **nine** adapters. `src/generated/contract.ts` is regenerated
 from the formal matrix and snapshots; tests assert that it is byte-reproducible.
 
 Adapters that share the same render-affecting token contract share a

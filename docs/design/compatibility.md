@@ -1,6 +1,6 @@
-# DSH compatibility architecture (0.2.2)
+# DSH compatibility architecture (0.2.4)
 
-Status: current for the released DSH Livery `0.2.2` artifact. The previous
+Status: current for the released DSH Livery `0.2.4` artifact. The previous
 compatibility model is retained below only as context.
 
 ## Why the old model broke
@@ -27,7 +27,7 @@ host bundle grow by roughly 150 KiB gzip per version.
 3. **Evidence stays exact.** Formal evidence and stable/preview claims are bound
    to exact host versions and artifact bytes. Unknown builds emit
    `gate.host-unsupported`, never a compatibility success claim.
-4. **Package manager range.** `engines.dsh` is `>=0.2.1-rc.2 <0.3.0` as an
+4. **Package manager range.** `engines.dsh` is `>=0.2.1-rc.2 <0.4.0` as an
    installability declaration only. `dsh.compatibility.dshReleases` lists the exact
    runtime-certified builds.
 
@@ -44,17 +44,17 @@ host bundle grow by roughly 150 KiB gzip per version.
 - Extending the HMR stale allowlist (`STALE_BOOT_VERSIONS`) is also a reviewed
   release change tied to an accepted transition, not a compatibility fallback.
 
-## Verified baseline: 0.2.2 (current)
+## Verified baseline: 0.2.4 (current)
 
-- The `0.2.2` artifact was accepted on all 13 declared scopes (7 Web + 6 Desktop)
+- The `0.2.4` artifact was accepted on all 15 declared scopes (8 Web + 7 Desktop)
   with isolated `DSH_HOME`, official plugin-manager install of the exact tarball,
-  and committed evidence under `contracts/dsh/evidence/0.2.2/`.
+  and committed evidence under `contracts/dsh/evidence/0.2.4/`.
 - Desktop scopes run the real Electron app; Web scopes run the declared Chrome
   build. Exact counts and the desktop renderer boundary are in
   [`docs/verification.md`](../verification.md).
-- One schema-v3 Web update transition from the exact published `0.2.1` tarball to
-  the accepted `0.2.2` candidate is bound in the same evidence directory. The
-  `0.2.1` evidence is retained but never reused for `0.2.2` bytes.
+- One schema-v3 Web update transition from the exact published `0.2.3` tarball to
+  the accepted `0.2.4` candidate is bound in the same evidence directory. Earlier
+  evidence is retained but never reused for `0.2.4` bytes.
 
 ## Hot update (HMR) — 0.2.2
 

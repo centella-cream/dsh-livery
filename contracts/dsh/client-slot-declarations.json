@@ -74,9 +74,82 @@
     "0.2.2-rc.1",
     "0.2.2-rc.2",
     "0.2.2-rc.3",
-    "0.2.2-rc.5"
+    "0.2.2-rc.5",
+    "0.3.0-rc.1"
   ],
   "inspectedHosts": [
+    {
+      "hostVersion": "0.2.1-rc.2",
+      "packageName": "@deepseek-ai/dsh-client-ui-plugin-manager",
+      "packageVersion": "0.2.1-rc.2",
+      "source": "@deepseek-ai/dsh-client-ui-plugin-manager/lib/types/client/slot-contract.d.ts",
+      "sourceSha256": "sha256:6a34dd481b22d68579f4b44bd33a7488f3fbca96e3ea93ae778f2537afd4b45b",
+      "slots": [
+        {
+          "key": "plugins.detail.actions",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        },
+        {
+          "key": "plugins.detail.badge",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        },
+        {
+          "key": "plugins.detail.section",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        }
+      ]
+    },
+    {
+      "hostVersion": "0.2.1-rc.3",
+      "packageName": "@deepseek-ai/dsh-client-ui-plugin-manager",
+      "packageVersion": "0.2.1-rc.3",
+      "source": "@deepseek-ai/dsh-client-ui-plugin-manager/lib/types/client/slot-contract.d.ts",
+      "sourceSha256": "sha256:6a34dd481b22d68579f4b44bd33a7488f3fbca96e3ea93ae778f2537afd4b45b",
+      "slots": [
+        {
+          "key": "plugins.detail.actions",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        },
+        {
+          "key": "plugins.detail.badge",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        },
+        {
+          "key": "plugins.detail.section",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        }
+      ]
+    },
     {
       "hostVersion": "0.2.1-rc.4",
       "packageName": "@deepseek-ai/dsh-client-ui-plugin-manager",
@@ -292,20 +365,43 @@
           ]
         }
       ]
-    }
-  ],
-  "missingHosts": [
-    {
-      "hostVersion": "0.2.1-rc.2",
-      "reason": "plugin-manager package metadata not installed in the local host tree",
-      "claimTier": "stable",
-      "waiver": "stable host tree unavailable for static proof; runtime detail coverage is recorded per scope, but Desktop has no runtime detail check yet — documented limitation, never a pass"
     },
     {
-      "hostVersion": "0.2.1-rc.3",
-      "reason": "plugin-manager package metadata not installed in the local host tree",
-      "claimTier": "stable",
-      "waiver": "stable host tree unavailable for static proof; runtime detail coverage is recorded per scope, but Desktop has no runtime detail check yet — documented limitation, never a pass"
+      "hostVersion": "0.3.0-rc.1",
+      "packageName": "@deepseek-ai/dsh-client-ui-plugin-manager",
+      "packageVersion": "0.3.0-rc.1",
+      "source": "@deepseek-ai/dsh-client-ui-plugin-manager/lib/types/client/slot-contract.d.ts",
+      "sourceSha256": "sha256:b8aa115753bdc488f6a477405132b24e2058f0ed67a4b6a7d69c79ad0da06cca",
+      "slots": [
+        {
+          "key": "plugins.detail.actions",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        },
+        {
+          "key": "plugins.detail.badge",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        },
+        {
+          "key": "plugins.detail.section",
+          "declared": true,
+          "kind": "list",
+          "scope": "root",
+          "ownerProps": [
+            "subject"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "missingHosts": []
 }

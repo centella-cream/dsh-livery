@@ -126,6 +126,16 @@ export const CERTIFIED_ADAPTERS = Object.freeze([
     sourceKind: 'installed-package',
     capabilities: CAPABILITIES_021,
   }),
+  Object.freeze({
+    hostVersion: '0.3.0-rc.1',
+    adapterId: 'dsh-0.3.0-rc.1-r1',
+    contractHash: 'sha256:950b018a93175540621e44482e745d5940a50a0f06ea82fa5847107339829092',
+    catalogProfile: 'sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe',
+    nodeRange: '^24.22.3 || >=26.13.1',
+    platformModules: 11,
+    sourceKind: 'installed-package',
+    capabilities: CAPABILITIES_021,
+  }),
 ])
 
 export const SUPPORTED_HOST_VERSIONS = Object.freeze(CERTIFIED_ADAPTERS.map((adapter) => adapter.hostVersion))

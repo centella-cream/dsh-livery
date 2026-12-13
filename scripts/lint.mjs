@@ -69,7 +69,7 @@ try {
     .filter((entry) => entry.status === 'g6-approved' || entry.status === 'released')
     .map((entry) => entry.hostVersion)
     .sort()
-  const expectedRange = shipped.length > 0 ? `>=${shipped[0]} <0.3.0` : ''
+  const expectedRange = shipped.length > 0 ? (() => { const [major, minor] = shipped[shipped.length - 1].split('.'); return `>=${shipped[0]} <${major}.${Number(minor) + 1}.0` })() : ''
   if (shipped.length === 0) {
     problems.push('formal support-matrix.json has no g6-approved/released entry')
   }

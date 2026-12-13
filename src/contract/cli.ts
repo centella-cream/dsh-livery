@@ -136,8 +136,10 @@ async function loadCommittedMatrix(workspace: string): Promise<SupportMatrix> {
  */
 function expectedEngineRange(versions: readonly string[]): string {
   const minimum = versions[0]
-  if (minimum === undefined) throw new Error('no shipped versions')
-  return `>=${minimum} <0.3.0`
+  const latest = versions[versions.length - 1]
+  if (minimum === undefined || latest === undefined) throw new Error('no shipped versions')
+  const [major, minor] = latest.split('.')
+  return `>=${minimum} <${major}.${Number(minor) + 1}.0`
 }
 
 /* ------------------------------------------------------------------ *

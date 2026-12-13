@@ -1,6 +1,55 @@
 # Verification
 
-## Release `0.2.3` (current)
+## Release `0.2.4` (current)
+
+The `0.2.4` artifact is `dsh-livery-0.2.4.tgz`. Its exact sha256, byte size, file
+count and run commit are recorded in every committed evidence file under
+`contracts/dsh/evidence/0.2.4/`.
+
+`0.2.4` adds the DSH `0.3.0-rc.1` host family (Web Profile/Chrome and macOS
+Desktop app) and keeps every previously declared 0.2.x scope: 15 scopes total
+(8 Web + 7 Desktop). The final artifact is installed from the exact tarball
+through the official plugin-manager path and probed on all of them:
+
+| Host | Profile / platform | Certified runtime | Result |
+|---|---|---|---|
+| DSH `0.2.1-rc.2` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.1-rc.4` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.1-rc.5` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.1` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.2` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.3` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.5` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.3.0-rc.1` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.1-rc.3` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.1-rc.5` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.1` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.2` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.3` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.5` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.3.0-rc.1` | Desktop app, macOS | Electron `44.11.5` / Node `24.22.3` | **PASS** |
+
+Every scope records zero failed checks; exact pass/skip/warn counts are in the
+per-scope probe and evidence JSON. The isolated `0.2.3 → 0.2.4` Web update
+transition passes without a page reload on the required host. The Desktop probe
+covers the real Electron renderer with an isolated app home/user-data dir, not
+the native macOS window shell.
+
+### Evidence
+
+- `contracts/dsh/evidence/0.2.4/` contains one schema-v2 JSON per declared scope
+  (15 files), plus one schema-v3 Web update file, sanitized raw probes, reports
+  and canonical audit envelopes.
+- Each schema-v2 file binds the exact tarball sha256/bytes, probe/report sha256,
+  critical check ids, build commit and audit envelope. Critical checks are
+  re-derived from the raw probe, never trusted from a self-reported list.
+
+**Recommended badge:** every profile/mode asserts `button-info-fill` against the
+`sidebar-nav-item-active-accent` chip at ≥4.5:1 and rejects byte-identical
+values. The Bauhaus regression from the 0.2.2 line is fixed in this release.
+
+## Release `0.2.3` (previous)
+
 
 The `0.2.3` artifact is `dsh-livery-0.2.3.tgz`. Its exact sha256, byte size, file
 count and run commit are recorded in every committed evidence file under

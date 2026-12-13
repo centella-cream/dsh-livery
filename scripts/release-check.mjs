@@ -81,7 +81,7 @@ const shippedVersions = formalMatrix.entries
   .filter(entry => entry.status === 'g6-approved' || entry.status === 'released')
   .map(entry => entry.hostVersion)
   .sort()
-const shippedAllowlist = shippedVersions.length > 0 ? `>=${shippedVersions[0]} <0.3.0` : ''
+const shippedAllowlist = shippedVersions.length > 0 ? (() => { const [major, minor] = shippedVersions[shippedVersions.length - 1].split('.'); return `>=${shippedVersions[0]} <${major}.${Number(minor) + 1}.0` })() : ''
 if (shippedAllowlist === '') {
   console.error('release-check: formal support matrix has no g6-approved/released adapter')
   process.exit(1)

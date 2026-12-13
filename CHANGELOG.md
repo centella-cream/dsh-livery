@@ -7,6 +7,43 @@ support; `0.1.2` added the latest-DSH preview and fixed wallpaper UI/layering;
 Earlier development rounds used temporary internal version numbers for evidence
 packaging; they are folded into the `0.1.0` entry.
 
+## [0.2.4] — 2026-12-13
+
+`0.2.4` is a client/Host compatibility release. It adds exact-certified DSH
+`0.3.0-rc.1` support on Web Profile/Chrome and the macOS Desktop app, and fixes
+the recommended-question badge regression where the chip text and fill could
+resolve to the same accent. All previous 0.2.x scopes remain declared.
+
+### Added
+
+- Exact DSH `0.3.0-rc.1` contract snapshot and catalog profile. The 0.3 host
+  moves React/React DOM/TanStack Virtual into the immediately-provided
+  `ui-react` client row, serves theme CSS through a style-module map, and adds
+  host component tokens for toolbars, JSON tree syntax, menu group headers and
+  semantic amber/red steps. The adapter records the new loader ABI and shares no
+  render profile with the 0.2.x family.
+- 0.3 browser certification: Chrome `156.0.8078.48` Web and Electron `44.11.5`
+  / Chromium `152.0.7977.169` / Node `24.22.3` Desktop.
+- Regression coverage that asserts the recommended-question badge foreground
+  and chip background are never byte-identical and meet 4.5:1 in every profile
+  and mode.
+
+### Fixed
+
+- The recommended-question badge (`button-info-fill` text on
+  `sidebar-nav-item-active-accent`) is repaired and force-emitted for **Bauhaus**
+  and every other palette; the 0.2.2 build's identical `#c99600` pair is gone.
+- Preview SVGs register with the host's anonymous route admission, fixing the
+  401 responses from the 0.3 browser while catalog/provider routes remain
+  credential-required.
+
+### Changed
+
+- `engines.dsh` widens to `>=0.2.1-rc.2 <0.4.0`; runtime selection stays
+  exact-only, so unknown 0.3.x builds fail closed.
+- Release/build/lint gates now derive the compatibility upper bound from the
+  shipped matrix instead of hardcoding `<0.3.0`.
+
 ## [0.2.3] — 2026-11-26
 
 `0.2.3` is a client/Host feature release on the same eight exact-certified host

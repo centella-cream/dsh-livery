@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-19T17:51:12.459Z",
+  "updatedAt": "2026-12-13T14:59:04.668Z",
   "entries": [
     {
       "hostVersion": "0.2.0-rc.2",
@@ -319,6 +319,35 @@
       "upstream": {
         "githubTag": null,
         "npmVersion": "0.2.2-rc.5"
+      },
+      "clientTarget": "chrome120",
+      "evidence": [],
+      "notes": [
+        "Contract snapshot frozen; waiting for certification evidence."
+      ]
+    },
+    {
+      "hostVersion": "0.3.0-rc.1",
+      "adapterId": "dsh-0.3.0-rc.1-r1",
+      "contractHash": "sha256:950b018a93175540621e44482e745d5940a50a0f06ea82fa5847107339829092",
+      "status": "draft",
+      "profiles": {
+        "desktop": {
+          "macos": "pending",
+          "win32": "pending"
+        },
+        "web": {
+          "chrome": "pending",
+          "edge": "pending"
+        }
+      },
+      "claimTier": "preview",
+      "distributionChannel": "next",
+      "certifiedBrowserVersions": [],
+      "certifiedRuntimeVersions": [],
+      "upstream": {
+        "githubTag": null,
+        "npmVersion": "0.3.0-rc.1"
       },
       "clientTarget": "chrome120",
       "evidence": [],

@@ -33,7 +33,8 @@
       "evidence": [
         "contracts/dsh/evidence/0.1.9/0.2.1-rc.2-web-chrome.json",
         "contracts/dsh/evidence/0.2.2/0.2.1-rc.2-web-chrome.json",
-        "contracts/dsh/evidence/0.2.3/0.2.1-rc.2-web-chrome.json"
+        "contracts/dsh/evidence/0.2.3/0.2.1-rc.2-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.2.1-rc.2-web-chrome.json"
       ],
       "notes": [
         "DSH 0.2.1-rc.2 + Web Profile + exact Chrome 156.0.8078.48; 156.0.8078.48 is the only certified browser version.",
@@ -85,7 +86,8 @@
       "evidence": [
         "contracts/dsh/evidence/0.1.9/0.2.1-rc.3-desktop-macos.json",
         "contracts/dsh/evidence/0.2.2/0.2.1-rc.3-desktop-macos.json",
-        "contracts/dsh/evidence/0.2.3/0.2.1-rc.3-desktop-macos.json"
+        "contracts/dsh/evidence/0.2.3/0.2.1-rc.3-desktop-macos.json",
+        "contracts/dsh/evidence/0.2.4/0.2.1-rc.3-desktop-macos.json"
       ],
       "notes": [
         "DSH 0.2.1-rc.3 Desktop app / macOS only; Electron renderer verified; native macOS window shell is host-owned and outside plugin certification.",
@@ -138,7 +140,8 @@
       "evidence": [
         "contracts/dsh/evidence/0.1.9/0.2.1-rc.4-web-chrome.json",
         "contracts/dsh/evidence/0.2.2/0.2.1-rc.4-web-chrome.json",
-        "contracts/dsh/evidence/0.2.3/0.2.1-rc.4-web-chrome.json"
+        "contracts/dsh/evidence/0.2.3/0.2.1-rc.4-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.2.1-rc.4-web-chrome.json"
       ],
       "notes": [
         "Next-channel preview: signed npm tarball @deepseek-ai/dsh@0.2.1-rc.4 and GitHub prerelease tag dsh-v0.2.1-rc.4 (commit 504a01a9578abc2c6f1fb896b1dc322c9fe24f66) exist; npm dist-tag remains next and the GitHub release is a prerelease.",
@@ -194,7 +197,9 @@
         "contracts/dsh/evidence/0.2.2/0.2.1-rc.5-web-chrome.json",
         "contracts/dsh/evidence/0.2.2/0.2.1-rc.5-desktop-macos.json",
         "contracts/dsh/evidence/0.2.3/0.2.1-rc.5-web-chrome.json",
-        "contracts/dsh/evidence/0.2.3/0.2.1-rc.5-desktop-macos.json"
+        "contracts/dsh/evidence/0.2.3/0.2.1-rc.5-desktop-macos.json",
+        "contracts/dsh/evidence/0.2.4/0.2.1-rc.5-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.2.1-rc.5-desktop-macos.json"
       ],
       "notes": [
         "DSH 0.2.1-rc.5 Web + Desktop entry adapter; full Web and Desktop acceptance evidence is bound for 0.1.6.",
@@ -263,7 +268,9 @@
         "contracts/dsh/evidence/0.2.2/0.2.2-rc.1-web-chrome.json",
         "contracts/dsh/evidence/0.2.2/0.2.2-rc.1-desktop-macos.json",
         "contracts/dsh/evidence/0.2.3/0.2.2-rc.1-web-chrome.json",
-        "contracts/dsh/evidence/0.2.3/0.2.2-rc.1-desktop-macos.json"
+        "contracts/dsh/evidence/0.2.3/0.2.2-rc.1-desktop-macos.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.1-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.1-desktop-macos.json"
       ],
       "notes": [
         "npm `latest` now points at DSH 0.2.2-rc.1, but the official GitHub release is still a prerelease; this remains a preview claim, not a stable claim.",
@@ -332,7 +339,9 @@
         "contracts/dsh/evidence/0.2.2/0.2.2-rc.2-web-chrome.json",
         "contracts/dsh/evidence/0.2.2/0.2.2-rc.2-desktop-macos.json",
         "contracts/dsh/evidence/0.2.3/0.2.2-rc.2-web-chrome.json",
-        "contracts/dsh/evidence/0.2.3/0.2.2-rc.2-desktop-macos.json"
+        "contracts/dsh/evidence/0.2.3/0.2.2-rc.2-desktop-macos.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.2-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.2-desktop-macos.json"
       ],
       "notes": [
         "DSH 0.2.2-rc.2 is npm next and a GitHub prerelease; preview claim.",
@@ -401,7 +410,9 @@
         "contracts/dsh/evidence/0.2.2/0.2.2-rc.3-web-chrome.json",
         "contracts/dsh/evidence/0.2.2/0.2.2-rc.3-desktop-macos.json",
         "contracts/dsh/evidence/0.2.3/0.2.2-rc.3-web-chrome.json",
-        "contracts/dsh/evidence/0.2.3/0.2.2-rc.3-desktop-macos.json"
+        "contracts/dsh/evidence/0.2.3/0.2.2-rc.3-desktop-macos.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.3-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.3-desktop-macos.json"
       ],
       "notes": [
         "DSH 0.2.2-rc.3 is npm next and a GitHub prerelease; preview claim.",
@@ -470,7 +481,10 @@
         "contracts/dsh/evidence/0.2.2/0.2.2-rc.5-web-chrome-update.json",
         "contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome.json",
         "contracts/dsh/evidence/0.2.3/0.2.2-rc.5-desktop-macos.json",
-        "contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome-update.json"
+        "contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome-update.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.5-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.5-desktop-macos.json",
+        "contracts/dsh/evidence/0.2.4/0.2.2-rc.5-web-chrome-update.json"
       ],
       "notes": [
         "Exact-certified latest preview; Web Chrome and macOS Desktop accepted on the 0.2.2 client release candidate, including the 0.2.1 \u2192 0.2.2 in-process Web update transition.",
@@ -497,6 +511,70 @@
             ],
             "electronVersions": [
               "44.7.0"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "hostVersion": "0.3.0-rc.1",
+      "adapterId": "dsh-0.3.0-rc.1-r1",
+      "contractHash": "sha256:950b018a93175540621e44482e745d5940a50a0f06ea82fa5847107339829092",
+      "status": "released",
+      "profiles": {
+        "desktop": {
+          "macos": "passed",
+          "win32": "not-supported"
+        },
+        "web": {
+          "chrome": "passed",
+          "edge": "not-supported"
+        }
+      },
+      "claimTier": "preview",
+      "distributionChannel": "next",
+      "certifiedBrowserVersions": [
+        "156.0.8078.48",
+        "152.0.7977.169"
+      ],
+      "certifiedRuntimeVersions": [
+        "22.23.1",
+        "24.22.3"
+      ],
+      "upstream": {
+        "githubTag": "dsh-v0.3.0-rc.1",
+        "npmVersion": "0.3.0-rc.1"
+      },
+      "clientTarget": "chrome120",
+      "evidence": [
+        "contracts/dsh/evidence/0.2.4/0.3.0-rc.1-web-chrome.json",
+        "contracts/dsh/evidence/0.2.4/0.3.0-rc.1-desktop-macos.json"
+      ],
+      "notes": [
+        "Exact-certified preview; Web Chrome and macOS Desktop accepted on the 0.2.4 client release, including the 0.2.3 \u2192 0.2.4 in-process Web update transition from the published 0.2.3 artifact.",
+        "Desktop update remains a renderer reload/app restart boundary; only the Web hot-update transition is claimed."
+      ],
+      "scopeCertification": {
+        "web": {
+          "chrome": {
+            "browserVersions": [
+              "156.0.8078.48"
+            ],
+            "runtimeVersions": [
+              "22.23.1"
+            ]
+          }
+        },
+        "desktop": {
+          "macos": {
+            "browserVersions": [
+              "152.0.7977.169"
+            ],
+            "runtimeVersions": [
+              "24.22.3"
+            ],
+            "electronVersions": [
+              "44.11.5"
             ]
           }
         }

@@ -275,7 +275,7 @@ describe('per-adapter handshake + catalog identity', () => {
   it('rejects a catalog that does not describe the expected host identity', () => {
     const shipped = ADAPTERS[0]!
     const expected = {
-      hostVersion: '0.3.0-rc.1',
+      hostVersion: '0.3.0-rc.2',
       adapterId: 'dsh-compat',
       contractHash: shipped.contractHash,
       catalogProfile: shipped.catalogProfile,

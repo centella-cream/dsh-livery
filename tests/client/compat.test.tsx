@@ -75,7 +75,7 @@ describe('compatibility mode is rejected (exact certified triples only)', () => 
   it('rejects a dsh-compat payload even with an in-range version', () => {
     const payload = makeBootPayload({
       adapterId: 'dsh-compat',
-      hostVersion: '0.3.0-rc.1',
+      hostVersion: '0.3.0-rc.2',
       contractHash: TEST_ADAPTER.contractHash,
       catalogProfile: TEST_ADAPTER.catalogProfile,
       compat: true,
@@ -91,7 +91,7 @@ describe('compatibility mode is rejected (exact certified triples only)', () => 
     const raw = {
       ...makeCatalog(),
       adapterId: 'dsh-compat',
-      hostVersion: '0.3.0-rc.1',
+      hostVersion: '0.3.0-rc.2',
     }
     const check = checkCatalog(raw, { adapters: ADAPTER_IDENTITIES })
     expect(check.catalog).toBeUndefined()
