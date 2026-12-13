@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "runId": "2026-12-13T16-54-41-064Z-isolated",
+  "runId": "2026-12-13T17-34-04-740Z-isolated",
   "mode": "isolated",
   "ok": true,
-  "startedAt": "2026-12-13T16:54:41.065Z",
-  "finishedAt": "2026-12-13T16:54:50.179Z",
+  "startedAt": "2026-12-13T17:34:04.740Z",
+  "finishedAt": "2026-12-13T17:34:14.265Z",
   "summary": {
     "pass": 35,
     "fail": 0,
@@ -13,8 +13,8 @@
     "total": 38
   },
   "environment": {
-    "date": "2026-12-13T16:54:50.171Z",
-    "commit": "32c8fb006ed177b6d2e6ab6b98bd75f749d54429",
+    "date": "2026-12-13T17:34:14.256Z",
+    "commit": "268407688a73ea0034014e33ef2ff610e5e69db6",
     "dshVersion": "0.2.2-rc.5",
     "dshBin": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.5.sh",
     "hostRuntime": "installed-package",
@@ -29,9 +29,9 @@
     "packageName": "dsh-livery",
     "pluginId": "dsh-livery",
     "packageVersion": "0.2.4",
-    "tarball": "<home>/Personal/openprojects/dsh-livery/.tmp/final-024b/dsh-livery-0.2.4.tgz",
-    "tarballSha256": "8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef",
-    "tarballBytes": 3388377,
+    "tarball": "<home>/Personal/openprojects/dsh-livery/.tmp/release-check/dsh-livery-0.2.4.tgz",
+    "tarballSha256": "c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86",
+    "tarballBytes": 3988067,
     "hostVersion": "0.2.2-rc.5",
     "adapterId": "dsh-0.2.2-rc.5-r1",
     "contractHash": "sha256:65ed78f3838c020ef3d4fdfab4786d54acc456623625d11dae79a1c92e16c4b3",
@@ -122,7 +122,7 @@
   },
   "config": {
     "profileName": "0.2.2-rc.5-web-chrome",
-    "dshHome": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/f024b-update-1797180881",
+    "dshHome": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/c024-update-1797183244",
     "reuseUrl": null,
     "locale": "zh",
     "expectedVersion": "0.2.2-rc.5",
@@ -131,56 +131,56 @@
     "updateFrom": "<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz",
     "updateMode": true,
     "bootTimeoutMs": 120000,
-    "artifactsDir": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5",
-    "reportPath": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5/report.md",
+    "artifactsDir": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5",
+    "reportPath": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5/report.md",
     "readOnly": false
   },
-  "dshWebLine": "dsh web: http://127.0.0.1:51739/?token=<redacted>",
+  "dshWebLine": "dsh web: http://127.0.0.1:51215/?token=<redacted>",
   "boot": {
-    "readyMs": 1920,
-    "installMs": 244,
-    "port": 51739
+    "readyMs": 2123,
+    "installMs": 253,
+    "port": 51215
   },
   "phases": [
     {
       "name": "prepare",
-      "startedAt": "2026-12-13T16:54:41.066Z",
-      "durationMs": 643,
+      "startedAt": "2026-12-13T17:34:04.741Z",
+      "durationMs": 741,
       "ok": true,
-      "detail": "dsh 0.2.2-rc.5; <home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.5.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz → exit 0 in 244ms"
+      "detail": "dsh 0.2.2-rc.5; <home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.5.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz → exit 0 in 253ms"
     },
     {
       "name": "boot",
-      "startedAt": "2026-12-13T16:54:41.709Z",
-      "durationMs": 1921,
+      "startedAt": "2026-12-13T17:34:05.482Z",
+      "durationMs": 2123,
       "ok": true,
-      "detail": "ready in 1920ms port 51739"
+      "detail": "ready in 2123ms port 51215"
     },
     {
       "name": "browser",
-      "startedAt": "2026-12-13T16:54:43.630Z",
-      "durationMs": 596,
+      "startedAt": "2026-12-13T17:34:07.605Z",
+      "durationMs": 623,
       "ok": true,
       "detail": "Chrome 156.0.8078.48"
     },
     {
       "name": "boot-graph",
-      "startedAt": "2026-12-13T16:54:44.514Z",
-      "durationMs": 378,
+      "startedAt": "2026-12-13T17:34:08.531Z",
+      "durationMs": 408,
       "ok": true,
       "detail": ""
     },
     {
       "name": "boot-handshake",
-      "startedAt": "2026-12-13T16:54:44.415Z",
-      "durationMs": 477,
+      "startedAt": "2026-12-13T17:34:08.416Z",
+      "durationMs": 523,
       "ok": true,
       "detail": ""
     },
     {
       "name": "update",
-      "startedAt": "2026-12-13T16:54:44.892Z",
-      "durationMs": 5057,
+      "startedAt": "2026-12-13T17:34:08.939Z",
+      "durationMs": 5055,
       "ok": true,
       "detail": ""
     }
@@ -214,13 +214,13 @@
           }
         }
       },
-      "at": "2026-12-13T16:54:41.123Z"
+      "at": "2026-12-13T17:34:04.810Z"
     },
     {
       "id": "lifecycle.update-source",
       "title": "--update-from is the exact artifact bound by committed acceptance evidence, and --tgz is a different exact candidate",
       "status": "pass",
-      "detail": "from=dsh-livery@0.2.3 sha256=50b6811142fa6ae271e6bbc7a133a9c84b98220210e964aa301b224afbc8adb9 bytes=3634279 evidence=[contracts/dsh/evidence/0.2.3/0.2.1-rc.2-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.3-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.4-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.5-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.5-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.1-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.1-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.2-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.2-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.3-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.3-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.5-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome-update.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome.json]; to=dsh-livery@0.2.4 sha256=8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef bytes=3388377",
+      "detail": "from=dsh-livery@0.2.3 sha256=50b6811142fa6ae271e6bbc7a133a9c84b98220210e964aa301b224afbc8adb9 bytes=3634279 evidence=[contracts/dsh/evidence/0.2.3/0.2.1-rc.2-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.3-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.4-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.5-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.1-rc.5-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.1-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.1-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.2-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.2-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.3-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.3-web-chrome.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.5-desktop-macos.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome-update.json, contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome.json]; to=dsh-livery@0.2.4 sha256=c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86 bytes=3988067",
       "evidence": {
         "from": {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz",
@@ -246,71 +246,71 @@
           "contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome.json"
         ],
         "candidate": {
-          "path": "<home>/Personal/openprojects/dsh-livery/.tmp/final-024b/dsh-livery-0.2.4.tgz",
+          "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-check/dsh-livery-0.2.4.tgz",
           "name": "dsh-livery",
           "version": "0.2.4",
-          "sha256": "8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef",
-          "bytes": 3388377
+          "sha256": "c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86",
+          "bytes": 3988067
         }
       },
-      "at": "2026-12-13T16:54:41.460Z"
+      "at": "2026-12-13T17:34:05.223Z"
     },
     {
       "id": "lifecycle.update-from-install",
       "title": "official `dsh plugin --profile web add file:<from.tgz>` installs and selects the previous bundle before the Host-manager update",
       "status": "pass",
-      "detail": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.5.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz → exit 0 in 244ms; dependency=file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz; bundles=[\"@deepseek-ai/dsh-base\",\"@deepseek-ai/dsh-web-app\",\"dsh-livery\"]",
+      "detail": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.5.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz → exit 0 in 253ms; dependency=file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz; bundles=[\"@deepseek-ai/dsh-base\",\"@deepseek-ai/dsh-web-app\",\"dsh-livery\"]",
       "evidence": {
         "command": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.5.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz",
-        "stdout": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nPackages are cloned from the content-addressable store to the virtual store.\n  Content-addressable store is at: <home>/Library/pnpm/store/v11\n  Virtual store is at:             node_modules/.pnpm\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz\n\nDone in 127ms using pnpm v12.3.4\n",
-        "stderr": "dsh: initialized profile web at <home>/Personal/openprojects/dsh-livery/.tmp/acceptance/f024b-update-1797180881/profiles/web\n"
+        "stdout": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nPackages are cloned from the content-addressable store to the virtual store.\n  Content-addressable store is at: <home>/Library/pnpm/store/v11\n  Virtual store is at:             node_modules/.pnpm\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/fixtures/dsh-livery-0.2.3.tgz\n\nDone in 124ms using pnpm v12.3.4\n",
+        "stderr": "dsh: initialized profile web at <home>/Personal/openprojects/dsh-livery/.tmp/acceptance/c024-update-1797183244/profiles/web\n"
       },
-      "at": "2026-12-13T16:54:41.709Z"
+      "at": "2026-12-13T17:34:05.481Z"
     },
     {
       "id": "update.baseline-config",
       "title": "the isolated pre-update profile already runs the previous build with an active style (realistic saved config)",
       "status": "pass",
-      "detail": "profile patch <home>/Personal/openprojects/dsh-livery/.tmp/acceptance/f024b-update-1797180881/profiles/web/cordis.patch.yml; row added=true; skinId=fjord",
+      "detail": "profile patch <home>/Personal/openprojects/dsh-livery/.tmp/acceptance/c024-update-1797183244/profiles/web/cordis.patch.yml; row added=true; skinId=fjord",
       "evidence": {
-        "patchFile": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/f024b-update-1797180881/profiles/web/cordis.patch.yml",
+        "patchFile": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/c024-update-1797183244/profiles/web/cordis.patch.yml",
         "added": true,
         "liveryId": "fjord"
       },
-      "at": "2026-12-13T16:54:41.709Z"
+      "at": "2026-12-13T17:34:05.482Z"
     },
     {
       "id": "lifecycle.profile-initialized",
       "title": "isolated profile initialized from the shipped web template",
       "status": "pass",
-      "detail": "home=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/f024b-update-1797180881; profile=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/f024b-update-1797180881/profiles/web; initialized=true; sha256=50b6811142fa6ae271e6bbc7a133a9c84b98220210e964aa301b224afbc8adb9",
-      "at": "2026-12-13T16:54:41.709Z"
+      "detail": "home=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/c024-update-1797183244; profile=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/c024-update-1797183244/profiles/web; initialized=true; sha256=50b6811142fa6ae271e6bbc7a133a9c84b98220210e964aa301b224afbc8adb9",
+      "at": "2026-12-13T17:34:05.482Z"
     },
     {
       "id": "lifecycle.boot",
       "title": "`dsh --profile web --no-open --port 0` boots and prints its authenticated URL",
       "status": "pass",
-      "detail": "ready in 1920ms on port 51739; log=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/logs/web.log",
+      "detail": "ready in 2123ms on port 51215; log=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/logs/web.log",
       "evidence": {
-        "url": "http://127.0.0.1:51739/?token=<redacted>",
-        "readyMs": 1920,
-        "pid": 94400
+        "url": "http://127.0.0.1:51215/?token=<redacted>",
+        "readyMs": 2123,
+        "pid": 31717
       },
-      "at": "2026-12-13T16:54:43.630Z"
+      "at": "2026-12-13T17:34:07.605Z"
     },
     {
       "id": "lifecycle.boot-warnings",
       "title": "boot log has no skipped-bundle or compatibility warnings",
       "status": "pass",
       "detail": "no skipped/incompatible/warning lines in the boot log",
-      "at": "2026-12-13T16:54:43.630Z"
+      "at": "2026-12-13T17:34:07.605Z"
     },
     {
       "id": "env.browser",
       "title": "Chrome launches through playwright-core (no automatic browser download)",
       "status": "pass",
       "detail": "Chrome 156.0.8078.48 (explicit Chrome-for-Testing executable); playwright-core 1.63.0 at <home>/Personal/openprojects/dsh-livery/node_modules/playwright-core/index.mjs",
-      "at": "2026-12-13T16:54:44.226Z"
+      "at": "2026-12-13T17:34:08.228Z"
     },
     {
       "id": "env.browser-version",
@@ -325,46 +325,46 @@
           "152.0.7977.130"
         ]
       },
-      "at": "2026-12-13T16:54:44.226Z"
+      "at": "2026-12-13T17:34:08.228Z"
     },
     {
       "id": "boot.token-exchange",
       "title": "launch token is exchanged for the signed cookie and dropped from the URL",
       "status": "pass",
-      "detail": "final url http://127.0.0.1:51739/; navigation 99ms",
+      "detail": "final url http://127.0.0.1:51215/; navigation 115ms",
       "evidence": {
-        "requestedUrl": "http://127.0.0.1:51739/?token=<redacted>",
-        "finalUrl": "http://127.0.0.1:51739/",
+        "requestedUrl": "http://127.0.0.1:51215/?token=<redacted>",
+        "finalUrl": "http://127.0.0.1:51215/",
         "tokenDropped": true,
-        "navigationMs": 99
+        "navigationMs": 115
       },
-      "at": "2026-12-13T16:54:44.514Z"
+      "at": "2026-12-13T17:34:08.531Z"
     },
     {
       "id": "boot.graph-entry",
       "title": "__DSH_BOOT__ lists client entry \"dsh-livery\"",
       "status": "pass",
-      "detail": "url plugins/??dsh-livery/client.js&rev=425be86d2083",
+      "detail": "url plugins/??dsh-livery/client.js&rev=f9a2c34c119e",
       "evidence": {
         "entry": {
           "id": "dsh-livery",
-          "url": "plugins/??dsh-livery/client.js&rev=425be86d2083"
+          "url": "plugins/??dsh-livery/client.js&rev=f9a2c34c119e"
         }
       },
-      "at": "2026-12-13T16:54:44.858Z"
+      "at": "2026-12-13T17:34:08.903Z"
     },
     {
       "id": "bundle.serves-client-js",
       "title": "plugin client bundle (boot-graph URL) is served as JavaScript",
       "status": "pass",
-      "detail": "GET /plugins/??dsh-livery/client.js&rev=425be86d2083 → 200 text/javascript; charset=utf-8 (276601 bytes)",
+      "detail": "GET /plugins/??dsh-livery/client.js&rev=f9a2c34c119e → 200 text/javascript; charset=utf-8 (276601 bytes)",
       "evidence": {
-        "url": "http://127.0.0.1:51739/plugins/??dsh-livery/client.js&rev=425be86d2083",
+        "url": "http://127.0.0.1:51215/plugins/??dsh-livery/client.js&rev=f9a2c34c119e",
         "status": 200,
         "contentType": "text/javascript; charset=utf-8",
         "bytes": 276601
       },
-      "at": "2026-12-13T16:54:44.876Z"
+      "at": "2026-12-13T17:34:08.923Z"
     },
     {
       "id": "bundle.requires-rev",
@@ -372,10 +372,10 @@
       "status": "pass",
       "detail": "GET graph URL without rev → 404",
       "evidence": {
-        "url": "http://127.0.0.1:51739/plugins/??dsh-livery/client.js",
+        "url": "http://127.0.0.1:51215/plugins/??dsh-livery/client.js",
         "status": 404
       },
-      "at": "2026-12-13T16:54:44.876Z"
+      "at": "2026-12-13T17:34:08.923Z"
     },
     {
       "id": "bundle.canonical-route",
@@ -385,22 +385,22 @@
       "evidence": {
         "canonicalStatus": 404,
         "canonicalNoRevStatus": 404,
-        "rev": "425be86d2083",
-        "entryUrl": "http://127.0.0.1:51739/plugins/??dsh-livery/client.js&rev=425be86d2083"
+        "rev": "f9a2c34c119e",
+        "entryUrl": "http://127.0.0.1:51215/plugins/??dsh-livery/client.js&rev=f9a2c34c119e"
       },
-      "at": "2026-12-13T16:54:44.876Z"
+      "at": "2026-12-13T17:34:08.923Z"
     },
     {
       "id": "bundle.gzip-budget",
       "title": "client bundle gzip stays within the final 72 KiB performance budget (host peers excluded)",
       "status": "pass",
-      "detail": "73511 bytes gzip / 276601 bytes raw (budget 73728 B / 72 KiB)",
+      "detail": "73510 bytes gzip / 276601 bytes raw (budget 73728 B / 72 KiB)",
       "evidence": {
-        "gzipBytes": 73511,
+        "gzipBytes": 73510,
         "rawBytes": 276601,
         "budgetBytes": 73728
       },
-      "at": "2026-12-13T16:54:44.882Z"
+      "at": "2026-12-13T17:34:08.928Z"
     },
     {
       "id": "handshake.boot-global",
@@ -424,7 +424,7 @@
         "entryId": "livery",
         "diagnostics": []
       },
-      "at": "2026-12-13T16:54:44.892Z"
+      "at": "2026-12-13T17:34:08.939Z"
     },
     {
       "id": "handshake.echo",
@@ -448,7 +448,7 @@
         "entryId": "livery",
         "diagnostics": []
       },
-      "at": "2026-12-13T16:54:44.892Z"
+      "at": "2026-12-13T17:34:08.939Z"
     },
     {
       "id": "handshake.certified-adapter",
@@ -478,14 +478,14 @@
           }
         }
       },
-      "at": "2026-12-13T16:54:44.892Z"
+      "at": "2026-12-13T17:34:08.939Z"
     },
     {
       "id": "handshake.catalog-url",
       "title": "handshake advertises the catalog route",
       "status": "pass",
       "detail": "catalogUrl=/livery/api/catalog",
-      "at": "2026-12-13T16:54:44.892Z"
+      "at": "2026-12-13T17:34:08.939Z"
     },
     {
       "id": "update.from-artifact-verified",
@@ -531,7 +531,7 @@
           "contracts/dsh/evidence/0.2.3/0.2.2-rc.5-web-chrome.json"
         ]
       },
-      "at": "2026-12-13T16:54:44.893Z"
+      "at": "2026-12-13T17:34:08.940Z"
     },
     {
       "id": "update.from-installed",
@@ -550,7 +550,7 @@
         "panelVersion": "v0.2.3",
         "installedVersion": "0.2.3"
       },
-      "at": "2026-12-13T16:54:45.367Z"
+      "at": "2026-12-13T17:34:09.422Z"
     },
     {
       "id": "update.baseline-style-applied",
@@ -563,7 +563,7 @@
         "bodyHash": "sha256:3590c08b2267f669b2615b8c88dac958c5387b72d4333698cde829aeb75e52e8",
         "panelVersion": "v0.2.3"
       },
-      "at": "2026-12-13T16:54:45.367Z"
+      "at": "2026-12-13T17:34:09.422Z"
     },
     {
       "id": "update.dialog-available",
@@ -578,7 +578,7 @@
         ],
         "spec": "file:<candidate:dsh-livery-0.2.4.tgz>"
       },
-      "at": "2026-12-13T16:54:47.230Z"
+      "at": "2026-12-13T17:34:11.298Z"
     },
     {
       "id": "update.dialog-install-completed",
@@ -593,13 +593,13 @@
         "heading": "已安装",
         "failureText": null
       },
-      "at": "2026-12-13T16:54:47.230Z"
+      "at": "2026-12-13T17:34:11.298Z"
     },
     {
       "id": "update.manager-outcome",
       "title": "the Host plugin manager reports the update as applied (not restart-required)",
       "status": "pass",
-      "detail": "managerOutcome=applied; restart copy=false; tail=\"已安装 file:<home>/Personal/openprojects/dsh-livery/.tmp/final-024b/dsh-livery-0.2.4.tgz 压缩包 版本 0.2.4 查看安装详情 立即启用\"",
+      "detail": "managerOutcome=applied; restart copy=false; tail=\"已安装 file:<home>/Personal/openprojects/dsh-livery/.tmp/release-check/dsh-livery-0.2.4.tgz 压缩包 版本 0.2.4 查看安装详情 立即启用\"",
       "evidence": {
         "managerOutcome": "applied",
         "restartRequired": false,
@@ -608,7 +608,7 @@
           "done"
         ]
       },
-      "at": "2026-12-13T16:54:47.230Z"
+      "at": "2026-12-13T17:34:11.298Z"
     },
     {
       "id": "update.new-client-bundle-loaded",
@@ -620,7 +620,7 @@
         "after": 2,
         "catalogs": [
           {
-            "at": 1797180886715,
+            "at": 1797183250980,
             "status": 200,
             "bytes": 1459915,
             "compilerVersion": "0.2.4",
@@ -663,7 +663,7 @@
           }
         ]
       },
-      "at": "2026-12-13T16:54:47.236Z"
+      "at": "2026-12-13T17:34:11.301Z"
     },
     {
       "id": "update.no-page-navigation",
@@ -672,9 +672,9 @@
       "detail": "sentinel=intact; timeOrigin=unchanged; navigation entries 1→1; history 2→2; load events=0",
       "evidence": {
         "baseline": {
-          "id": "d775c1dd-80a4-4c74-b24a-1ad0120c528b",
-          "installedAt": 1797180885367,
-          "timeOrigin": 1797180884418.2,
+          "id": "32fb2319-17f1-4055-8773-3e7104c35ae0",
+          "installedAt": 1797183249422,
+          "timeOrigin": 1797183248420,
           "navigationEntries": 1,
           "historyLength": 2,
           "clientBundleResources": 1,
@@ -686,9 +686,9 @@
         },
         "post": {
           "sentinel": {
-            "id": "d775c1dd-80a4-4c74-b24a-1ad0120c528b",
-            "installedAt": 1797180885367,
-            "timeOrigin": 1797180884418.2,
+            "id": "32fb2319-17f1-4055-8773-3e7104c35ae0",
+            "installedAt": 1797183249422,
+            "timeOrigin": 1797183248420,
             "navigationEntries": 1,
             "historyLength": 2,
             "clientBundleResources": 1,
@@ -699,7 +699,7 @@
             "panelVersion": "v0.2.3"
           },
           "navigationEntries": 1,
-          "timeOrigin": 1797180884418.2,
+          "timeOrigin": 1797183248420,
           "historyLength": 2,
           "clientBundleResources": 2,
           "catalogResources": 2,
@@ -720,7 +720,7 @@
           "loads": 0
         }
       },
-      "at": "2026-12-13T16:54:47.236Z"
+      "at": "2026-12-13T17:34:11.301Z"
     },
     {
       "id": "update.boot-payload-previous",
@@ -735,7 +735,7 @@
         "catalogProfile": "sha256:0a58dee4f5c8d5669c976a02e8c2981bd04468a5d998af3e8c9354346c89be94",
         "accepted": true
       },
-      "at": "2026-12-13T16:54:47.236Z"
+      "at": "2026-12-13T17:34:11.301Z"
     },
     {
       "id": "update.live-client-build-candidate",
@@ -747,7 +747,7 @@
         "expected": "v0.2.4",
         "error": null
       },
-      "at": "2026-12-13T16:54:47.318Z"
+      "at": "2026-12-13T17:34:11.373Z"
     },
     {
       "id": "update.catalog-refetched",
@@ -757,7 +757,7 @@
       "evidence": {
         "catalogs": [
           {
-            "at": 1797180886715,
+            "at": 1797183250980,
             "status": 200,
             "bytes": 1459915,
             "compilerVersion": "0.2.4",
@@ -801,7 +801,7 @@
         ],
         "expectedCompilerVersion": "0.2.4"
       },
-      "at": "2026-12-13T16:54:47.318Z"
+      "at": "2026-12-13T17:34:11.373Z"
     },
     {
       "id": "update.catalog-applied",
@@ -812,7 +812,7 @@
         "bodyAttribute": "fjord",
         "bodyHash": "sha256:3590c08b2267f669b2615b8c88dac958c5387b72d4333698cde829aeb75e52e8",
         "catalog": {
-          "at": 1797180886715,
+          "at": 1797183250980,
           "status": 200,
           "bytes": 1459915,
           "compilerVersion": "0.2.4",
@@ -860,7 +860,7 @@
           "panelVersion": "v0.2.3"
         }
       },
-      "at": "2026-12-13T16:54:48.838Z"
+      "at": "2026-12-13T17:34:12.889Z"
     },
     {
       "id": "update.stale-boot-observed",
@@ -947,7 +947,7 @@
           "open": true
         }
       },
-      "at": "2026-12-13T16:54:48.948Z"
+      "at": "2026-12-13T17:34:12.991Z"
     },
     {
       "id": "update.detail-section-renders",
@@ -1034,26 +1034,26 @@
           "open": true
         }
       },
-      "at": "2026-12-13T16:54:48.948Z"
+      "at": "2026-12-13T17:34:12.992Z"
     },
     {
       "id": "update.transition-recorded",
       "title": "the schema-v3 update transition records both exact artifacts, the Host-dialog trigger and the observed in-process outcome",
       "status": "pass",
-      "detail": "from=0.2.3/50b6811142fa… (3634279 B); to=0.2.4/8b6a3bec7c03…; trigger=host-install-dialog; pageReloaded=false; stale=true; catalogReadopted=true; managerOutcome=applied",
+      "detail": "from=0.2.3/50b6811142fa… (3634279 B); to=0.2.4/c80a8e8f0065…; trigger=host-install-dialog; pageReloaded=false; stale=true; catalogReadopted=true; managerOutcome=applied",
       "evidence": {
         "fromVersion": "0.2.3",
         "fromSha256": "50b6811142fa6ae271e6bbc7a133a9c84b98220210e964aa301b224afbc8adb9",
         "fromBytes": 3634279,
         "toVersion": "0.2.4",
-        "toSha256": "8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef",
+        "toSha256": "c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86",
         "trigger": "host-install-dialog",
         "pageReloaded": false,
         "staleBootObserved": true,
         "catalogReadopted": true,
         "managerOutcome": "applied"
       },
-      "at": "2026-12-13T16:54:49.949Z"
+      "at": "2026-12-13T17:34:13.994Z"
     },
     {
       "id": "console.no-livery-errors",
@@ -1066,42 +1066,42 @@
         "ownedFailed": [],
         "ownedHttpErrors": []
       },
-      "at": "2026-12-13T16:54:49.949Z"
+      "at": "2026-12-13T17:34:13.994Z"
     },
     {
       "id": "previews.no-404",
       "title": "no 404 responses for /livery/assets/previews/*",
       "status": "pass",
       "detail": "0 404 preview response(s)",
-      "at": "2026-12-13T16:54:49.949Z"
+      "at": "2026-12-13T17:34:13.994Z"
     },
     {
       "id": "lifecycle.install-uninstall",
       "title": "official install → boot → uninstall → restart residue",
       "status": "skip",
       "detail": "update-probe run: the transition is the subject; fresh-install lifecycle evidence is a separate schema-v2 run on the final candidate",
-      "at": "2026-12-13T16:54:49.950Z"
+      "at": "2026-12-13T17:34:13.994Z"
     },
     {
       "id": "lifecycle.sigterm",
       "title": "SIGTERM stops the service and closes the port",
       "status": "skip",
       "detail": "update-probe run: the isolated Host is stopped by the harness after the probe",
-      "at": "2026-12-13T16:54:49.950Z"
+      "at": "2026-12-13T17:34:13.994Z"
     }
   ],
   "artifacts": {
     "screenshots": [],
     "filmstrip": {
-      "dir": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5/filmstrip",
+      "dir": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5/filmstrip",
       "frames": [],
       "manifest": null
     },
-    "consoleJson": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5/console.json",
-    "timingsJson": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5/timings.json",
-    "htmlDir": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5/html",
-    "probeJson": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5/probe.json",
-    "reportMarkdown": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024b/web/update-0.2.2-rc.5/report.md"
+    "consoleJson": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5/console.json",
+    "timingsJson": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5/timings.json",
+    "htmlDir": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5/html",
+    "probeJson": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5/probe.json",
+    "reportMarkdown": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-024c/web/update-0.2.2-rc.5/report.md"
   },
   "update": {
     "from": {
@@ -1127,10 +1127,10 @@
     },
     "to": {
       "version": "0.2.4",
-      "sha256": "8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef",
-      "bytes": 3388377
+      "sha256": "c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86",
+      "bytes": 3988067
     },
-    "startedAt": "2026-12-13T16:54:44.893Z",
+    "startedAt": "2026-12-13T17:34:08.940Z",
     "trigger": "host-install-dialog",
     "requiredChecks": [
       "env.certified-host",
@@ -1158,9 +1158,9 @@
     "observations": {
       "pre": {
         "sentinel": {
-          "id": "d775c1dd-80a4-4c74-b24a-1ad0120c528b",
-          "installedAt": 1797180885367,
-          "timeOrigin": 1797180884418.2,
+          "id": "32fb2319-17f1-4055-8773-3e7104c35ae0",
+          "installedAt": 1797183249422,
+          "timeOrigin": 1797183248420,
           "navigationEntries": 1,
           "historyLength": 2,
           "clientBundleResources": 1,
@@ -1171,7 +1171,7 @@
           "panelVersion": "v0.2.3"
         },
         "navigationEntries": 1,
-        "timeOrigin": 1797180884418.2,
+        "timeOrigin": 1797183248420,
         "historyLength": 2,
         "clientBundleResources": 2,
         "catalogResources": 2,
@@ -1274,7 +1274,7 @@
       "fromSha256": "50b6811142fa6ae271e6bbc7a133a9c84b98220210e964aa301b224afbc8adb9",
       "fromBytes": 3634279,
       "toVersion": "0.2.4",
-      "toSha256": "8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef",
+      "toSha256": "c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86",
       "trigger": "host-install-dialog",
       "pageReloaded": false,
       "staleBootObserved": true,
@@ -1282,9 +1282,9 @@
       "managerOutcome": "applied"
     },
     "baseline": {
-      "id": "d775c1dd-80a4-4c74-b24a-1ad0120c528b",
-      "installedAt": 1797180885367,
-      "timeOrigin": 1797180884418.2,
+      "id": "32fb2319-17f1-4055-8773-3e7104c35ae0",
+      "installedAt": 1797183249422,
+      "timeOrigin": 1797183248420,
       "navigationEntries": 1,
       "historyLength": 2,
       "clientBundleResources": 1,
@@ -1306,8 +1306,8 @@
       "restartRequired": false,
       "heading": "已安装",
       "failureText": null,
-      "dialogTail": "已安装 file:<home>/Personal/openprojects/dsh-livery/.tmp/final-024b/dsh-livery-0.2.4.tgz 压缩包 版本 0.2.4 查看安装详情 立即启用",
-      "durationMs": 1297,
+      "dialogTail": "已安装 file:<home>/Personal/openprojects/dsh-livery/.tmp/release-check/dsh-livery-0.2.4.tgz 压缩包 版本 0.2.4 查看安装详情 立即启用",
+      "durationMs": 1294,
       "expectedOutcomes": [
         "applied",
         "restart-required",
@@ -1318,7 +1318,7 @@
     },
     "catalogCaptures": [
       {
-        "at": 1797180886715,
+        "at": 1797183250980,
         "status": 200,
         "bytes": 1459915,
         "compilerVersion": "0.2.4",
@@ -1361,7 +1361,7 @@
       }
     ],
     "pageReloaded": false,
-    "finishedAt": "2026-12-13T16:54:49.949Z"
+    "finishedAt": "2026-12-13T17:34:13.994Z"
   },
   "evidence": {
     "catalog": null,
@@ -1375,10 +1375,10 @@
     "lifecycle": null,
     "profile": {
       "state": {
-        "profileDir": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/f024b-update-1797180881/profiles/web",
+        "profileDir": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/c024-update-1797183244/profiles/web",
         "exists": true,
         "dependencies": {
-          "dsh-livery": "file:<home>/Personal/openprojects/dsh-livery/.tmp/final-024b/dsh-livery-0.2.4.tgz"
+          "dsh-livery": "file:<home>/Personal/openprojects/dsh-livery/.tmp/release-check/dsh-livery-0.2.4.tgz"
         },
         "bundles": [
           "@deepseek-ai/dsh-base",
@@ -1389,11 +1389,11 @@
       },
       "pluginManagerLogs": [
         {
-          "operation": "operation-6WSf4q",
-          "pnpmLogTail": "✓ Lockfile passes supply-chain policies (verified 4s ago)\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\nDone in 129ms using pnpm v12.3.4\n"
+          "operation": "operation-Hn04s1",
+          "pnpmLogTail": "✓ Lockfile passes supply-chain policies (verified 5s ago)\nPackages: +1\n+\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\nDone in 135ms using pnpm v12.3.4\n"
         },
         {
-          "operation": "operation-zP6YHH",
+          "operation": "operation-eJYRj7",
           "pnpmLogTail": ""
         }
       ]

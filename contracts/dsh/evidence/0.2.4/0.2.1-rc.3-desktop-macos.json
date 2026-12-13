@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "commit": "32c8fb006ed177b6d2e6ab6b98bd75f749d54429",
+  "commit": "268407688a73ea0034014e33ef2ff610e5e69db6",
   "packageVersion": "0.2.4",
-  "tarballSha256": "8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef",
-  "tarballBytes": 3388377,
-  "generatedAt": "2026-12-13T16:55:13.399Z",
+  "tarballSha256": "c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86",
+  "tarballBytes": 3988067,
+  "generatedAt": "2026-12-13T17:34:37.109Z",
   "scope": {
     "hostVersion": "0.2.1-rc.3",
     "profile": "desktop",
@@ -100,10 +100,10 @@
   "runs": [
     {
       "id": "0.2.1-rc.3-desktop",
-      "commit": "32c8fb006ed177b6d2e6ab6b98bd75f749d54429",
+      "commit": "268407688a73ea0034014e33ef2ff610e5e69db6",
       "hostVersion": "0.2.1-rc.3",
       "adapterId": "dsh-0.2.1-rc.3-r1",
-      "tarballSha256": "8b6a3bec7c0396f57553d5e594fead52d92bf85177d3346ac826080bdcbe18ef",
+      "tarballSha256": "c80a8e8f00653564920361c782e95acdf7aec0d008c148f00ac8181e1326df86",
       "summary": {
         "pass": 35,
         "fail": 0,
@@ -112,9 +112,9 @@
         "total": 37
       },
       "probe": "contracts/dsh/evidence/0.2.4/probes/0.2.1-rc.3-desktop.json",
-      "probeSha256": "2df9a39180d62b0084dc6628a73ba670316c97343514ac0ef7cbc8e0ce391186",
+      "probeSha256": "2df78d07ff4f505596efe35ac5cb0bcd9ba54572a687a7f4e1e0362647148ae1",
       "report": "contracts/dsh/evidence/0.2.4/reports/0.2.1-rc.3-desktop.md",
-      "reportSha256": "fe9d9cb11d0b9ed5569214c834a7b72b07606d59bef6939e6b6b15c2a11273b9"
+      "reportSha256": "ffc816b8b3688c8225be8b3b1236135200c65d32c3b5769049fe32a7344e0254"
     }
   ]
 }
