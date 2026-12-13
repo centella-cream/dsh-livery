@@ -391,7 +391,7 @@ export const PLAN20_ROWS = [
   {
     criterion: 'Plugin detail surface: live-build badge, observable-facts section, truthful actions, subject filter',
     checks: ['plugin.detail-section-renders', 'plugin.detail-subject-filter', 'plugin.detail-no-config-slot', 'plugin.detail-config-slot-clean'],
-    note: 'Plugins → Livery bundle page renders the live Livery 0.2.3 badge, the facts <dl>, the handshake-selected update-boundary statement, Open Livery (only while the main panel is registered) and the hot-update tab action; only the three plugins.detail.* slots are consumed (no plugins.bundle.config / plugins.item registration) and other bundle/row/item subjects render nothing. A host without the plugin-manager page records skipped checks with the limitation, never a fake pass.',
+    note: 'Plugins → Livery bundle page renders the live Livery 0.2.4 badge, the facts <dl>, the handshake-selected update-boundary statement, Open Livery (only while the main panel is registered) and the hot-update tab action; only the three plugins.detail.* slots are consumed (no plugins.bundle.config / plugins.item registration) and other bundle/row/item subjects render nothing. A host without the plugin-manager page records skipped checks with the limitation, never a fake pass.',
   },
   {
     criterion: 'Current card layout: hero + full-width gallery, workbench + cards, responsive stacking, bounded sliders, no overflow',

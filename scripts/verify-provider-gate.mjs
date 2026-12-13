@@ -124,7 +124,7 @@ export function validateProviderGate(value, expectedRelease) {
     }
     if (provider.decision === 'accepted') {
       if (provider.auth !== 'keyless') {
-        problems.push(`${at}: an accepted provider must be keyless in 0.2.3`)
+        problems.push(`${at}: an accepted provider must be keyless in 0.2.4`)
       }
       if (provider.delivery !== 'cached' && provider.delivery !== 'direct') {
         problems.push(`${at}: an accepted provider needs delivery cached|direct`)
