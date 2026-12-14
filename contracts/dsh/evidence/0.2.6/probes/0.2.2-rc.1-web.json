@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "runId": "2026-12-14T14-05-57-957Z-isolated",
+  "runId": "2026-12-14T15-00-52-625Z-isolated",
   "mode": "isolated",
   "ok": true,
-  "startedAt": "2026-12-14T14:05:57.957Z",
-  "finishedAt": "2026-12-14T14:09:31.101Z",
+  "startedAt": "2026-12-14T15:00:52.625Z",
+  "finishedAt": "2026-12-14T15:11:00.156Z",
   "summary": {
     "pass": 313,
     "fail": 0,
     "skip": 7,
-    "warn": 2,
-    "total": 322
+    "warn": 3,
+    "total": 323
   },
   "environment": {
-    "date": "2026-12-14T14:09:31.092Z",
-    "commit": "b47ffe7de46708a37a32fe74c451240e35a59c4c",
+    "date": "2026-12-14T15:11:00.148Z",
+    "commit": "29c93152ec7f1e9861a356621b09a399948ef83d",
     "dshVersion": "0.2.2-rc.1",
     "dshBin": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.1.sh",
     "hostRuntime": "installed-package",
@@ -30,7 +30,7 @@
     "pluginId": "dsh-livery",
     "packageVersion": "0.2.6",
     "tarball": "file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz",
-    "tarballSha256": "94e933c2fd1d12f9d7930428288424dcbd54a06d82ce599da350374fab952596",
+    "tarballSha256": "4b16b7e10658665e8e79135b22085103dc2c57c30012fbd40f56379b331d30cc",
     "tarballBytes": null,
     "hostVersion": "0.2.2-rc.1",
     "adapterId": "dsh-0.2.2-rc.1-r1",
@@ -123,7 +123,7 @@
   },
   "config": {
     "profileName": "0.2.2-rc.1-web-chrome",
-    "dshHome": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797256917",
+    "dshHome": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797259730",
     "reuseUrl": null,
     "locale": "zh",
     "expectedVersion": "0.2.2-rc.1",
@@ -136,164 +136,164 @@
     "reportPath": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/report.md",
     "readOnly": false
   },
-  "dshWebLine": "dsh web: http://127.0.0.1:53788/?token=<redacted>",
+  "dshWebLine": "dsh web: http://127.0.0.1:62653/?token=<redacted>",
   "boot": {
-    "readyMs": 1822,
-    "installMs": 216,
-    "port": 53788
+    "readyMs": 1719,
+    "installMs": 214,
+    "port": 62653
   },
   "phases": [
     {
       "name": "prepare",
-      "startedAt": "2026-12-14T14:05:57.958Z",
-      "durationMs": 306,
+      "startedAt": "2026-12-14T15:00:52.626Z",
+      "durationMs": 303,
       "ok": true,
-      "detail": "dsh 0.2.2-rc.1; <home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.1.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz → exit 0 in 216ms"
+      "detail": "dsh 0.2.2-rc.1; <home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.1.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz → exit 0 in 214ms"
     },
     {
       "name": "boot",
-      "startedAt": "2026-12-14T14:05:58.264Z",
-      "durationMs": 1822,
+      "startedAt": "2026-12-14T15:00:52.929Z",
+      "durationMs": 1719,
       "ok": true,
-      "detail": "ready in 1822ms port 53788"
+      "detail": "ready in 1719ms port 62653"
     },
     {
       "name": "browser",
-      "startedAt": "2026-12-14T14:06:00.086Z",
-      "durationMs": 408,
+      "startedAt": "2026-12-14T15:00:54.648Z",
+      "durationMs": 390,
       "ok": true,
       "detail": "Chrome 156.0.8078.48"
     },
     {
       "name": "boot-graph",
-      "startedAt": "2026-12-14T14:06:00.718Z",
-      "durationMs": 362,
+      "startedAt": "2026-12-14T15:00:55.264Z",
+      "durationMs": 358,
       "ok": true,
       "detail": ""
     },
     {
       "name": "boot-handshake",
-      "startedAt": "2026-12-14T14:06:00.621Z",
-      "durationMs": 459,
+      "startedAt": "2026-12-14T15:00:55.171Z",
+      "durationMs": 451,
       "ok": true,
       "detail": ""
     },
     {
       "name": "trust",
-      "startedAt": "2026-12-14T14:06:01.080Z",
+      "startedAt": "2026-12-14T15:00:55.622Z",
       "durationMs": 15,
       "ok": true,
       "detail": ""
     },
     {
       "name": "stock",
-      "startedAt": "2026-12-14T14:06:01.095Z",
-      "durationMs": 193,
+      "startedAt": "2026-12-14T15:00:55.637Z",
+      "durationMs": 198,
       "ok": true,
       "detail": ""
     },
     {
       "name": "catalog",
-      "startedAt": "2026-12-14T14:06:01.288Z",
-      "durationMs": 54,
+      "startedAt": "2026-12-14T15:00:55.835Z",
+      "durationMs": 47,
       "ok": true,
       "detail": ""
     },
     {
       "name": "nav",
-      "startedAt": "2026-12-14T14:06:01.342Z",
-      "durationMs": 9009,
+      "startedAt": "2026-12-14T15:00:55.882Z",
+      "durationMs": 8916,
       "ok": true,
       "detail": ""
     },
     {
       "name": "theme",
-      "startedAt": "2026-12-14T14:06:10.351Z",
-      "durationMs": 1306,
+      "startedAt": "2026-12-14T15:01:04.798Z",
+      "durationMs": 1322,
       "ok": true,
       "detail": ""
     },
     {
       "name": "fonts",
-      "startedAt": "2026-12-14T14:06:11.657Z",
-      "durationMs": 3524,
+      "startedAt": "2026-12-14T15:01:06.120Z",
+      "durationMs": 3512,
       "ok": true,
       "detail": ""
     },
     {
       "name": "selfcheck",
-      "startedAt": "2026-12-14T14:06:15.181Z",
-      "durationMs": 2089,
+      "startedAt": "2026-12-14T15:01:09.632Z",
+      "durationMs": 2069,
       "ok": true,
       "detail": ""
     },
     {
       "name": "firstpaint",
-      "startedAt": "2026-12-14T14:06:17.270Z",
-      "durationMs": 905,
+      "startedAt": "2026-12-14T15:01:11.701Z",
+      "durationMs": 892,
       "ok": true,
       "detail": ""
     },
     {
       "name": "web",
-      "startedAt": "2026-12-14T14:06:18.175Z",
-      "durationMs": 1314,
+      "startedAt": "2026-12-14T15:01:12.593Z",
+      "durationMs": 1322,
       "ok": true,
       "detail": ""
     },
     {
       "name": "layout",
-      "startedAt": "2026-12-14T14:06:19.489Z",
-      "durationMs": 6524,
+      "startedAt": "2026-12-14T15:01:13.915Z",
+      "durationMs": 6627,
       "ok": true,
       "detail": ""
     },
     {
       "name": "style",
-      "startedAt": "2026-12-14T14:06:26.013Z",
-      "durationMs": 6684,
+      "startedAt": "2026-12-14T15:01:20.542Z",
+      "durationMs": 6736,
       "ok": true,
       "detail": ""
     },
     {
       "name": "wallpaper",
-      "startedAt": "2026-12-14T14:06:32.697Z",
-      "durationMs": 82433,
+      "startedAt": "2026-12-14T15:01:27.278Z",
+      "durationMs": 82799,
       "ok": true,
       "detail": ""
     },
     {
       "name": "visual",
-      "startedAt": "2026-12-14T14:07:55.130Z",
-      "durationMs": 20352,
+      "startedAt": "2026-12-14T15:02:50.077Z",
+      "durationMs": 404302,
       "ok": true,
       "detail": ""
     },
     {
       "name": "merged",
-      "startedAt": "2026-12-14T14:08:15.482Z",
-      "durationMs": 69763,
+      "startedAt": "2026-12-14T15:09:34.379Z",
+      "durationMs": 70267,
       "ok": true,
       "detail": ""
     },
     {
       "name": "perf",
-      "startedAt": "2026-12-14T14:09:25.245Z",
-      "durationMs": 320,
+      "startedAt": "2026-12-14T15:10:44.646Z",
+      "durationMs": 10003,
       "ok": true,
       "detail": ""
     },
     {
       "name": "restore",
-      "startedAt": "2026-12-14T14:09:25.565Z",
-      "durationMs": 2224,
+      "startedAt": "2026-12-14T15:10:54.649Z",
+      "durationMs": 2186,
       "ok": true,
       "detail": ""
     },
     {
       "name": "lifecycle",
-      "startedAt": "2026-12-14T14:09:27.789Z",
-      "durationMs": 3271,
+      "startedAt": "2026-12-14T15:10:56.835Z",
+      "durationMs": 3281,
       "ok": true,
       "detail": ""
     }
@@ -327,52 +327,52 @@
           }
         }
       },
-      "at": "2026-12-14T14:05:58.026Z"
+      "at": "2026-12-14T15:00:52.696Z"
     },
     {
       "id": "lifecycle.install",
       "title": "official `dsh plugin --profile web add file:<tgz>` installs and selects the bundle",
       "status": "pass",
-      "detail": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.1.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz → exit 0 in 216ms; dependency=file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz; bundles=[\"@deepseek-ai/dsh-base\",\"@deepseek-ai/dsh-web-app\",\"dsh-livery\"]",
+      "detail": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.1.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz → exit 0 in 214ms; dependency=file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz; bundles=[\"@deepseek-ai/dsh-base\",\"@deepseek-ai/dsh-web-app\",\"dsh-livery\"]",
       "evidence": {
         "command": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.1.sh plugin --profile web add file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz",
-        "stdout": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nPackages are cloned from the content-addressable store to the virtual store.\n  Content-addressable store is at: <home>/Library/pnpm/store/v11\n  Virtual store is at:             node_modules/.pnpm\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz\n\nDone in 108ms using pnpm v12.3.4\n",
-        "stderr": "dsh: initialized profile web at <home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797256917/profiles/web\n"
+        "stdout": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nPackages are cloned from the content-addressable store to the virtual store.\n  Content-addressable store is at: <home>/Library/pnpm/store/v11\n  Virtual store is at:             node_modules/.pnpm\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz\n\nDone in 109ms using pnpm v12.3.4\n",
+        "stderr": "dsh: initialized profile web at <home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797259730/profiles/web\n"
       },
-      "at": "2026-12-14T14:05:58.263Z"
+      "at": "2026-12-14T15:00:52.929Z"
     },
     {
       "id": "lifecycle.profile-initialized",
       "title": "isolated profile initialized from the shipped web template",
       "status": "pass",
-      "detail": "home=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797256917; profile=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797256917/profiles/web; initialized=true; sha256=94e933c2fd1d12f9d7930428288424dcbd54a06d82ce599da350374fab952596",
-      "at": "2026-12-14T14:05:58.264Z"
+      "detail": "home=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797259730; profile=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797259730/profiles/web; initialized=true; sha256=4b16b7e10658665e8e79135b22085103dc2c57c30012fbd40f56379b331d30cc",
+      "at": "2026-12-14T15:00:52.929Z"
     },
     {
       "id": "lifecycle.boot",
       "title": "`dsh --profile web --no-open --port 0` boots and prints its authenticated URL",
       "status": "pass",
-      "detail": "ready in 1822ms on port 53788; log=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/logs/web.log",
+      "detail": "ready in 1719ms on port 62653; log=<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/logs/web.log",
       "evidence": {
-        "url": "http://127.0.0.1:53788/?token=<redacted>",
-        "readyMs": 1822,
-        "pid": 84207
+        "url": "http://127.0.0.1:62653/?token=<redacted>",
+        "readyMs": 1719,
+        "pid": 5926
       },
-      "at": "2026-12-14T14:06:00.086Z"
+      "at": "2026-12-14T15:00:54.648Z"
     },
     {
       "id": "lifecycle.boot-warnings",
       "title": "boot log has no skipped-bundle or compatibility warnings",
       "status": "pass",
       "detail": "no skipped/incompatible/warning lines in the boot log",
-      "at": "2026-12-14T14:06:00.086Z"
+      "at": "2026-12-14T15:00:54.648Z"
     },
     {
       "id": "env.browser",
       "title": "Chrome launches through playwright-core (no automatic browser download)",
       "status": "pass",
       "detail": "Chrome 156.0.8078.48 (explicit Chrome-for-Testing executable); playwright-core 1.63.0 at <home>/Personal/openprojects/dsh-livery/node_modules/playwright-core/index.mjs",
-      "at": "2026-12-14T14:06:00.494Z"
+      "at": "2026-12-14T15:00:55.038Z"
     },
     {
       "id": "env.browser-version",
@@ -387,46 +387,46 @@
           "152.0.7977.130"
         ]
       },
-      "at": "2026-12-14T14:06:00.494Z"
+      "at": "2026-12-14T15:00:55.038Z"
     },
     {
       "id": "boot.token-exchange",
       "title": "launch token is exchanged for the signed cookie and dropped from the URL",
       "status": "pass",
-      "detail": "final url http://127.0.0.1:53788/; navigation 97ms",
+      "detail": "final url http://127.0.0.1:62653/; navigation 93ms",
       "evidence": {
-        "requestedUrl": "http://127.0.0.1:53788/?token=<redacted>",
-        "finalUrl": "http://127.0.0.1:53788/",
+        "requestedUrl": "http://127.0.0.1:62653/?token=<redacted>",
+        "finalUrl": "http://127.0.0.1:62653/",
         "tokenDropped": true,
-        "navigationMs": 97
+        "navigationMs": 93
       },
-      "at": "2026-12-14T14:06:00.718Z"
+      "at": "2026-12-14T15:00:55.264Z"
     },
     {
       "id": "boot.graph-entry",
       "title": "__DSH_BOOT__ lists client entry \"dsh-livery\"",
       "status": "pass",
-      "detail": "url plugins/??dsh-livery/client.js&rev=ac55b23a1958",
+      "detail": "url plugins/??dsh-livery/client.js&rev=11fbcd77035a",
       "evidence": {
         "entry": {
           "id": "dsh-livery",
-          "url": "plugins/??dsh-livery/client.js&rev=ac55b23a1958"
+          "url": "plugins/??dsh-livery/client.js&rev=11fbcd77035a"
         }
       },
-      "at": "2026-12-14T14:06:01.029Z"
+      "at": "2026-12-14T15:00:55.571Z"
     },
     {
       "id": "bundle.serves-client-js",
       "title": "plugin client bundle (boot-graph URL) is served as JavaScript",
       "status": "pass",
-      "detail": "GET /plugins/??dsh-livery/client.js&rev=ac55b23a1958 → 200 text/javascript; charset=utf-8 (277298 bytes)",
+      "detail": "GET /plugins/??dsh-livery/client.js&rev=11fbcd77035a → 200 text/javascript; charset=utf-8 (277298 bytes)",
       "evidence": {
-        "url": "http://127.0.0.1:53788/plugins/??dsh-livery/client.js&rev=ac55b23a1958",
+        "url": "http://127.0.0.1:62653/plugins/??dsh-livery/client.js&rev=11fbcd77035a",
         "status": 200,
         "contentType": "text/javascript; charset=utf-8",
         "bytes": 277298
       },
-      "at": "2026-12-14T14:06:01.047Z"
+      "at": "2026-12-14T15:00:55.590Z"
     },
     {
       "id": "bundle.requires-rev",
@@ -434,10 +434,10 @@
       "status": "pass",
       "detail": "GET graph URL without rev → 404",
       "evidence": {
-        "url": "http://127.0.0.1:53788/plugins/??dsh-livery/client.js",
+        "url": "http://127.0.0.1:62653/plugins/??dsh-livery/client.js",
         "status": 404
       },
-      "at": "2026-12-14T14:06:01.047Z"
+      "at": "2026-12-14T15:00:55.590Z"
     },
     {
       "id": "bundle.canonical-route",
@@ -447,50 +447,50 @@
       "evidence": {
         "canonicalStatus": 404,
         "canonicalNoRevStatus": 404,
-        "rev": "ac55b23a1958",
-        "entryUrl": "http://127.0.0.1:53788/plugins/??dsh-livery/client.js&rev=ac55b23a1958"
+        "rev": "11fbcd77035a",
+        "entryUrl": "http://127.0.0.1:62653/plugins/??dsh-livery/client.js&rev=11fbcd77035a"
       },
-      "at": "2026-12-14T14:06:01.047Z"
+      "at": "2026-12-14T15:00:55.591Z"
     },
     {
       "id": "bundle.gzip-budget",
       "title": "client bundle gzip stays within the final 73 KiB performance budget (host peers excluded)",
       "status": "pass",
-      "detail": "73774 bytes gzip / 277298 bytes raw (budget 74752 B / 73 KiB)",
+      "detail": "73773 bytes gzip / 277298 bytes raw (budget 74752 B / 73 KiB)",
       "evidence": {
-        "gzipBytes": 73774,
+        "gzipBytes": 73773,
         "rawBytes": 277298,
         "budgetBytes": 74752
       },
-      "at": "2026-12-14T14:06:01.052Z"
+      "at": "2026-12-14T15:00:55.596Z"
     },
     {
       "id": "handshake.stock-no-rows",
       "title": "stock default injects no first-frame rows (fail-safe stock)",
       "status": "pass",
       "detail": "__DSH_LIVERY_BOOT__ absent; skin style elements=0; body attribute=null",
-      "at": "2026-12-14T14:06:01.080Z"
+      "at": "2026-12-14T15:00:55.622Z"
     },
     {
       "id": "handshake.boot-global",
       "title": "first-frame handshake is asserted once a livery is configured",
       "status": "skip",
       "detail": "initial boot is stock (no rows expected); asserted after the settings apply step",
-      "at": "2026-12-14T14:06:01.080Z"
+      "at": "2026-12-14T15:00:55.622Z"
     },
     {
       "id": "handshake.echo",
       "title": "first-frame handshake is asserted once a livery is configured",
       "status": "skip",
       "detail": "initial boot is stock (no rows expected); asserted after the settings apply step",
-      "at": "2026-12-14T14:06:01.080Z"
+      "at": "2026-12-14T15:00:55.622Z"
     },
     {
       "id": "handshake.catalog-url",
       "title": "first-frame handshake is asserted once a livery is configured",
       "status": "skip",
       "detail": "initial boot is stock (no rows expected); asserted after the settings apply step",
-      "at": "2026-12-14T14:06:01.080Z"
+      "at": "2026-12-14T15:00:55.622Z"
     },
     {
       "id": "trust.no-cookie-401",
@@ -500,7 +500,7 @@
       "evidence": {
         "status": 401
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.wrong-token-rejected",
@@ -510,7 +510,7 @@
       "evidence": {
         "status": 401
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.token-exchange-303",
@@ -521,22 +521,22 @@
         "status": 303,
         "location": "./"
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.cookie-issued",
       "title": "browser trust: cookie issued",
       "status": "pass",
-      "detail": "Set-Cookie: Max-Age=2592000; Path=/; Expires=Wed, 13 Jan 2027 14:06:01 GMT; HttpOnly; SameSite=Strict",
+      "detail": "Set-Cookie: Max-Age=2592000; Path=/; Expires=Wed, 13 Jan 2027 15:00:55 GMT; HttpOnly; SameSite=Strict",
       "evidence": {
         "cookieNames": [
-          "dsh-auth-1aXtIvwoVP1_TOBtq00-3Kks4TvFg5CodYilXqvTVhA"
+          "dsh-auth-Fg2MYH8jl4HbyHZMdBfOX09CEbWmZvHWFhthxZ8bwa4"
         ],
         "setCookie": [
-          "dsh-auth-1aXtIvwoVP1_TOBtq00-3Kks4TvFg5CodYilXqvTVhA=v1.eyJ2ZXJzaW9uIjoxLCJhdXRob3JpdHkiOiIxMjcuMC4wLjE6NTM3ODgiLCJpc3N1ZWRBdCI6MTc5NzI1NzE2MTA4MywiZXhwaXJlc0F0IjoxNzk5ODQ5MTYxMDgzfQ.FqP-EHpUHsxiJTqjor75Mfu66nq9QK2TgYYfIEo4dL0; Max-Age=2592000; Path=/; Expires=Wed, 13 Jan 2027 14:06:01 GMT; HttpOnly; SameSite=Strict"
+          "dsh-auth-Fg2MYH8jl4HbyHZMdBfOX09CEbWmZvHWFhthxZ8bwa4=v1.eyJ2ZXJzaW9uIjoxLCJhdXRob3JpdHkiOiIxMjcuMC4wLjE6NjI2NTMiLCJpc3N1ZWRBdCI6MTc5NzI2MDQ1NTYyNSwiZXhwaXJlc0F0IjoxNzk5ODUyNDU1NjI1fQ.KukEYeEAi0rkTaK0nmEzPeTsS7Fx4y3jFkZaetETVrk; Max-Age=2592000; Path=/; Expires=Wed, 13 Jan 2027 15:00:55 GMT; HttpOnly; SameSite=Strict"
         ]
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.cookie-200",
@@ -548,7 +548,7 @@
         "contentType": "text/html; charset=utf-8",
         "bytes": 40459
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.bad-host-index-refused",
@@ -558,7 +558,7 @@
       "evidence": {
         "status": 401
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.bad-host-api-403",
@@ -568,7 +568,7 @@
       "evidence": {
         "status": 403
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.cross-origin-403",
@@ -578,7 +578,7 @@
       "evidence": {
         "status": 403
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "trust.cross-site-403",
@@ -588,21 +588,21 @@
       "evidence": {
         "status": 403
       },
-      "at": "2026-12-14T14:06:01.095Z"
+      "at": "2026-12-14T15:00:55.637Z"
     },
     {
       "id": "stock.no-body-attribute",
       "title": "stock boot leaves body without data-dsh-livery",
       "status": "pass",
       "detail": "data-dsh-livery=null",
-      "at": "2026-12-14T14:06:01.119Z"
+      "at": "2026-12-14T15:00:55.662Z"
     },
     {
       "id": "stock.no-livery-styles",
       "title": "stock boot injects no Livery skin style elements or handshake rows",
       "status": "pass",
       "detail": "0 skin style element(s); __DSH_LIVERY_BOOT__ present=false",
-      "at": "2026-12-14T14:06:01.120Z"
+      "at": "2026-12-14T15:00:55.662Z"
     },
     {
       "id": "stock.tokens-recorded",
@@ -614,28 +614,28 @@
         "--dsw-alias-label-primary": "#0f1115",
         "--dsw-alias-border-l1": "#0000000a"
       },
-      "at": "2026-12-14T14:06:01.120Z"
+      "at": "2026-12-14T15:00:55.662Z"
     },
     {
       "id": "stock.host-theme-source",
       "title": "host theme source is system (preference untouched)",
       "status": "pass",
       "detail": "html[data-ds-theme-source]=system body[data-ds-dark-theme]=null",
-      "at": "2026-12-14T14:06:01.120Z"
+      "at": "2026-12-14T15:00:55.662Z"
     },
     {
       "id": "stock.no-theme-write",
       "title": "no ui-theme row was written to the profile patch",
       "status": "pass",
       "detail": "no ui-theme row in profile patch",
-      "at": "2026-12-14T14:06:01.120Z"
+      "at": "2026-12-14T15:00:55.662Z"
     },
     {
       "id": "nav.sidebar-entry-present-stock",
       "title": "Livery sidebar row is present on a stock start (client navigation registration)",
       "status": "pass",
       "detail": "row #2 label \"视觉风格\" panellistSlot=true icon=true selected=false",
-      "at": "2026-12-14T14:06:01.123Z"
+      "at": "2026-12-14T15:00:55.665Z"
     },
     {
       "id": "catalog.serves-json",
@@ -643,9 +643,9 @@
       "status": "pass",
       "detail": "status 200, content-type application/json, cache-control no-store",
       "evidence": {
-        "url": "http://127.0.0.1:53788/livery/api/catalog"
+        "url": "http://127.0.0.1:62653/livery/api/catalog"
       },
-      "at": "2026-12-14T14:06:01.294Z"
+      "at": "2026-12-14T15:00:55.841Z"
     },
     {
       "id": "catalog.schema",
@@ -660,7 +660,7 @@
         "catalogProfile": "sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c",
         "previewsBase": "/livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/"
       },
-      "at": "2026-12-14T14:06:01.294Z"
+      "at": "2026-12-14T15:00:55.841Z"
     },
     {
       "id": "catalog.certified-identity",
@@ -696,14 +696,14 @@
           }
         }
       },
-      "at": "2026-12-14T14:06:01.294Z"
+      "at": "2026-12-14T15:00:55.841Z"
     },
     {
       "id": "catalog.cache-control-no-store",
       "title": "catalog is not cached",
       "status": "pass",
       "detail": "cache-control: no-store",
-      "at": "2026-12-14T14:06:01.294Z"
+      "at": "2026-12-14T15:00:55.841Z"
     },
     {
       "id": "catalog.gallery-size",
@@ -742,7 +742,7 @@
           "phosphor"
         ]
       },
-      "at": "2026-12-14T14:06:01.294Z"
+      "at": "2026-12-14T15:00:55.841Z"
     },
     {
       "id": "catalog.token-coverage",
@@ -755,28 +755,28 @@
         "missing": 0,
         "required": 4368
       },
-      "at": "2026-12-14T14:06:01.295Z"
+      "at": "2026-12-14T15:00:55.842Z"
     },
     {
       "id": "catalog.contrast-zero-failures",
       "title": "compiled catalog has 0 contrast failures",
       "status": "pass",
       "detail": "all liveries report contrastFailures=0",
-      "at": "2026-12-14T14:06:01.295Z"
+      "at": "2026-12-14T15:00:55.842Z"
     },
     {
       "id": "catalog.css-safety-clean",
       "title": "compiled catalog has 0 !important / 0 hash selectors",
       "status": "pass",
       "detail": "all liveries report cssSafety pass",
-      "at": "2026-12-14T14:06:01.295Z"
+      "at": "2026-12-14T15:00:55.842Z"
     },
     {
       "id": "catalog.livery-hashes",
       "title": "every compiled livery cssHash equals sha256(tokens+typography+layout)",
       "status": "pass",
       "detail": "28 livery hashes verified",
-      "at": "2026-12-14T14:06:01.295Z"
+      "at": "2026-12-14T15:00:55.842Z"
     },
     {
       "id": "catalog.css-budget",
@@ -903,7 +903,7 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:01.295Z"
+      "at": "2026-12-14T15:00:55.842Z"
     },
     {
       "id": "catalog.style-vocabulary",
@@ -933,7 +933,7 @@
           "border": 18
         }
       },
-      "at": "2026-12-14T14:06:01.295Z"
+      "at": "2026-12-14T15:00:55.842Z"
     },
     {
       "id": "catalog.capabilities",
@@ -1026,7 +1026,7 @@
           "host-font-role-hooks": true
         }
       },
-      "at": "2026-12-14T14:06:01.296Z"
+      "at": "2026-12-14T15:00:55.842Z"
     },
     {
       "id": "previews.assets-served",
@@ -1035,16 +1035,16 @@
       "detail": "112/112 preview assets HTTP 200 image/svg+xml under /livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/ (28 liveries × zh/en × light/dark)",
       "evidence": {
         "base": "/livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/",
-        "sample": "http://127.0.0.1:53788/livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/fjord-zh-light.svg"
+        "sample": "http://127.0.0.1:62653/livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/fjord-zh-light.svg"
       },
-      "at": "2026-12-14T14:06:01.342Z"
+      "at": "2026-12-14T15:00:55.881Z"
     },
     {
       "id": "previews.unknown-404",
       "title": "unknown preview asset returns 404",
       "status": "pass",
       "detail": "unknown file → 404",
-      "at": "2026-12-14T14:06:01.342Z"
+      "at": "2026-12-14T15:00:55.881Z"
     },
     {
       "id": "previews.profile-isolation",
@@ -1052,19 +1052,19 @@
       "status": "pass",
       "detail": "cross-profile asset /livery/assets/previews/sha256:d2be3f5cfc144f4200185faa05cda85830d64a103eec6b8cf6262f22a4c43150/fjord-zh-light.svg → 404 (404 expected)",
       "evidence": {
-        "url": "http://127.0.0.1:53788/livery/assets/previews/sha256:d2be3f5cfc144f4200185faa05cda85830d64a103eec6b8cf6262f22a4c43150/fjord-zh-light.svg",
+        "url": "http://127.0.0.1:62653/livery/assets/previews/sha256:d2be3f5cfc144f4200185faa05cda85830d64a103eec6b8cf6262f22a4c43150/fjord-zh-light.svg",
         "status": 404,
         "catalogProfile": "sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c",
         "foreignProfile": "sha256:d2be3f5cfc144f4200185faa05cda85830d64a103eec6b8cf6262f22a4c43150"
       },
-      "at": "2026-12-14T14:06:01.342Z"
+      "at": "2026-12-14T15:00:55.881Z"
     },
     {
       "id": "catalog.get-only-405",
       "title": "catalog route is GET-only (POST → 405)",
       "status": "pass",
       "detail": "POST /livery/api/catalog → 405",
-      "at": "2026-12-14T14:06:01.342Z"
+      "at": "2026-12-14T15:00:55.881Z"
     },
     {
       "id": "nav.sidebar-entry",
@@ -1127,21 +1127,21 @@
           "Visual Style"
         ]
       },
-      "at": "2026-12-14T14:06:02.164Z"
+      "at": "2026-12-14T15:00:56.659Z"
     },
     {
       "id": "nav.row-order",
       "title": "Livery row comes after the existing plugin rows (order 30)",
       "status": "pass",
       "detail": "row #2; existing plugin rows at [0,1]; rows: 插件, 自动化任务, 视觉风格, 更多",
-      "at": "2026-12-14T14:06:02.164Z"
+      "at": "2026-12-14T15:00:56.659Z"
     },
     {
       "id": "nav.above-workspaces",
       "title": "Livery row sits above the workspace section in the sidebar",
       "status": "pass",
       "detail": "navBeforeWorkspaces=true rowTop=190 workspacesTop=0 workspacesHeight=0",
-      "at": "2026-12-14T14:06:02.164Z"
+      "at": "2026-12-14T15:00:56.659Z"
     },
     {
       "id": "nav.main-panel",
@@ -1162,14 +1162,14 @@
           "bodyTextStart": "新会话\n⌥\n⌘\nN\n插件\n自动化任务\n视觉风格\n更多\n工作区\n默认工作区\n新会话\n更多\n视觉风格\nv0.2.6\n\n挑选配色、字体和界面细节。\n\n风格\n壁纸\n默认外观\n当前视觉风格\n默认外观\n\nDSH 自带的默认外观。\n\n恢复默认外观\nID\nstock\n全部\n静谧\n自然\n明亮\n复古\n霓虹\n深色\n更多筛选\n预览语言\n跟随 "
         }
       },
-      "at": "2026-12-14T14:06:02.165Z"
+      "at": "2026-12-14T15:00:56.660Z"
     },
     {
       "id": "nav.conversation-hidden",
       "title": "the conversation is replaced while the Livery panel is selected",
       "status": "pass",
       "detail": "composer visible=false; conversation copy visible=false; body starts: 新会话 ⌥ ⌘ N 插件 自动化任务 视觉风格 更多 工作区 默认工作区 新会话 更多 视觉风格 v0.2.6 挑选配色、字体和界面细节。 风格 壁纸 默认外观 当前视觉风格 默认外观 DSH 自带的默认外观。 恢复默认外观 ID stoc",
-      "at": "2026-12-14T14:06:02.165Z"
+      "at": "2026-12-14T15:00:56.660Z"
     },
     {
       "id": "nav.settings-section-absent",
@@ -1184,7 +1184,7 @@
           "Agent 预设"
         ]
       },
-      "at": "2026-12-14T14:06:02.755Z"
+      "at": "2026-12-14T15:00:57.236Z"
     },
     {
       "id": "nav.settings-open-path",
@@ -1194,21 +1194,21 @@
       "evidence": {
         "via": "account-menu"
       },
-      "at": "2026-12-14T14:06:02.755Z"
+      "at": "2026-12-14T15:00:57.236Z"
     },
     {
       "id": "nav.panel-still-selected",
       "title": "closing the settings dialog returns to the selected Livery panel",
       "status": "pass",
       "detail": "panel visible=true; selected row \"视觉风格\"",
-      "at": "2026-12-14T14:06:02.799Z"
+      "at": "2026-12-14T15:00:57.280Z"
     },
     {
       "id": "copy.selfcheck-labels-zh",
       "title": "zh self-check uses the round-12 plain-language labels (启动信息 / 样式覆盖 / 协议校验码)",
       "status": "pass",
       "detail": "missing=[]; panel=自检 收起自检 启动信息 没有启动数据 no first-frame payload 适配器: dsh-0.2.2-rc.1-r1 协议校验码: 51e8eb37e1f9 插件版本: 0.2.6 宿主版本: 0.2.2-rc.1 颜色模式: 浅色 语言: zh 目录: 已加载 目录分组: sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 配置中的视觉风格: stock 实际应用的视觉",
-      "at": "2026-12-14T14:06:02.837Z"
+      "at": "2026-12-14T15:00:57.318Z"
     },
     {
       "id": "gallery.cards",
@@ -1331,28 +1331,28 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:03.075Z"
+      "at": "2026-12-14T15:00:57.555Z"
     },
     {
       "id": "gallery.aria-label",
       "title": "gallery region exposes the renamed accessible label",
       "status": "pass",
       "detail": "aria-label=\"视觉风格画廊\" (expected \"视觉风格画廊\")",
-      "at": "2026-12-14T14:06:03.077Z"
+      "at": "2026-12-14T15:00:57.557Z"
     },
     {
       "id": "gallery.thumbnails",
       "title": "every livery card shows a loaded preview thumbnail",
       "status": "pass",
       "detail": "28/28 thumbs, broken: none",
-      "at": "2026-12-14T14:06:03.077Z"
+      "at": "2026-12-14T15:00:57.557Z"
     },
     {
       "id": "gallery.no-error-state",
       "title": "gallery is not in an error/catalog-unavailable state",
       "status": "pass",
       "detail": "0 livery-error node(s)",
-      "at": "2026-12-14T14:06:03.079Z"
+      "at": "2026-12-14T15:00:57.559Z"
     },
     {
       "id": "previewLocale.tab-present",
@@ -1385,21 +1385,21 @@
         },
         "hostPreviewLocale": "zh"
       },
-      "at": "2026-12-14T14:06:03.148Z"
+      "at": "2026-12-14T15:00:57.633Z"
     },
     {
       "id": "previewLocale.tab-labels",
       "title": "the segmented control labels and hint match the host locale copy",
       "status": "pass",
       "detail": "texts=[follow:\"跟随 DSH\", zh:\"中文\", en:\"English\"]; title=\"只改变预览图；已应用风格跟随 DSH 语言。\" (expected \"只改变预览图；已应用风格跟随 DSH 语言。\")",
-      "at": "2026-12-14T14:06:03.148Z"
+      "at": "2026-12-14T15:00:57.633Z"
     },
     {
       "id": "copy.state-strings",
       "title": "acceptance label constants match the round-12 rewritten copy for the non-happy-path states (unit-covered)",
       "status": "pass",
       "detail": "zh.catalogUnavailable=\"视觉风格暂时无法加载\"; zh.writeRefused=\"宿主没有保存这套视觉风格。\"; en.catalogUnavailable=\"Visual styles are unavailable right now\"; en.writeRefused=\"The host did not save this visual style.\"",
-      "at": "2026-12-14T14:06:03.148Z"
+      "at": "2026-12-14T15:00:57.633Z"
     },
     {
       "id": "previewLocale.default-follow",
@@ -1417,49 +1417,49 @@
         ],
         "hostPreviewLocale": "zh"
       },
-      "at": "2026-12-14T14:06:03.150Z"
+      "at": "2026-12-14T15:00:57.636Z"
     },
     {
       "id": "previewLocale.switch-en",
       "title": "switching the preview language to English pins every thumbnail to -en- SVG URLs",
       "status": "pass",
       "detail": "28 thumbs; -en-=28; pressed=follow,zh,en*",
-      "at": "2026-12-14T14:06:03.247Z"
+      "at": "2026-12-14T15:00:57.745Z"
     },
     {
       "id": "previewLocale.switch-zh",
       "title": "switching the preview language to 中文 pins every thumbnail to -zh- SVG URLs",
       "status": "pass",
       "detail": "28 thumbs; -zh-=28; pressed=follow,zh*,en",
-      "at": "2026-12-14T14:06:03.335Z"
+      "at": "2026-12-14T15:00:57.832Z"
     },
     {
       "id": "previewLocale.follow-restores",
       "title": "switching back to Follow DSH restores thumbnails to the host preview locale without changing card copy",
       "status": "pass",
       "detail": "follow pressed=true; thumb locales=[\"zh\"]; card copy unchanged while pinned=true",
-      "at": "2026-12-14T14:06:03.362Z"
+      "at": "2026-12-14T15:00:57.860Z"
     },
     {
       "id": "shell.version-badge",
       "title": "the Visual Style title keeps its adjacent plugin version badge",
       "status": "pass",
       "detail": "badge=\"v0.2.6\" expected=\"v0.2.6\" title=\"视觉风格\" inTitleRow=true",
-      "at": "2026-12-14T14:06:03.363Z"
+      "at": "2026-12-14T15:00:57.861Z"
     },
     {
       "id": "gallery.page-tabs",
       "title": "visual studio exposes 视觉风格 / 壁纸 page tabs with the style tab selected by default",
       "status": "pass",
       "detail": "tabs=[{\"id\":\"style\",\"role\":\"tab\",\"selected\":true,\"text\":\"风格\"},{\"id\":\"wallpaper\",\"role\":\"tab\",\"selected\":false,\"text\":\"壁纸\"}]; stylePanel=true; wallpaperPanel=false; expected texts 风格|壁纸",
-      "at": "2026-12-14T14:06:03.363Z"
+      "at": "2026-12-14T15:00:57.861Z"
     },
     {
       "id": "gallery.family-chips",
       "title": "primary filter row shows 全部 + six family chips in display order",
       "status": "pass",
       "detail": "chips=all:全部*, calm:静谧, nature:自然, light:明亮, retro:复古, vivid:霓虹, dark:深色",
-      "at": "2026-12-14T14:06:03.363Z"
+      "at": "2026-12-14T15:00:57.861Z"
     },
     {
       "id": "gallery.family-sections",
@@ -1514,126 +1514,126 @@
           "dark": 4
         }
       },
-      "at": "2026-12-14T14:06:03.363Z"
+      "at": "2026-12-14T15:00:57.861Z"
     },
     {
       "id": "gallery.family-mapping",
       "title": "family assignment follows the nature→calm→light→retro→vivid→dark tag priority for every style",
       "status": "pass",
       "detail": "28/28 cards mapped to the priority-picked family",
-      "at": "2026-12-14T14:06:03.363Z"
+      "at": "2026-12-14T15:00:57.861Z"
     },
     {
       "id": "gallery.more-filters",
       "title": "更多筛选 reveals the 16 tag chips and collapses again",
       "status": "pass",
       "detail": "more-filters found=true; expanded=false; tag chips visible=0",
-      "at": "2026-12-14T14:06:03.363Z"
+      "at": "2026-12-14T15:00:57.861Z"
     },
     {
       "id": "gallery.more-filters-expanded",
       "title": "expanded 更多筛选 shows the tag chips (aria-expanded=true)",
       "status": "pass",
       "detail": "expanded=true; tag chips=16; toggle text=\"收起筛选\"",
-      "at": "2026-12-14T14:06:03.399Z"
+      "at": "2026-12-14T15:00:57.896Z"
     },
     {
       "id": "gallery.more-filters-collapsed",
       "title": "collapsing 更多筛选 hides the tag chips again",
       "status": "pass",
       "detail": "expanded=false; tag chips=0",
-      "at": "2026-12-14T14:06:03.432Z"
+      "at": "2026-12-14T15:00:57.929Z"
     },
     {
       "id": "gallery.family-filter",
       "title": "selecting a family chip narrows the one grid to that family without duplicating a section heading",
       "status": "pass",
       "detail": "sections=[nature:4]; cards=4 (expected nature=4)",
-      "at": "2026-12-14T14:06:03.669Z"
+      "at": "2026-12-14T15:00:58.166Z"
     },
     {
       "id": "gallery.card-keyboard",
       "title": "roving focus walks the flattened card list",
       "status": "pass",
       "detail": "focus after ArrowRight=\"bauhaus\" (expected \"bauhaus\" after \"cinnabar\")",
-      "at": "2026-12-14T14:06:04.133Z"
+      "at": "2026-12-14T15:00:58.620Z"
     },
     {
       "id": "search.accessible-name",
       "title": "gallery search exposes the renamed accessible name",
       "status": "pass",
       "detail": "search accessible name \"搜索视觉风格\" (expected \"搜索视觉风格\")",
-      "at": "2026-12-14T14:06:04.147Z"
+      "at": "2026-12-14T15:00:58.634Z"
     },
     {
       "id": "search.name",
       "title": "search: localized name filters to its card",
       "status": "pass",
       "detail": "query \"峡湾\" → 1 card(s): fjord",
-      "at": "2026-12-14T14:06:04.513Z"
+      "at": "2026-12-14T15:00:58.997Z"
     },
     {
       "id": "search.id",
       "title": "search: livery id filters to its card",
       "status": "pass",
       "detail": "query \"fjord\" → 1 card(s): fjord",
-      "at": "2026-12-14T14:06:04.873Z"
+      "at": "2026-12-14T15:00:59.357Z"
     },
     {
       "id": "search.tag",
       "title": "search: localized tag label filters the gallery",
       "status": "pass",
       "detail": "query \"安静\" → 7 card(s): catppuccin, moss, linen, everforest, fjord, nord, celadon",
-      "at": "2026-12-14T14:06:05.243Z"
+      "at": "2026-12-14T15:00:59.727Z"
     },
     {
       "id": "search.empty-state",
       "title": "search-empty state renders for an unknown query",
       "status": "pass",
       "detail": "0 card(s) remain; panel text: 视觉风格 v0.2.6 挑选配色、字体和界面细节。 风格 壁纸 默认外观 当前视觉风格 默认外观 DSH 自带的默认外观。 恢复默认外观 ID stock 清空搜索 全部 静谧 自然 明亮 复古 霓虹 深色 更多筛选 预览语言 跟随 DSH 中文 English 可用视觉风格 0 种视觉风格 没有匹配的视觉风格换一个名称、ID 或标签试试。清除筛选 方向键切换；回车预览。 自检 展开自检 DSH Livery 0.2.6 · 适配 DS",
-      "at": "2026-12-14T14:06:05.671Z"
+      "at": "2026-12-14T15:01:00.156Z"
     },
     {
       "id": "keyboard.arrow-right",
       "title": "ArrowRight moves roving focus to the next card",
       "status": "pass",
       "detail": "focus moved to \"bauhaus\" (expected \"bauhaus\")",
-      "at": "2026-12-14T14:06:06.222Z"
+      "at": "2026-12-14T15:01:00.707Z"
     },
     {
       "id": "keyboard.home",
       "title": "Home moves roving focus to the first card",
       "status": "pass",
       "detail": "focus is \"cinnabar\"",
-      "at": "2026-12-14T14:06:06.350Z"
+      "at": "2026-12-14T15:01:00.834Z"
     },
     {
       "id": "keyboard.end",
       "title": "End moves roving focus to the last card",
       "status": "pass",
       "detail": "focus is \"celadon\" (expected \"celadon\")",
-      "at": "2026-12-14T14:06:06.477Z"
+      "at": "2026-12-14T15:01:00.960Z"
     },
     {
       "id": "preview.previewing",
       "title": "previewing a different skin sets the preview attribute and tokens",
       "status": "pass",
       "detail": "body attr=plum tokens={\"--dsw-alias-bg-base\":\"#f7f2f5\",\"--dsw-alias-label-primary\":\"#2a1c25\",\"--dsw-alias-border-l1\":\"#0000000a\"} expected=[\"rgb(247, 242, 245)\",\"rgb(42, 28, 37)\",\"rgba(0, 0, 0, 0.04)\"]",
-      "at": "2026-12-14T14:06:06.604Z"
+      "at": "2026-12-14T15:01:01.084Z"
     },
     {
       "id": "preview.style-element",
       "title": "preview uses a transient Livery style element",
       "status": "pass",
       "detail": "0 → 1 livery style element(s)",
-      "at": "2026-12-14T14:06:06.604Z"
+      "at": "2026-12-14T15:01:01.084Z"
     },
     {
       "id": "preview.card-state",
       "title": "the previewed card reports the previewing state",
       "status": "pass",
       "detail": "data-state=preview",
-      "at": "2026-12-14T14:06:06.607Z"
+      "at": "2026-12-14T15:01:01.086Z"
     },
     {
       "id": "preview.cancel",
@@ -1644,70 +1644,70 @@
         "beforeAttr": null,
         "afterAttr": null
       },
-      "at": "2026-12-14T14:06:06.729Z"
+      "at": "2026-12-14T15:01:01.210Z"
     },
     {
       "id": "preview.cancel-style",
       "title": "Cancel removes the transient preview style element",
       "status": "pass",
       "detail": "1 → 0 livery style element(s)",
-      "at": "2026-12-14T14:06:06.729Z"
+      "at": "2026-12-14T15:01:01.210Z"
     },
     {
       "id": "previewLocale.apply-copy",
       "title": "Apply control copy is unchanged while a preview language is pinned",
       "status": "pass",
       "detail": "pinned=true; apply text \"应用此视觉风格\" (expected \"应用此视觉风格\")",
-      "at": "2026-12-14T14:06:06.797Z"
+      "at": "2026-12-14T15:01:01.279Z"
     },
     {
       "id": "apply.commits",
       "title": "Apply commits the previewed skin as the active livery",
       "status": "pass",
       "detail": "body attr=fjord (expected fjord)",
-      "at": "2026-12-14T14:06:06.871Z"
+      "at": "2026-12-14T15:01:01.352Z"
     },
     {
       "id": "apply.card-state",
       "title": "the applied card reports the current state",
       "status": "pass",
       "detail": "data-state=active",
-      "at": "2026-12-14T14:06:06.946Z"
+      "at": "2026-12-14T15:01:01.413Z"
     },
     {
       "id": "apply.previewbar-cleared",
       "title": "the transient preview bar is gone after Apply",
       "status": "pass",
       "detail": "0 preview bar(s) remain",
-      "at": "2026-12-14T14:06:06.948Z"
+      "at": "2026-12-14T15:01:01.415Z"
     },
     {
       "id": "panel.no-degraded-notice",
       "title": "optional-only capability fallbacks do not surface as a degraded notice on the Livery page (runtime stays ready)",
       "status": "pass",
       "detail": "0 livery-degraded notice(s) with all required capabilities available",
-      "at": "2026-12-14T14:06:06.948Z"
+      "at": "2026-12-14T15:01:01.416Z"
     },
     {
       "id": "panel.no-offline-notice",
       "title": "the Livery page is not in catalog-unavailable state",
       "status": "pass",
       "detail": "0 livery-offline notice(s)",
-      "at": "2026-12-14T14:06:06.949Z"
+      "at": "2026-12-14T15:01:01.416Z"
     },
     {
       "id": "copy.selfcheck-labels-zh-active",
       "title": "zh self-check shows the full plain-language label set with an active style (incl. 未限定范围的变量)",
       "status": "pass",
       "detail": "missing=[]; panel=自检 收起自检 启动信息 没有启动数据 no first-frame payload 适配器: dsh-0.2.2-rc.1-r1 协议校验码: 51e8eb37e1f9 插件版本: 0.2.6 宿主版本: 0.2.2-rc.1 颜色模式: 浅色 语言: zh 目录: 已加载 目录分组: sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 配置中的视觉风格: fjord 实际应用的视觉风格: fjord 运行时轴 Full",
-      "at": "2026-12-14T14:06:07.034Z"
+      "at": "2026-12-14T15:01:01.498Z"
     },
     {
       "id": "previewLocale.apply-with-pinned",
       "title": "a pinned preview language survives Apply (thumbnails only) and the applied state is otherwise unchanged",
       "status": "pass",
       "detail": "en pressed=true; thumb locales=[\"en\"]",
-      "at": "2026-12-14T14:06:07.268Z"
+      "at": "2026-12-14T15:01:01.731Z"
     },
     {
       "id": "apply.one-mutation",
@@ -1722,14 +1722,14 @@
         "updatedInPlace": false,
         "skinRow": "- id: livery\n  name: dsh-livery\n  config:\n    skinId: fjord\n"
       },
-      "at": "2026-12-14T14:06:07.346Z"
+      "at": "2026-12-14T15:01:01.815Z"
     },
     {
       "id": "apply.persists",
       "title": "applied skin survives a hard reload (boot injection + client ready)",
       "status": "pass",
       "detail": "body attr=fjord handshake.skinId=fjord cssHash=sha256:6e32567a20419…",
-      "at": "2026-12-14T14:06:07.666Z"
+      "at": "2026-12-14T15:01:02.185Z"
     },
     {
       "id": "handshake.applied-boot",
@@ -1753,7 +1753,7 @@
         "entryId": "livery",
         "diagnostics": []
       },
-      "at": "2026-12-14T14:06:07.666Z"
+      "at": "2026-12-14T15:01:02.185Z"
     },
     {
       "id": "handshake.certified-adapter",
@@ -1783,21 +1783,21 @@
           }
         }
       },
-      "at": "2026-12-14T14:06:07.666Z"
+      "at": "2026-12-14T15:01:02.185Z"
     },
     {
       "id": "handshake.applied-skin",
       "title": "configured skin is echoed by the boot handshake",
       "status": "pass",
       "detail": "handshake.skinId=fjord (expected fjord)",
-      "at": "2026-12-14T14:06:07.666Z"
+      "at": "2026-12-14T15:01:02.185Z"
     },
     {
       "id": "nav.panel-after-reload",
       "title": "after a hard reload the Livery panel opens again from the sidebar row and shows the persisted skin",
       "status": "pass",
       "detail": "via=sidebar-panellist; panel visible=true; selected \"视觉风格\"",
-      "at": "2026-12-14T14:06:08.816Z"
+      "at": "2026-12-14T15:01:03.333Z"
     },
     {
       "id": "plugin.detail-no-config-slot",
@@ -1810,7 +1810,7 @@
         "detailKeysPresent": true,
         "forbidden": []
       },
-      "at": "2026-12-14T14:06:08.868Z"
+      "at": "2026-12-14T15:01:03.383Z"
     },
     {
       "id": "plugin.detail-section-renders",
@@ -1896,14 +1896,14 @@
           "boundary": "插件更新后请重新加载。"
         }
       },
-      "at": "2026-12-14T14:06:09.573Z"
+      "at": "2026-12-14T15:01:04.020Z"
     },
     {
       "id": "plugin.detail-config-slot-clean",
       "title": "contributed Livery detail nodes render outside the host config-body slot on the bundle page",
       "status": "pass",
       "detail": "config sections=0; Livery nodes=18; inside config=0",
-      "at": "2026-12-14T14:06:09.573Z"
+      "at": "2026-12-14T15:01:04.020Z"
     },
     {
       "id": "plugin.detail-subject-filter",
@@ -1926,7 +1926,7 @@
           "items": 4
         }
       },
-      "at": "2026-12-14T14:06:10.303Z"
+      "at": "2026-12-14T15:01:04.751Z"
     },
     {
       "id": "theme.light-tokens",
@@ -1945,28 +1945,28 @@
           "--dsw-alias-border-l1": "#0000000a"
         }
       },
-      "at": "2026-12-14T14:06:10.377Z"
+      "at": "2026-12-14T15:01:04.824Z"
     },
     {
       "id": "theme.tokens-change-with-skin",
       "title": "applying a livery changes the computed host tokens versus the stock baseline",
       "status": "pass",
       "detail": "livery light tokens [\"rgb(240, 243, 246)\",\"rgb(27, 39, 51)\",\"rgba(0, 0, 0, 0.04)\"] vs stock [\"rgb(255, 255, 255)\",\"rgb(15, 17, 21)\",\"rgba(0, 0, 0, 0.04)\"]",
-      "at": "2026-12-14T14:06:10.377Z"
+      "at": "2026-12-14T15:01:04.824Z"
     },
     {
       "id": "theme.host-preference",
       "title": "host theme source stays system and no ui-theme row is written",
       "status": "pass",
       "detail": "html[data-ds-theme-source]=system",
-      "at": "2026-12-14T14:06:10.377Z"
+      "at": "2026-12-14T15:01:04.824Z"
     },
     {
       "id": "theme.host-preference-file",
       "title": "profile patch contains no ui-theme writes",
       "status": "pass",
       "detail": "no ui-theme row",
-      "at": "2026-12-14T14:06:10.377Z"
+      "at": "2026-12-14T15:01:04.825Z"
     },
     {
       "id": "handshake.catalog-identity",
@@ -1987,7 +1987,7 @@
           "catalogProfile": "sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c"
         }
       },
-      "at": "2026-12-14T14:06:10.377Z"
+      "at": "2026-12-14T15:01:04.825Z"
     },
     {
       "id": "handshake.body-hash-catalog",
@@ -1998,7 +1998,7 @@
         "bodyHash": "sha256:6e32567a204191d0283fbfc9a7ad9712c64232e08bf5325697fb9b83ce3ddd99",
         "catalogCssHash": "sha256:6e32567a204191d0283fbfc9a7ad9712c64232e08bf5325697fb9b83ce3ddd99"
       },
-      "at": "2026-12-14T14:06:10.378Z"
+      "at": "2026-12-14T15:01:04.825Z"
     },
     {
       "id": "handshake.hash-equality",
@@ -2028,7 +2028,7 @@
           "4f9c2c76ec19ed9dab3626ce626476670782da7f0faf3da83bb69dd472a0e470"
         ]
       },
-      "at": "2026-12-14T14:06:10.378Z"
+      "at": "2026-12-14T15:01:04.825Z"
     },
     {
       "id": "handshake.hash-style-text",
@@ -2058,7 +2058,7 @@
           "4f9c2c76ec19ed9dab3626ce626476670782da7f0faf3da83bb69dd472a0e470"
         ]
       },
-      "at": "2026-12-14T14:06:10.378Z"
+      "at": "2026-12-14T15:01:04.825Z"
     },
     {
       "id": "handshake.boot-style-adopted",
@@ -2088,7 +2088,7 @@
           "4f9c2c76ec19ed9dab3626ce626476670782da7f0faf3da83bb69dd472a0e470"
         ]
       },
-      "at": "2026-12-14T14:06:10.378Z"
+      "at": "2026-12-14T15:01:04.825Z"
     },
     {
       "id": "css.token-scoping",
@@ -2100,14 +2100,14 @@
         "ruleCount": 0,
         "errors": []
       },
-      "at": "2026-12-14T14:06:10.378Z"
+      "at": "2026-12-14T15:01:04.826Z"
     },
     {
       "id": "css.no-important",
       "title": "Livery CSS contains 0 !important",
       "status": "pass",
       "detail": "0 occurrence(s)",
-      "at": "2026-12-14T14:06:10.378Z"
+      "at": "2026-12-14T15:01:04.826Z"
     },
     {
       "id": "css.no-hash-selectors",
@@ -2118,7 +2118,7 @@
         "ruleCount": 0,
         "errors": []
       },
-      "at": "2026-12-14T14:06:10.378Z"
+      "at": "2026-12-14T15:01:04.826Z"
     },
     {
       "id": "theme.dark-tokens",
@@ -2137,14 +2137,14 @@
           "--dsw-alias-border-l1": "#ffffff0f"
         }
       },
-      "at": "2026-12-14T14:06:10.461Z"
+      "at": "2026-12-14T15:01:04.908Z"
     },
     {
       "id": "theme.light-restored",
       "title": "returning to light restores exactly the light token branch",
       "status": "pass",
       "detail": "tokens={\"--dsw-alias-bg-base\":\"#f0f3f6\",\"--dsw-alias-label-primary\":\"#1b2733\",\"--dsw-alias-border-l1\":\"#0000000a\"}",
-      "at": "2026-12-14T14:06:10.560Z"
+      "at": "2026-12-14T15:01:05.009Z"
     },
     {
       "id": "theme.forced-colors",
@@ -2157,14 +2157,14 @@
         "bg": "rgb(255, 255, 255)",
         "color": "rgb(0, 0, 0)"
       },
-      "at": "2026-12-14T14:06:10.915Z"
+      "at": "2026-12-14T15:01:05.363Z"
     },
     {
       "id": "web.multi-tab",
       "title": "a second tab loads the same committed livery",
       "status": "pass",
       "detail": "tab2 attr=fjord tokens={\"--dsw-alias-bg-base\":\"#f0f3f6\",\"--dsw-alias-label-primary\":\"#1b2733\",\"--dsw-alias-border-l1\":\"#0000000a\"}",
-      "at": "2026-12-14T14:06:11.598Z"
+      "at": "2026-12-14T15:01:06.047Z"
     },
     {
       "id": "fonts.zh-cjk",
@@ -2966,7 +2966,7 @@
         "791": "\"",
         "792": "}"
       },
-      "at": "2026-12-14T14:06:11.681Z"
+      "at": "2026-12-14T15:01:06.143Z"
     },
     {
       "id": "fonts.zh-role-hooks",
@@ -2978,14 +2978,14 @@
         "roleCode": "\"SFMono-Regular\",Consolas,\"Liberation Mono\",\"Noto Sans Mono CJK SC\",monospace",
         "resolvedCodeFamily": "\"SFMono-Regular\",Consolas,\"Liberation Mono\",\"Noto Sans Mono CJK SC\",monospace, \"SF Mono\", \"JetBrains Mono\", \"Fira Code\", Consolas, \"Liberation Mono\", Menlo, Courier, \"PingFang SC\", \"Microsoft YaHei\""
       },
-      "at": "2026-12-14T14:06:11.681Z"
+      "at": "2026-12-14T15:01:06.144Z"
     },
     {
       "id": "fonts.zh-document-check",
       "title": "document.fonts.check() finds a CJK family from the stack",
       "status": "pass",
       "detail": "document.fonts.check(14px \"Hiragino Sans GB\") = true",
-      "at": "2026-12-14T14:06:11.681Z"
+      "at": "2026-12-14T15:01:06.144Z"
     },
     {
       "id": "fonts.en-latin",
@@ -3722,21 +3722,21 @@
         "726": "\"",
         "727": "}"
       },
-      "at": "2026-12-14T14:06:14.040Z"
+      "at": "2026-12-14T15:01:08.485Z"
     },
     {
       "id": "locale.en-gallery",
       "title": "English shell shows the Livery sidebar entry and English panel copy",
       "status": "pass",
       "detail": "sidebar row label \"Visual Style\" (expected \"Visual Style\"); via=sidebar-panellist",
-      "at": "2026-12-14T14:06:14.489Z"
+      "at": "2026-12-14T15:01:08.939Z"
     },
     {
       "id": "previewLocale.en-follow",
       "title": "Follow DSH follows the English host locale for thumbnails",
       "status": "pass",
       "detail": "28 thumbs; locales=[\"en\"]; follow pressed=true",
-      "at": "2026-12-14T14:06:14.493Z"
+      "at": "2026-12-14T15:01:08.943Z"
     },
     {
       "id": "selfcheck.capabilities",
@@ -3810,14 +3810,14 @@
         },
         "text": "自检\n收起自检\n启动信息\n\n已加载\n\n适配器: dsh-0.2.2-rc.1-r1\n\n协议校验码: 51e8eb37e1f9\n\n插件版本: 0.2.6\n\n宿主版本: 0.2.2-rc.1\n\n颜色模式: 浅色\n\n语言: zh\n\n目录: 已加载\n\n目录分组: sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c\n\n配置中的视觉风格: fjord\n\n实际应用的视觉风格: fjord\n\n运行时轴\n\nFull\n\npalette: Full\n\ntypography: Full\n\ngeometry: Full\n\nborder: Full\n\nelevation: Full\n\nmaterial: Full\n\nchrome: Inherited\n\ndensity: Inherited\n\ntranscriptWidth: Inherited\n\ntexture: Inherited\n\nstudioDecoration: Full\n\nnavigationStructure: Inherited\n\nmessageFlow: Inherited\n\nmessageUser: Inherited\n\nmessageAssistant: Inherited\n\nornament: Inherited\n\nmotion: Inherited\n\n宿主能力\n\n7/10 可用\n\nforced-colors\n可用\nhost-density-tokens\n不可用\nhost-font-family\n可用\n必需\nhost-font-role-hooks\n可用\nhost-message-flow\n不可用\nhost-transcript-width\n不可用\nreduced-motion\n可用\nreduced-transparency\n可用\nsurface-material\n可用\ntheme-css\n可用\n必需\n对比度\n\n162 项全部达标\n\n样式覆盖\n\n84/72/0 项\n\nCSS 安全\n\n通过\n\n!important 规则：0 · 哈希类选择器：0 · 远程 URL：0 · 未限定范围的变量：0 · 固定 z-index：0\n\n降级能力\n\n无\n\n缺少可选布局：。\n\n诊断信息\n复制诊断信息\nDSH Livery（dsh-livery）诊断信息\n\n## 环境\n插件版本：0.2.6\n适配器：dsh-0.2.2-rc.1-r1\n协议校验码：51e8eb37e1f9\n宿主版本：0.2.2-rc.1\n目录分组：sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c\n语言：zh\n颜色模式：浅色\n\n## 启动信息\n启动信息：已加载\n\n## 目录\n目录：已加载\n\n## 配置\n配置中的视觉风格：fjord\n实际应用的视觉风格：fjord\n\n## 能力\nforced-colors：可用 [可选]\nhost-density-tokens：不可用 [可选]\nhost-font-family：可用 [必需]\nhost-font-role-hooks：可用 [可选]\nhost-message-flow：不可用 [可选]\nhost-transcript-width：不可用 [可选]\nreduced-motion：可用 [可选]\nreduced-transparency：可用 [可选]\nsurface-material：可用 [可选]\ntheme-css：可用 [必需]\n  7/10 可用\n\n## 降级能力\n（无）\n\n## 对比度\n对比度：162 项全部达标\n样式覆盖：84/72/0 项\nCSS 安全：通过\n：!important 规则：0\n：哈希类选择器：0\n：远程 URL：0\n：未限定范围的变量：0\n\n## 启动诊断\n（无）"
       },
-      "at": "2026-12-14T14:06:16.691Z"
+      "at": "2026-12-14T15:01:11.144Z"
     },
     {
       "id": "copy.selfcheck-labels",
       "title": "self-check uses the round-12 plain-language labels",
       "status": "pass",
       "detail": "locale=zh; missing=[]; panel=自检 收起自检 启动信息 已加载 适配器: dsh-0.2.2-rc.1-r1 协议校验码: 51e8eb37e1f9 插件版本: 0.2.6 宿主版本: 0.2.2-rc.1 颜色模式: 浅色 语言: zh 目录: 已加载 目录分组: sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 配置中的视觉风格: fjord 实际应用的视觉风格: fjord 运行时轴 Full palette: Full typography:",
-      "at": "2026-12-14T14:06:16.691Z"
+      "at": "2026-12-14T15:01:11.144Z"
     },
     {
       "id": "selfcheck.style-coverage",
@@ -3848,7 +3848,7 @@
         },
         "coverageText": "自检 收起自检 启动信息 已加载 适配器: dsh-0.2.2-rc.1-r1 协议校验码: 51e8eb37e1f9 插件版本: 0.2.6 宿主版本: 0.2.2-rc.1 颜色模式: 浅色 语言: zh 目录: 已加载 目录分组: sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 配置中的视觉风格: fjord 实际应用的视觉风格: fjord 运行时轴 Full palette: Full typography: Full geometry: Full border: Full elevation: Full material: Full chrome: Inherited density: Inherited transcriptWidth: Inherited texture: Inherited studioDecoration: Full navigationStructure: Inherited messageFlow: Inherited messageUser: Inherited messageAssistant: Inherited ornament: Inherited motion: Inherited 宿主能力 7/10 可用 forced-colors 可用 host-density-tokens 不可用 host-font-family 可用 必需 host-font-role-hooks 可用 host-message-flow 不可用 host-transcript-width 不可用 reduced-motion 可用 reduced-transparency 可用 surface-material 可用 theme-css 可用 必需 "
       },
-      "at": "2026-12-14T14:06:16.692Z"
+      "at": "2026-12-14T15:01:11.144Z"
     },
     {
       "id": "selfcheck.identity",
@@ -3858,35 +3858,35 @@
       "evidence": {
         "text": "自检 收起自检 启动信息 已加载 适配器: dsh-0.2.2-rc.1-r1 协议校验码: 51e8eb37e1f9 插件版本: 0.2.6 宿主版本: 0.2.2-rc.1 颜色模式: 浅色 语言: zh 目录: 已加载 目录分组: sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 配置中的视觉风格: fjord 实际应用的视觉风格: fjord 运行时轴 Full palette: Full typography: Full geometry: Full border: Full elevation: Full material: Full chrome: Inherited density: Inherited transcriptWidth: Inherited texture: Inherited studioDecoration: Full navigationStructure: Inherited messageFlow: Inherited messageUser: Inherited messageAssistant: Inherited ornament: Inherited motion: Inherited 宿主能力 7/10 可用 forced-colors 可用 host-density-tokens 不可用 host-font-family 可用 必需 host-font-role-hooks 可用 host-message-flow 不可用 host-transcript-width 不可用 reduced-motion 可用 reduced-transparency 可用 surface-material 可用 theme-css 可用 必需 对比度 162 项全部达标 样式覆盖 84/72/0 项 CSS 安全 通过 !important 规则：0 · 哈希类选择器：0 · 远程 URL：0 · 未限定范围的变量：0 · 固定 z-index：0 降级能力 无 缺少可选布局：。 诊断信息 复制诊断信息 DSH Livery（dsh-livery）诊断信息 ## 环境 插件版本：0.2.6 适配器：dsh-0.2.2-rc.1-r1 协议校验码：51e8eb37e1f9 宿主版本：0.2.2-rc.1 目录分组：sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 语言：zh 颜色模式：浅色 ## 启动信息 启动信息：已加载 ## 目录 目录：已加载 ## 配置 配置中的视觉风格：fjord 实际应用的视觉风格：fjord ## 能力 fo"
       },
-      "at": "2026-12-14T14:06:16.692Z"
+      "at": "2026-12-14T15:01:11.144Z"
     },
     {
       "id": "selfcheck.catalog-profile",
       "title": "self-check shows the catalog profile id",
       "status": "pass",
       "detail": "panel shows 78b5b7bb… (sha256:78b5b7bb57f333aa61a40f5…)",
-      "at": "2026-12-14T14:06:16.692Z"
+      "at": "2026-12-14T15:01:11.144Z"
     },
     {
       "id": "selfcheck.contrast",
       "title": "self-check reports 0 contrast failures",
       "status": "pass",
       "detail": "contrast failures=0 (panel: 自检 | 收起自检 | 启动信息 | 已加载 | 适配器: dsh-0.2.2-rc.1-r1 | 协议校验码: 51e8eb37e1f9 | 插件版本: 0.2.6 | 宿主版本: 0.2.2-rc.1 | 颜色模式: 浅色 | 语言: zh | 目录: 已加载 | 目录分组: sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefb)",
-      "at": "2026-12-14T14:06:16.692Z"
+      "at": "2026-12-14T15:01:11.144Z"
     },
     {
       "id": "selfcheck.css-safety",
       "title": "self-check reports 0 !important / 0 hash selectors",
       "status": "pass",
       "detail": "!important=0 hashSelectors=0 (panel: !important 规则：0 · 哈希类选择器：0 · 远程 URL：0 · 未限定范围的变量：0 · 固定 z-index：0)",
-      "at": "2026-12-14T14:06:16.692Z"
+      "at": "2026-12-14T15:01:11.144Z"
     },
     {
       "id": "selfcheck.optional-info",
       "title": "self-check discloses optional capability fallbacks (optional-info line, or a degraded notice on older builds)",
       "status": "pass",
       "detail": "1 livery-optional-info line(s)",
-      "at": "2026-12-14T14:06:16.705Z"
+      "at": "2026-12-14T15:01:11.158Z"
     },
     {
       "id": "selfcheck.copy-diagnostics",
@@ -3896,7 +3896,7 @@
       "evidence": {
         "preview": "DSH Livery（dsh-livery）诊断信息 ## 环境 插件版本：0.2.6 适配器：dsh-0.2.2-rc.1-r1 协议校验码：51e8eb37e1f9 宿主版本：0.2.2-rc.1 目录分组：sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 语言：zh 颜色模式：浅色 ## 启动信息 启动信息：已加载 ## 目录 目录：已加载 ## 配置 配置中的视觉风格：fjord 实际应用的视觉风格：fjord ## 能力 forced-colors：可用 [可选] host-density-tokens：不可用 [可选] host-font-family：可用 [必需] host-font-role-hooks：可用 [可选] host-message-flow：不可用 [可选] host-transcript-width：不可用 [可选] reduced-motion：可用 [可选] reduced-transparency：可用 [可选] surface-material：可用 [可选] theme-css：可用 [必需] 7/10 可用 ## 降级能力 （无） ## 对比度 对比度：162 项全部达标 样式覆盖：84/72/0 项 CSS 安全：通过 ：!important 规则：0 ：哈希类选择器：0 ：远程 URL：0 ：未限定范围的变量：0 ## 启动诊断 （无）"
       },
-      "at": "2026-12-14T14:06:17.216Z"
+      "at": "2026-12-14T15:01:11.645Z"
     },
     {
       "id": "selfcheck.copy-diagnostics-content",
@@ -3906,17 +3906,17 @@
       "evidence": {
         "preview": "DSH Livery（dsh-livery）诊断信息 ## 环境 插件版本：0.2.6 适配器：dsh-0.2.2-rc.1-r1 协议校验码：51e8eb37e1f9 宿主版本：0.2.2-rc.1 目录分组：sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c 语言：zh 颜色模式：浅色 ## 启动信息 启动信息：已加载 ## 目录 目录：已加载 ## 配置 配置中的视觉风格：fjord 实际应用的视觉风格：fjord ## 能力 forced-colors：可用 [可选] host-density-tokens：不可用 [可选] host-font-family：可用 [必需] host-font-role-hooks：可用 [可选] host-message-flow：不可用 [可选] host-transcript-width：不可用 [可选] reduced-motion：可用 [可选] reduced-transparency：可用 [可选] surface-material：可用 [可选] theme-css：可用 [必需] 7/10 可用 ## 降级能力 （无） ## 对比度 对比度：162 项全部达标 样式覆盖：84/72/0 项 CSS 安全：通过 ：!important 规则：0 ：哈希类选择器：0 ：远程 URL：0 ：未限定范围的变量：0 ## 启动诊断 （无）"
       },
-      "at": "2026-12-14T14:06:17.216Z"
+      "at": "2026-12-14T15:01:11.646Z"
     },
     {
       "id": "firstpaint.no-stock-frame",
       "title": "every painted frame after body creation already carries the livery body attribute and boot style",
       "status": "pass",
-      "detail": "44/46 painted rAF sample(s) considered (pre-first-paint samples ignored); 0 without attribute/boot style; first painted sample: {\"t\":115,\"htmlLang\":\"zh-CN\",\"themeSource\":\"system\",\"dark\":false,\"attr\":\"fjord\",\"hash\":\"sha256:6e32567a204191d0283fbfc9a7ad9712c64232e08bf5325697fb9b83ce3ddd99\",\"tokenBg\":\"#f0f3f6\",\"bg\":\"rgb(240, 243, 246)\",\"bootStyle\":true,\"liveryStyles\":1}",
+      "detail": "43/45 painted rAF sample(s) considered (pre-first-paint samples ignored); 0 without attribute/boot style; first painted sample: {\"t\":131,\"htmlLang\":\"zh-CN\",\"themeSource\":\"system\",\"dark\":false,\"attr\":\"fjord\",\"hash\":\"sha256:6e32567a204191d0283fbfc9a7ad9712c64232e08bf5325697fb9b83ce3ddd99\",\"tokenBg\":\"#f0f3f6\",\"bg\":\"rgb(240, 243, 246)\",\"bootStyle\":true,\"liveryStyles\":1}",
       "evidence": {
         "samples": [
           {
-            "t": 115,
+            "t": 131,
             "htmlLang": "zh-CN",
             "themeSource": "system",
             "dark": false,
@@ -3936,7 +3936,7 @@
             "hash": "sha256:6e32567a204191d0283fbfc9a7ad9712c64232e08bf5325697fb9b83ce3ddd99",
             "tokenBg": "#f0f3f6",
             "bg": "rgb(240, 243, 246)",
-            "bootStyle": false,
+            "bootStyle": true,
             "liveryStyles": 1
           },
           {
@@ -3952,7 +3952,7 @@
             "liveryStyles": 1
           },
           {
-            "t": 182,
+            "t": 181,
             "htmlLang": "zh-CN",
             "themeSource": "system",
             "dark": false,
@@ -3988,7 +3988,7 @@
             "liveryStyles": 1
           },
           {
-            "t": 232,
+            "t": 231,
             "htmlLang": "zh-CN",
             "themeSource": "system",
             "dark": false,
@@ -4024,7 +4024,7 @@
             "liveryStyles": 1
           },
           {
-            "t": 282,
+            "t": 281,
             "htmlLang": "zh-CN",
             "themeSource": "system",
             "dark": false,
@@ -4060,9 +4060,9 @@
             "liveryStyles": 1
           }
         ],
-        "frames": 12
+        "frames": 11
       },
-      "at": "2026-12-14T14:06:18.147Z"
+      "at": "2026-12-14T15:01:12.562Z"
     },
     {
       "id": "firstpaint.first-colour",
@@ -4072,7 +4072,7 @@
       "evidence": {
         "samples": [
           {
-            "t": 115,
+            "t": 131,
             "htmlLang": "zh-CN",
             "themeSource": "system",
             "dark": false,
@@ -4092,7 +4092,7 @@
             "hash": "sha256:6e32567a204191d0283fbfc9a7ad9712c64232e08bf5325697fb9b83ce3ddd99",
             "tokenBg": "#f0f3f6",
             "bg": "rgb(240, 243, 246)",
-            "bootStyle": false,
+            "bootStyle": true,
             "liveryStyles": 1
           },
           {
@@ -4109,14 +4109,14 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:18.149Z"
+      "at": "2026-12-14T15:01:12.565Z"
     },
     {
       "id": "firstpaint.paint-timings",
       "title": "paint timing entries are recorded (first-paint / first-contentful-paint)",
       "status": "pass",
-      "detail": "first-paint=36ms fcp=136ms dcl=27ms load=137.80000019073486ms",
-      "at": "2026-12-14T14:06:18.149Z"
+      "detail": "first-paint=36ms fcp=136ms dcl=27.899999618530273ms load=135.89999961853027ms",
+      "at": "2026-12-14T15:01:12.565Z"
     },
     {
       "id": "css.size-budget",
@@ -4128,7 +4128,7 @@
         "targetBytes": 16384,
         "budgetBytes": 20480
       },
-      "at": "2026-12-14T14:06:18.150Z"
+      "at": "2026-12-14T15:01:12.565Z"
     },
     {
       "id": "css.no-whole-document-observers",
@@ -4142,15 +4142,15 @@
           "observations": [
             {
               "target": "document",
-              "t": 163,
+              "t": 158,
               "liveryAttributed": false,
               "stack": "at LiveryTrackedMutationObserver.observe (<anonymous>:64:36) | at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:7992:8) | at new InjectedScript (<anonymous>:6933:10) | at <anonymous>:8388:16 | at <anonymous>:8389:11"
             },
             {
               "target": "html",
-              "t": 203,
+              "t": 197,
               "liveryAttributed": false,
-              "stack": "at LiveryTrackedMutationObserver.observe (<anonymous>:64:36) | at installKeyboard (http://127.0.0.1:53788/plugins/??@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.j"
+              "stack": "at LiveryTrackedMutationObserver.observe (<anonymous>:64:36) | at installKeyboard (http://127.0.0.1:62653/plugins/??@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.j"
             }
           ]
         },
@@ -4160,20 +4160,20 @@
           "observations": [
             {
               "target": "html",
-              "t": 55,
+              "t": 56,
               "liveryAttributed": false,
-              "stack": "at LiveryTrackedMutationObserver.observe (<anonymous>:64:36) | at installKeyboard (http://127.0.0.1:53788/plugins/??@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.j"
+              "stack": "at LiveryTrackedMutationObserver.observe (<anonymous>:64:36) | at installKeyboard (http://127.0.0.1:62653/plugins/??@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.j"
             },
             {
               "target": "document",
-              "t": 136,
+              "t": 128,
               "liveryAttributed": false,
               "stack": "at LiveryTrackedMutationObserver.observe (<anonymous>:64:36) | at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:7992:8) | at new InjectedScript (<anonymous>:6933:10) | at <anonymous>:8388:16 | at <anonymous>:8389:11"
             }
           ]
         }
       },
-      "at": "2026-12-14T14:06:18.150Z"
+      "at": "2026-12-14T15:01:12.566Z"
     },
     {
       "id": "web.no-overflow-1023",
@@ -4187,7 +4187,7 @@
         "bodyOverflowX": 0,
         "attr": "fjord"
       },
-      "at": "2026-12-14T14:06:18.637Z"
+      "at": "2026-12-14T15:01:13.055Z"
     },
     {
       "id": "web.no-overflow-767",
@@ -4201,245 +4201,245 @@
         "bodyOverflowX": 0,
         "attr": "fjord"
       },
-      "at": "2026-12-14T14:06:19.168Z"
+      "at": "2026-12-14T15:01:13.585Z"
     },
     {
       "id": "layout.style-wide-hero",
       "title": "style page uses the large no-rail hero with actions inside the current-style card",
       "status": "pass",
       "detail": "layout={\"present\":true,\"className\":\"livery-studio\",\"display\":\"flex\",\"gridTemplateColumns\":\"none\",\"tracks\":[\"none\"],\"trackCount\":1,\"width\":1112,\"height\":1469}; flags={\"compactHero\":true,\"restoreInsideHero\":true,\"actionsInsideHero\":true,\"actionsCardPresent\":false,\"railPresent\":false,\"galleryAfterHero\":true,\"secondaryAfterGallery\":true,\"galleryInFirstViewport\":true,\"galleryTop\":604,\"galleryColumns\":6,\"toolbarRows\":2,\"toolbarOverflowX\":false}",
-      "at": "2026-12-14T14:06:20.418Z"
+      "at": "2026-12-14T15:01:14.882Z"
     },
     {
       "id": "layout.style-wide-hero-preview",
       "title": "style hero shows a loaded 16:10 preview image",
       "status": "pass",
       "detail": "hero={\"present\":true,\"visible\":true,\"tag\":\"img\",\"src\":\"/livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/fjord-zh-light.svg\",\"naturalWidth\":640,\"width\":342,\"height\":215,\"aspect\":1.594}",
-      "at": "2026-12-14T14:06:20.418Z"
+      "at": "2026-12-14T15:01:14.882Z"
     },
     {
       "id": "layout.style-wide-gallery",
       "title": "style gallery follows the hero, is full width and renders 6 columns at 1440",
       "status": "pass",
       "detail": "flags={\"compactHero\":true,\"restoreInsideHero\":true,\"actionsInsideHero\":true,\"actionsCardPresent\":false,\"railPresent\":false,\"galleryAfterHero\":true,\"secondaryAfterGallery\":true,\"galleryInFirstViewport\":true,\"galleryTop\":604,\"galleryColumns\":6,\"toolbarRows\":2,\"toolbarOverflowX\":false}; gallery={\"left\":325,\"top\":604,\"width\":1070,\"height\":862}",
-      "at": "2026-12-14T14:06:20.418Z"
+      "at": "2026-12-14T15:01:14.882Z"
     },
     {
       "id": "layout.style-wide-toolbar",
       "title": "style toolbar stays within two rows and does not overflow at 1440",
       "status": "pass",
       "detail": "toolbarRows=2; overflowX=false",
-      "at": "2026-12-14T14:06:20.418Z"
+      "at": "2026-12-14T15:01:14.882Z"
     },
     {
       "id": "layout.style-wide-no-overflow",
       "title": "style page has no horizontal overflow at 1440×900",
       "status": "pass",
       "detail": "scrollWidth=1440 clientWidth=1440",
-      "at": "2026-12-14T14:06:20.418Z"
+      "at": "2026-12-14T15:01:14.882Z"
     },
     {
       "id": "layout.style-preview-in-hero",
       "title": "preview bar, apply and cancel render inside the current-style hero",
       "status": "pass",
       "detail": "{\"barInHero\":true,\"applyInHero\":true,\"cancelInHero\":true}",
-      "at": "2026-12-14T14:06:20.650Z"
+      "at": "2026-12-14T15:01:15.115Z"
     },
     {
       "id": "layout.style-1024-no-overflow",
       "title": "style page has no horizontal overflow at 1024px",
       "status": "pass",
       "detail": "scrollWidth=1024 clientWidth=1024",
-      "at": "2026-12-14T14:06:21.346Z"
+      "at": "2026-12-14T15:01:15.815Z"
     },
     {
       "id": "layout.style-1024-hero",
       "title": "style hero stays no-rail with actions inside at 1024px",
       "status": "pass",
       "detail": "{\"compactHero\":true,\"restoreInsideHero\":true,\"actionsInsideHero\":true,\"actionsCardPresent\":false,\"railPresent\":false,\"galleryAfterHero\":true,\"secondaryAfterGallery\":true,\"galleryInFirstViewport\":true,\"galleryTop\":604,\"galleryColumns\":3,\"toolbarRows\":2,\"toolbarOverflowX\":false}",
-      "at": "2026-12-14T14:06:21.346Z"
+      "at": "2026-12-14T15:01:15.815Z"
     },
     {
       "id": "layout.style-1024-gallery",
       "title": "style gallery is visible after the hero at 1024px",
       "status": "pass",
       "detail": "{\"compactHero\":true,\"restoreInsideHero\":true,\"actionsInsideHero\":true,\"actionsCardPresent\":false,\"railPresent\":false,\"galleryAfterHero\":true,\"secondaryAfterGallery\":true,\"galleryInFirstViewport\":true,\"galleryTop\":604,\"galleryColumns\":3,\"toolbarRows\":2,\"toolbarOverflowX\":false}",
-      "at": "2026-12-14T14:06:21.346Z"
+      "at": "2026-12-14T15:01:15.815Z"
     },
     {
       "id": "layout.style-1024-toolbar",
       "title": "style toolbar stays within two rows at 1024px",
       "status": "pass",
       "detail": "toolbarRows=2",
-      "at": "2026-12-14T14:06:21.346Z"
+      "at": "2026-12-14T15:01:15.815Z"
     },
     {
       "id": "layout.style-767-no-overflow",
       "title": "style page has no horizontal overflow at 767px",
       "status": "pass",
       "detail": "scrollWidth=767 clientWidth=767",
-      "at": "2026-12-14T14:06:21.732Z"
+      "at": "2026-12-14T15:01:16.250Z"
     },
     {
       "id": "layout.style-767-hero",
       "title": "style hero stays no-rail with actions inside at 767px",
       "status": "pass",
       "detail": "{\"compactHero\":true,\"restoreInsideHero\":true,\"actionsInsideHero\":true,\"actionsCardPresent\":false,\"railPresent\":false,\"galleryAfterHero\":true,\"secondaryAfterGallery\":true,\"galleryInFirstViewport\":true,\"galleryTop\":652,\"galleryColumns\":3,\"toolbarRows\":2,\"toolbarOverflowX\":false}",
-      "at": "2026-12-14T14:06:21.733Z"
+      "at": "2026-12-14T15:01:16.250Z"
     },
     {
       "id": "layout.style-767-gallery",
       "title": "style gallery is visible after the hero at 767px",
       "status": "pass",
       "detail": "{\"compactHero\":true,\"restoreInsideHero\":true,\"actionsInsideHero\":true,\"actionsCardPresent\":false,\"railPresent\":false,\"galleryAfterHero\":true,\"secondaryAfterGallery\":true,\"galleryInFirstViewport\":true,\"galleryTop\":652,\"galleryColumns\":3,\"toolbarRows\":2,\"toolbarOverflowX\":false}",
-      "at": "2026-12-14T14:06:21.733Z"
+      "at": "2026-12-14T15:01:16.250Z"
     },
     {
       "id": "layout.style-767-toolbar",
       "title": "style toolbar stays within two rows at 767px",
       "status": "pass",
       "detail": "toolbarRows=2",
-      "at": "2026-12-14T14:06:21.733Z"
+      "at": "2026-12-14T15:01:16.250Z"
     },
     {
       "id": "layout.wallpaper-workbench",
       "title": "wallpaper page uses the workbench + single source card, no old rail/layout",
       "status": "pass",
       "detail": "layout={\"present\":true,\"className\":\"wallpaper-workbench\",\"display\":\"grid\",\"gridTemplateColumns\":\"712.812px 375.172px\",\"tracks\":[\"712.812px\",\"375.172px\"],\"trackCount\":2,\"width\":1112,\"height\":385}; flags={\"workbench\":true,\"oldLayoutPresent\":false,\"railPresent\":false,\"sourceCard\":true,\"sourceTabs\":[{\"testid\":\"wallpaper-source-tab-online\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-builtin\",\"selected\":true},{\"testid\":\"wallpaper-source-tab-recent\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-local\",\"selected\":false}],\"hiddenPanels\":[\"wallpaper-source-panel-online\",\"wallpaper-source-panel-recent\",\"wallpaper-source-panel-local\"],\"visiblePanels\":[\"wallpaper-source-panel-builtin\"],\"workbenchChildren\":[\"wallpaper-hero\",\"wallpaper-effects-card\"],\"domOrder\":[{\"testid\":\"wallpaper-hero\",\"top\":-357},{\"testid\":\"wallpaper-effects-card\",\"top\":-357},{\"testid\":\"wallpaper-source-card\",\"top\":28},{\"testid\":\"wallpaper-manage\",\"top\":895}],\"effectsColumns\":1,\"positionPresent\":false,\"positionInsideEffects\":null,\"managePresent\":true,\"manageOpen\":false,\"pagerPresent\":true,\"resultCount\":6,\"recentTrack\":false,\"sourceTabsTop\":285}",
-      "at": "2026-12-14T14:06:22.709Z"
+      "at": "2026-12-14T15:01:17.236Z"
     },
     {
       "id": "layout.wallpaper-order",
       "title": "wallpaper DOM order is hero → effects → source → managed data",
       "status": "pass",
       "detail": "children=[\"wallpaper-hero\",\"wallpaper-effects-card\"]; order=[{\"testid\":\"wallpaper-hero\",\"top\":-357},{\"testid\":\"wallpaper-effects-card\",\"top\":-357},{\"testid\":\"wallpaper-source-card\",\"top\":28},{\"testid\":\"wallpaper-manage\",\"top\":895}]",
-      "at": "2026-12-14T14:06:22.709Z"
+      "at": "2026-12-14T15:01:17.236Z"
     },
     {
       "id": "layout.wallpaper-cards",
       "title": "wallpaper hero/effects/source/manage cards are visible and surfaced",
       "status": "pass",
       "detail": "wallpaper-hero:true:1px, wallpaper-effects-card:true:1px, wallpaper-source-card:true:1px, wallpaper-manage:true:1px",
-      "at": "2026-12-14T14:06:22.709Z"
+      "at": "2026-12-14T15:01:17.237Z"
     },
     {
       "id": "layout.wallpaper-source-tabs",
       "title": "wallpaper source card exposes 4 tabs with exactly one visible panel",
       "status": "pass",
       "detail": "tabs=[{\"testid\":\"wallpaper-source-tab-online\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-builtin\",\"selected\":true},{\"testid\":\"wallpaper-source-tab-recent\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-local\",\"selected\":false}]; hidden=[\"wallpaper-source-panel-online\",\"wallpaper-source-panel-recent\",\"wallpaper-source-panel-local\"]; visible=[\"wallpaper-source-panel-builtin\"]",
-      "at": "2026-12-14T14:06:22.709Z"
+      "at": "2026-12-14T15:01:17.237Z"
     },
     {
       "id": "layout.wallpaper-effects",
       "title": "wallpaper effects grid is one full-width column and sliders fill it at 1440",
       "status": "pass",
       "detail": "effects={\"present\":true,\"tracks\":1,\"columns\":\"333.172px\"}; sliders=[257,257,257,257]",
-      "at": "2026-12-14T14:06:22.709Z"
+      "at": "2026-12-14T15:01:17.237Z"
     },
     {
       "id": "layout.wallpaper-no-overflow-1440",
       "title": "wallpaper page has no horizontal overflow at 1440×900",
       "status": "pass",
       "detail": "scrollWidth=1440 clientWidth=1440",
-      "at": "2026-12-14T14:06:22.709Z"
+      "at": "2026-12-14T15:01:17.237Z"
     },
     {
       "id": "layout.wallpaper-pager",
       "title": "wallpaper online results show at most 6 per page with a working pager",
       "status": "pass",
       "detail": "{\"visible\":true,\"results\":6,\"page\":\"第 1 / 2 页\",\"next\":true}",
-      "at": "2026-12-14T14:06:22.944Z"
+      "at": "2026-12-14T15:01:17.474Z"
     },
     {
       "id": "layout.wallpaper-pager-next",
       "title": "wallpaper pager next shows the second page of at most 6 results",
       "status": "pass",
       "detail": "{\"results\":6,\"page\":\"第 2 / 2 页\"}",
-      "at": "2026-12-14T14:06:23.276Z"
+      "at": "2026-12-14T15:01:17.807Z"
     },
     {
       "id": "layout.wallpaper-recent-tab",
       "title": "recent tab shows the recent history section (horizontal track when populated)",
       "status": "pass",
       "detail": "{\"card\":true,\"track\":false,\"hidden\":true}",
-      "at": "2026-12-14T14:06:23.546Z"
+      "at": "2026-12-14T15:01:18.036Z"
     },
     {
       "id": "layout.wallpaper-local-tab",
       "title": "local tab shows upload + custom-address side by side at 1440",
       "status": "pass",
       "detail": "{\"custom\":true,\"columns\":2,\"hidden\":true}",
-      "at": "2026-12-14T14:06:23.775Z"
+      "at": "2026-12-14T15:01:18.273Z"
     },
     {
       "id": "layout.wallpaper-manage-collapsed",
       "title": "managed presets/local-data section is collapsed by default",
       "status": "pass",
       "detail": "open=null",
-      "at": "2026-12-14T14:06:23.781Z"
+      "at": "2026-12-14T15:01:18.278Z"
     },
     {
       "id": "layout.wallpaper-manage-opens",
       "title": "managed presets/local-data section opens on toggle",
       "status": "pass",
       "detail": "open=true",
-      "at": "2026-12-14T14:06:24.053Z"
+      "at": "2026-12-14T15:01:18.552Z"
     },
     {
       "id": "layout.wallpaper-1024-stacked",
       "title": "wallpaper workbench stacks to one column at 1024px",
       "status": "pass",
       "detail": "layout={\"present\":true,\"className\":\"wallpaper-workbench\",\"display\":\"grid\",\"gridTemplateColumns\":\"696px\",\"tracks\":[\"696px\"],\"trackCount\":1,\"width\":696,\"height\":682}",
-      "at": "2026-12-14T14:06:24.701Z"
+      "at": "2026-12-14T15:01:19.199Z"
     },
     {
       "id": "layout.wallpaper-1024-no-overflow",
       "title": "wallpaper page has no horizontal overflow at 1024px",
       "status": "pass",
       "detail": "scrollWidth=1024 clientWidth=1024",
-      "at": "2026-12-14T14:06:24.701Z"
+      "at": "2026-12-14T15:01:19.199Z"
     },
     {
       "id": "layout.wallpaper-1024-source",
       "title": "wallpaper source tabs stay available at 1024px",
       "status": "pass",
       "detail": "{\"workbench\":true,\"oldLayoutPresent\":false,\"railPresent\":false,\"sourceCard\":true,\"sourceTabs\":[{\"testid\":\"wallpaper-source-tab-online\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-builtin\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-recent\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-local\",\"selected\":true}],\"hiddenPanels\":[\"wallpaper-source-panel-online\",\"wallpaper-source-panel-builtin\",\"wallpaper-source-panel-recent\"],\"visiblePanels\":[\"wallpaper-source-panel-local\"],\"workbenchChildren\":[\"wallpaper-hero\",\"wallpaper-effects-card\"],\"domOrder\":[{\"testid\":\"wallpaper-hero\",\"top\":178},{\"testid\":\"wallpaper-effects-card\",\"top\":597},{\"testid\":\"wallpaper-source-card\",\"top\":860},{\"testid\":\"wallpaper-manage\",\"top\":1472}],\"effectsColumns\":2,\"positionPresent\":false,\"positionInsideEffects\":null,\"managePresent\":true,\"manageOpen\":true,\"pagerPresent\":true,\"resultCount\":6,\"recentTrack\":false,\"sourceTabsTop\":1117}",
-      "at": "2026-12-14T14:06:24.701Z"
+      "at": "2026-12-14T15:01:19.199Z"
     },
     {
       "id": "layout.wallpaper-1024-effects",
       "title": "wallpaper effects grid has at most two columns at 1024px",
       "status": "pass",
       "detail": "{\"present\":true,\"tracks\":2,\"columns\":\"319px 319px\"}",
-      "at": "2026-12-14T14:06:24.701Z"
+      "at": "2026-12-14T15:01:19.199Z"
     },
     {
       "id": "layout.wallpaper-767-stacked",
       "title": "wallpaper workbench stacks to one column at 767px",
       "status": "pass",
       "detail": "layout={\"present\":true,\"className\":\"wallpaper-workbench\",\"display\":\"grid\",\"gridTemplateColumns\":\"719px\",\"tracks\":[\"719px\"],\"trackCount\":1,\"width\":719,\"height\":615}",
-      "at": "2026-12-14T14:06:25.311Z"
+      "at": "2026-12-14T15:01:19.816Z"
     },
     {
       "id": "layout.wallpaper-767-no-overflow",
       "title": "wallpaper page has no horizontal overflow at 767px",
       "status": "pass",
       "detail": "scrollWidth=767 clientWidth=767",
-      "at": "2026-12-14T14:06:25.311Z"
+      "at": "2026-12-14T15:01:19.816Z"
     },
     {
       "id": "layout.wallpaper-767-source",
       "title": "wallpaper source tabs stay available at 767px",
       "status": "pass",
       "detail": "{\"workbench\":true,\"oldLayoutPresent\":false,\"railPresent\":false,\"sourceCard\":true,\"sourceTabs\":[{\"testid\":\"wallpaper-source-tab-online\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-builtin\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-recent\",\"selected\":false},{\"testid\":\"wallpaper-source-tab-local\",\"selected\":true}],\"hiddenPanels\":[\"wallpaper-source-panel-online\",\"wallpaper-source-panel-builtin\",\"wallpaper-source-panel-recent\"],\"visiblePanels\":[\"wallpaper-source-panel-local\"],\"workbenchChildren\":[\"wallpaper-hero\",\"wallpaper-effects-card\"],\"domOrder\":[{\"testid\":\"wallpaper-hero\",\"top\":226},{\"testid\":\"wallpaper-effects-card\",\"top\":577},{\"testid\":\"wallpaper-source-card\",\"top\":840},{\"testid\":\"wallpaper-manage\",\"top\":1452}],\"effectsColumns\":2,\"positionPresent\":false,\"positionInsideEffects\":null,\"managePresent\":true,\"manageOpen\":true,\"pagerPresent\":true,\"resultCount\":6,\"recentTrack\":false,\"sourceTabsTop\":1097}",
-      "at": "2026-12-14T14:06:25.311Z"
+      "at": "2026-12-14T15:01:19.816Z"
     },
     {
       "id": "layout.wallpaper-767-effects",
       "title": "wallpaper effects grid has at most two columns at 767px",
       "status": "pass",
       "detail": "{\"present\":true,\"tracks\":2,\"columns\":\"330.5px 330.5px\"}",
-      "at": "2026-12-14T14:06:25.311Z"
+      "at": "2026-12-14T15:01:19.816Z"
     },
     {
       "id": "style.selected-state",
@@ -4478,7 +4478,7 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:32.695Z"
+      "at": "2026-12-14T15:01:27.276Z"
     },
     {
       "id": "style.candidates",
@@ -4537,7 +4537,7 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:32.695Z"
+      "at": "2026-12-14T15:01:27.276Z"
     },
     {
       "id": "style.host-radius",
@@ -4726,7 +4726,7 @@
           ]
         }
       },
-      "at": "2026-12-14T14:06:32.696Z"
+      "at": "2026-12-14T15:01:27.276Z"
     },
     {
       "id": "style.host-font",
@@ -4765,7 +4765,7 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:32.696Z"
+      "at": "2026-12-14T15:01:27.276Z"
     },
     {
       "id": "style.host-elevation",
@@ -4936,7 +4936,7 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:32.696Z"
+      "at": "2026-12-14T15:01:27.276Z"
     },
     {
       "id": "style.material-glass",
@@ -4951,7 +4951,7 @@
           ]
         }
       },
-      "at": "2026-12-14T14:06:32.696Z"
+      "at": "2026-12-14T15:01:27.277Z"
     },
     {
       "id": "style.cascade-tokens",
@@ -5090,14 +5090,14 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:32.697Z"
+      "at": "2026-12-14T15:01:27.278Z"
     },
     {
       "id": "style.screenshots",
       "title": "multi-livery comparison screenshots were captured",
       "status": "pass",
       "detail": "8 style screenshot(s) for 4 style candidate(s)",
-      "at": "2026-12-14T14:06:32.697Z"
+      "at": "2026-12-14T15:01:27.278Z"
     },
     {
       "id": "providers.route-shape",
@@ -5115,21 +5115,21 @@
         ],
         "manifestHash": "sha256:98cc61f78afcaa96527ba2ea8c6b8d320198edaed58b05452880ef48494a4d6e"
       },
-      "at": "2026-12-14T14:06:32.702Z"
+      "at": "2026-12-14T15:01:27.283Z"
     },
     {
       "id": "wallpaper.tab",
       "title": "壁纸 page tab switches to the wallpaper studio panel",
       "status": "pass",
       "detail": "selected=true; wallpaper panel=true; style panel=false; label=\"壁纸\"",
-      "at": "2026-12-14T14:06:33.083Z"
+      "at": "2026-12-14T15:01:27.664Z"
     },
     {
       "id": "recent.hidden-empty",
       "title": "the Recent wallpapers card is absent while the local history is empty",
       "status": "pass",
       "detail": "present=false; items=0",
-      "at": "2026-12-14T14:06:33.086Z"
+      "at": "2026-12-14T15:01:27.666Z"
     },
     {
       "id": "wallpaper.online-auto-random",
@@ -5147,21 +5147,21 @@
         },
         "results": 4
       },
-      "at": "2026-12-14T14:06:33.417Z"
+      "at": "2026-12-14T15:01:28.001Z"
     },
     {
       "id": "copy.wallpaper-online-controls",
       "title": "the online card keeps source, search and attribution without redundant helper copy",
       "status": "pass",
       "detail": "online card text=在线壁纸来源自动维基共享资源克利夫兰艺术博物馆大都会艺术博物馆搜索随机换一批找到 4 张壁纸 · 由 维基共享资源 提供Calm_water.jpgMorning_ridge.jpgHarbour_at_dusk.jpgMap_detail.jpg",
-      "at": "2026-12-14T14:06:33.633Z"
+      "at": "2026-12-14T15:01:28.216Z"
     },
     {
       "id": "copy.frost-label",
       "title": "effect slider keeps the plain 磨砂 (Frost) label",
       "status": "pass",
       "detail": "effects card labels=效果重置效果模糊8 px变暗25%磨砂35%全局氛围30%表面通过磨砂透出壁纸。为 0 时壁纸只透过透明表面显示。",
-      "at": "2026-12-14T14:06:33.633Z"
+      "at": "2026-12-14T15:01:28.216Z"
     },
     {
       "id": "wallpaper.preset-cards",
@@ -5191,7 +5191,7 @@
           "styleDisabledReason": ""
         }
       },
-      "at": "2026-12-14T14:06:33.633Z"
+      "at": "2026-12-14T15:01:28.216Z"
     },
     {
       "id": "wallpaper.builtin-visible-8",
@@ -5210,7 +5210,7 @@
           "sand"
         ]
       },
-      "at": "2026-12-14T14:06:33.634Z"
+      "at": "2026-12-14T15:01:28.216Z"
     },
     {
       "id": "wallpaper.builtin-classic",
@@ -5270,7 +5270,7 @@
           "glacier"
         ]
       },
-      "at": "2026-12-14T14:06:33.634Z"
+      "at": "2026-12-14T15:01:28.216Z"
     },
     {
       "id": "wallpaper.builtin-applied",
@@ -5280,42 +5280,42 @@
       "evidence": {
         "styleText": "body[data-dsh-wallpaper]::before{content:'';position:fixed;inset:-24px;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(0deg, #f6f1e7 0 22px, #efe8da 22px 23px);background-position:center;background-size:cover;filter:blur(8px)}\nbody[data-dsh-wallpaper]::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(0,0,0,0.25)}\nbody[data-dsh-wallpaper]{background-color:transparent}\n.dsh-livery-wallpaper-overlay{position:fixed;inset:0;z-index:90;pointer-events:none;background-image:repeating-linear-gradient(0deg, #f6f1e7 0 22px, #efe8da 22px 23px);background-size:cover;background-position:center;filter:blur(8px);opacity:0.30;mix-blend-mode:soft-light}\n@media (forced-colors: active){body[data-dsh-wallpaper]::before,body[data-dsh-wallpaper]::af"
       },
-      "at": "2026-12-14T14:06:33.651Z"
+      "at": "2026-12-14T15:01:28.231Z"
     },
     {
       "id": "wallpaper.atmosphere-default",
       "title": "the global atmosphere overlay exists at the default atmosphere with the expected computed styles",
       "status": "pass",
       "detail": "overlay={\"present\":true,\"id\":\"dsh-livery-wallpaper-overlay\",\"className\":\"dsh-livery-wallpaper-overlay\",\"ariaHidden\":\"true\",\"zIndex\":\"90\",\"pointerEvents\":\"none\",\"opacity\":\"0.3\",\"mixBlendMode\":\"soft-light\",\"backgroundSize\":\"cover\",\"backgroundImage\":\"repeating-linear-gradient(0deg, rgb(246, 241, 231) 0px, rgb(246, 241, 231) 22px, rgb(239, 232, 218) 22px, rgb(239, 232, 218) 23px)\"}; body::before cover=cover",
-      "at": "2026-12-14T14:06:33.651Z"
+      "at": "2026-12-14T15:01:28.231Z"
     },
     {
       "id": "wallpaper.selected-state",
       "title": "the active wallpaper and tab expose a visible selected state",
       "status": "pass",
       "detail": "selected=[{\"id\":\"paper\",\"pressed\":true,\"label\":\"纸纹\"}]; tab=rgb(52, 84, 138)/rgb(46, 53, 81); swatch outline=2px, shadow=color(srgb 0.203922 0.329412 0.541176 / 0.28) 0px 0px 0px 4px",
-      "at": "2026-12-14T14:06:33.652Z"
+      "at": "2026-12-14T15:01:28.231Z"
     },
     {
       "id": "wallpaper.host-surfaces-opaque",
       "title": "frost never rewrites host modal, input or tooltip surface tokens",
       "status": "pass",
       "detail": "--dsw-alias-bg-layer-2=#d9dadf; --dsw-alias-bg-layer-1=#d7d8dd; --dsw-alias-tooltip-bg=#484f6a",
-      "at": "2026-12-14T14:06:33.652Z"
+      "at": "2026-12-14T15:01:28.232Z"
     },
     {
       "id": "wallpaper.atmosphere-below-floating",
       "title": "the atmosphere layer stays below host Menu/Tooltip/HoverCard/Modal surfaces",
       "status": "pass",
       "detail": "atmosphere z-index=90; host ordinary floats=100/101, Modal=1000, Toast=1100",
-      "at": "2026-12-14T14:06:33.652Z"
+      "at": "2026-12-14T15:01:28.232Z"
     },
     {
       "id": "wallpaper.modal-clear",
       "title": "host Settings modal stays opaque above the atmosphere when wallpaper frost is active",
       "status": "pass",
       "detail": "overlay z=90; modal z=1; background=rgb(217, 218, 223); backdrop=none",
-      "at": "2026-12-14T14:06:34.181Z"
+      "at": "2026-12-14T15:01:28.745Z"
     },
     {
       "id": "wallpaper.builtin-current-classic",
@@ -5425,7 +5425,7 @@
           "hint": "内置离线；在线用缓存。"
         }
       },
-      "at": "2026-12-14T14:06:34.702Z"
+      "at": "2026-12-14T15:01:29.268Z"
     },
     {
       "id": "wallpaper.online-first-batch",
@@ -5434,7 +5434,7 @@
       "detail": "status=ready; results=4; wikimedia=1; providers=[\"wikimedia\"]",
       "evidence": {
         "requests": [
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257193076",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260487656",
           "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=aurora&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*",
           "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=aurora&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*",
           "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=aurora&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*",
@@ -5442,16 +5442,16 @@
           "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=aurora&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*",
           "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=aurora&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*",
           "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=aurora&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207224",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207574",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207641",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257232078",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257249663",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257260049",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257260644",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257262145",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257263678",
-          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257266662"
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260501773",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260502139",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260502205",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260526713",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260544282",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260554920",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260555539",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260557080",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260558647",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260561619"
         ],
         "results": [
           {
@@ -5492,7 +5492,7 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:35.225Z"
+      "at": "2026-12-14T15:01:29.788Z"
     },
     {
       "id": "wallpaper.provider-selector",
@@ -5526,35 +5526,35 @@
           ]
         }
       },
-      "at": "2026-12-14T14:06:35.226Z"
+      "at": "2026-12-14T15:01:29.788Z"
     },
     {
       "id": "wallpaper.provider-served-by",
       "title": "Auto names the provider that served the results in a polite live region",
       "status": "pass",
       "detail": "servedBy=\"· 由 维基共享资源 提供\"; present=true",
-      "at": "2026-12-14T14:06:35.226Z"
+      "at": "2026-12-14T15:01:29.788Z"
     },
     {
       "id": "wallpaper.library-removed",
       "title": "curated library/category UI is removed; the workbench is hero → effects → single source card",
       "status": "pass",
       "detail": "onlineCard=true; libraryElements=0; categoryChips=0; mainCardOrder=[\"wallpaper-hero\",\"wallpaper-effects-card\",\"wallpaper-source-card\"]",
-      "at": "2026-12-14T14:06:35.226Z"
+      "at": "2026-12-14T15:01:29.788Z"
     },
     {
       "id": "wallpaper.online-thumbnails",
       "title": "online result cards render the provider thumbnail image with a visible skeleton fallback",
       "status": "pass",
       "detail": "resultImages=4; loadedImages=4; fallbackSpans=4; results=4",
-      "at": "2026-12-14T14:06:35.228Z"
+      "at": "2026-12-14T15:01:29.790Z"
     },
     {
       "id": "wallpaper.online-no-refetch",
       "title": "later tab switches and effect-slider changes never refetch the online results",
       "status": "pass",
       "detail": "requests 1→1; status=ready; results=4",
-      "at": "2026-12-14T14:06:36.625Z"
+      "at": "2026-12-14T15:01:31.154Z"
     },
     {
       "id": "wallpaper.online-search",
@@ -5564,7 +5564,7 @@
       "evidence": {
         "searchRequest": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=aurora&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*"
       },
-      "at": "2026-12-14T14:06:37.002Z"
+      "at": "2026-12-14T15:01:31.532Z"
     },
     {
       "id": "wallpaper.online-selectability",
@@ -5611,7 +5611,7 @@
           }
         ]
       },
-      "at": "2026-12-14T14:06:37.005Z"
+      "at": "2026-12-14T15:01:31.537Z"
     },
     {
       "id": "wallpaper.online-applied",
@@ -5634,7 +5634,7 @@
           }
         }
       },
-      "at": "2026-12-14T14:06:37.393Z"
+      "at": "2026-12-14T15:01:31.914Z"
     },
     {
       "id": "wallpaper.attribution-links",
@@ -5676,28 +5676,28 @@
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morning_ridge.jpg"
         }
       },
-      "at": "2026-12-14T14:06:37.394Z"
+      "at": "2026-12-14T15:01:31.914Z"
     },
     {
       "id": "recent.online-entry",
       "title": "applying an online wallpaper records it in the Recent card (newest first, cached flag best-effort)",
       "status": "pass",
       "detail": "card=true; items=[{\"url\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg\",\"cached\":\"true\",\"label\":\"Morning_ridge.jpg · 已缓存\"}]; applied=https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg",
-      "at": "2026-12-14T14:06:37.468Z"
+      "at": "2026-12-14T15:01:31.996Z"
     },
     {
       "id": "recent.two-entries",
       "title": "two applied online wallpapers appear newest-first in the Recent card",
       "status": "pass",
       "detail": "items=[\"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Calm_water.jpg/1280px-Calm_water.jpg\",\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg\"]",
-      "at": "2026-12-14T14:06:38.039Z"
+      "at": "2026-12-14T15:01:32.556Z"
     },
     {
       "id": "wallpaper.attribution-url-optional",
       "title": "creator/licence/source links render only when the corresponding URL exists (CC0 stays plain text)",
       "status": "pass",
       "detail": "url=https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Calm_water.jpg/1280px-Calm_water.jpg; links=[\"creator\",\"source\"]; hero=\"Calm_water.jpg · Tester · CC0 1.0 · 维基共享资源\"",
-      "at": "2026-12-14T14:06:38.044Z"
+      "at": "2026-12-14T15:01:32.561Z"
     },
     {
       "id": "wallpaper.refresh-search",
@@ -5718,7 +5718,7 @@
           "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Calm_water.jpg/1280px-Calm_water.jpg"
         ]
       },
-      "at": "2026-12-14T14:06:38.477Z"
+      "at": "2026-12-14T15:01:32.991Z"
     },
     {
       "id": "wallpaper.provider-switch-no-fetch",
@@ -5728,14 +5728,14 @@
       "evidence": {
         "requests": 2
       },
-      "at": "2026-12-14T14:06:39.274Z"
+      "at": "2026-12-14T15:01:33.784Z"
     },
     {
       "id": "wallpaper.online-json-cap",
       "title": "streaming search JSON over the 2 MiB cap fails the request (reader cancelled) instead of surfacing results",
       "status": "pass",
       "detail": "wikimedia 2→3; status=invalid-response; results=0",
-      "at": "2026-12-14T14:06:39.531Z"
+      "at": "2026-12-14T15:01:34.045Z"
     },
     {
       "id": "wallpaper.provider-rate-limited",
@@ -5753,124 +5753,124 @@
         },
         "retryAfter": "约 5 秒后可以重试。"
       },
-      "at": "2026-12-14T14:06:39.597Z"
+      "at": "2026-12-14T15:01:34.110Z"
     },
     {
       "id": "wallpaper.online-retry",
       "title": "Retry repeats the failed request and renders the recovered results",
       "status": "pass",
       "detail": "status=ready; results=4; wikimedia 4→5",
-      "at": "2026-12-14T14:06:46.149Z"
+      "at": "2026-12-14T15:01:40.670Z"
     },
     {
       "id": "wallpaper.online-empty",
       "title": "a provider response with no results settles as data-status=\"empty\" with Built-in/None escapes and no error block",
       "status": "pass",
       "detail": "status=empty; empty={\"present\":true,\"builtin\":true,\"none\":true,\"text\":\"换一个搜索词或选内置设计。浏览内置设计不使用壁纸\"}; error=false",
-      "at": "2026-12-14T14:06:46.212Z"
+      "at": "2026-12-14T15:01:40.741Z"
     },
     {
       "id": "wallpaper.provider-failover",
       "title": "Auto fails over from a failing Wikimedia request to the next offered manifest source and names the provider that served the results",
       "status": "pass",
       "detail": "status=ready; results=[{\"url\":\"https://openaccess-cdn.clevelandart.org/1_print.jpg\",\"selected\":false,\"label\":\"Cleveland Art · Cleveland Artist · CC0 1.0 · 克利夫兰艺术博物馆\",\"provider\":\"cleveland\",\"selectable\":null,\"ariaDisabled\":null,\"thumbSrc\":\"https://openaccess-cdn.clevelandart.org/1_web.jpg\"}]; servedBy=\"· 由 克利夫兰艺术博物馆 提供\"; requests wikimedia 6→7 cleveland 0→1",
-      "at": "2026-12-14T14:06:46.445Z"
+      "at": "2026-12-14T15:01:40.977Z"
     },
     {
       "id": "wallpaper.provider-pinned-no-failover",
       "title": "a pinned Wikimedia Commons failure produces one typed failure with Retry/Built-in/None and never falls back to another provider",
       "status": "pass",
       "detail": "status=unavailable; error={\"present\":true,\"role\":\"alert\",\"text\":\"无法连接壁纸服务。重试浏览内置设计不使用壁纸\",\"retry\":true,\"builtin\":true,\"none\":true}; wikimedia 7→8",
-      "at": "2026-12-14T14:06:46.679Z"
+      "at": "2026-12-14T15:01:41.201Z"
     },
     {
       "id": "wallpaper.error-escape-builtin",
       "title": "the failure Built-in escape switches to the offline gallery without any provider request",
       "status": "pass",
       "detail": "selected=wallpaper-source-tab-builtin; panel=wallpaper-source-panel-builtin; wikimedia requests=8",
-      "at": "2026-12-14T14:06:47.014Z"
+      "at": "2026-12-14T15:01:41.552Z"
     },
     {
       "id": "wallpaper.online-random",
       "title": "Random pins Wikimedia Commons (the offered provider that declares random) and requests its random gallery",
       "status": "pass",
-      "detail": "wikimedia 8→9; results=4; request=https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207224",
+      "detail": "wikimedia 8→9; results=4; request=https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260501773",
       "evidence": {
-        "randomRequest": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207224"
+        "randomRequest": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260501773"
       },
-      "at": "2026-12-14T14:06:47.565Z"
+      "at": "2026-12-14T15:01:42.118Z"
     },
     {
       "id": "wallpaper.random-varies",
       "title": "a second Random issues a fresh provider request instead of replaying the cached batch",
       "status": "pass",
-      "detail": "wikimedia 9→10; cache busters 1797257207224→1797257207574; request=https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207574",
+      "detail": "wikimedia 9→10; cache busters 1797260501773→1797260502139; request=https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260502139",
       "evidence": {
-        "firstRandomRequest": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207224",
-        "secondRandomRequest": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797257207574"
+        "firstRandomRequest": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260501773",
+        "secondRandomRequest": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&iiurlwidth=1280&origin=*&generator=random&grnnamespace=6&grnlimit=12&_=1797260502139"
       },
-      "at": "2026-12-14T14:06:47.608Z"
+      "at": "2026-12-14T15:01:42.172Z"
     },
     {
       "id": "wallpaper.online-refresh",
       "title": "Refresh repeats the active request for the pinned provider",
       "status": "pass",
       "detail": "wikimedia 10→11",
-      "at": "2026-12-14T14:06:47.674Z"
+      "at": "2026-12-14T15:01:42.240Z"
     },
     {
       "id": "wallpaper.provider-capabilities",
       "title": "capability-gated Random resolves for every offered provider (Auto and Wikimedia Commons both declare random images)",
       "status": "pass",
       "detail": "auto reason present=false randomDisabled=false; wikimedia reason present=false randomDisabled=false",
-      "at": "2026-12-14T14:06:48.047Z"
+      "at": "2026-12-14T15:01:42.631Z"
     },
     {
       "id": "wallpaper.style-disabled-no-catalog",
       "title": "without catalog tokens Follow style is disabled with a visible, programmatically-described reason",
       "status": "skip",
       "detail": "a certified host always supplies catalog tokens for the applied style; the disabled path is covered by unit tests (tests/client/wallpaper-panel.test.tsx) because it cannot be produced without a config write",
-      "at": "2026-12-14T14:06:48.049Z"
+      "at": "2026-12-14T15:01:42.635Z"
     },
     {
       "id": "wallpaper.style-card",
       "title": "Follow style is a single-select preset card; selecting it renders the generated style hero and clears the image-only controls",
       "status": "pass",
       "detail": "pressed=true/false; hero=style; position=false; links=0; attr=false; swatch=\"radial-gradient(120% 140% at 12% 0%, color-mix(in srgb, rgb(52, 84, 138) 24%, transparent 76%) 0%, t\"",
-      "at": "2026-12-14T14:06:48.521Z"
+      "at": "2026-12-14T15:01:43.130Z"
     },
     {
       "id": "wallpaper.style-applied",
       "title": "Follow style writes one generated CSS layer (light+dark), never a blob/IndexedDB row/cache entry/url() and keeps the main record 0.2.1-readable",
       "status": "pass",
-      "detail": "attr=; css radial=true colorMix=true darkRule=true url=false blob=false; main={\"schemaVersion\":2,\"revision\":9,\"selection\":{\"kind\":\"none\"},\"effects\":{\"blur\":16,\"dim\":25,\"frost\":35,\"atmosphere\":30},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"565a9f77-6e49-458e-bff4-d20922d996ce\"}; sidecar={\"schemaVersion\":1,\"variant\":\"mesh\",\"revision\":9,\"sourceId\":\"565a9f77-6e49-458e-bff4-d20922d996ce\"}; newImageRows=[]; recent 2→2; light≠dark=true",
+      "detail": "attr=; css radial=true colorMix=true darkRule=true url=false blob=false; main={\"schemaVersion\":2,\"revision\":9,\"selection\":{\"kind\":\"none\"},\"effects\":{\"blur\":16,\"dim\":25,\"frost\":35,\"atmosphere\":30},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"2292b2d8-8045-40f7-9a1c-dfe67897b97d\"}; sidecar={\"schemaVersion\":1,\"variant\":\"mesh\",\"revision\":9,\"sourceId\":\"2292b2d8-8045-40f7-9a1c-dfe67897b97d\"}; newImageRows=[]; recent 2→2; light≠dark=true",
       "evidence": {
         "styleText": "body[data-dsh-wallpaper]::before{content:'';position:fixed;inset:-24px;z-index:-1;pointer-events:none;background-image:radial-gradient(120% 140% at 12% 0%, color-mix(in srgb, #34548a 24%, transparent) 0%, transparent 55%), radial-gradient(110% 130% at 88% 18%, color-mix(in srgb, #dbdce1 18%, transparent) 0%, transparent 60%), linear-gradient(160deg, #d5d6db 0%, #d9dadf 100%);background-position:center;background-size:cover;filter:blur(16px)}\nbody[data-dsh-wallpaper][data-ds-dark-theme]::before{background-image:radial-gradient(120% 140% at 12% 0%, color-mix(in srgb, #7aa2f7 24%, transparent) 0%, transparent 55%), radial-gradient(110% 130% at 88% 18%, color-mix(in srgb, #545560 18%, transparent) 0%, transparent 60%), linear-gradient(160deg, #1a1b26 0%, #474854 100%)}\nbody[data-dsh-wallpaper]::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(0,0,0,0.25)}\nbody[data-dsh-wallpaper]{background-color:transparent}\n.dsh-livery-wallpaper-overlay{position:fixed;inset:0;z-index:90;pointer-events:none;background-image:radial-gradient(120% 140% at 12% 0%, color-mix(in srgb, #34548a 24%, transparent) 0%, transparent 55%), radial-gradient(110% 130% at 88% 18%, color-mix(in srgb, #dbdce1 18%, transparent) 0%, transparent 60%), linear-gradient(160deg, #d5d6db 0%, #d9dadf 100%);background-size:cover;background-position:center;filter:blur(16px);opacity:0.30;mix-blend-mode:soft-light}\nbody[data-ds-dark-theme] .dsh-livery-wallpaper-overlay{background-image:radial-gradient(120% 140% at 12% 0%, color-mix(in srgb, #7aa2f7 24%, transparent) 0%, transparent 55%), ",
-        "main": "{\"schemaVersion\":2,\"revision\":9,\"selection\":{\"kind\":\"none\"},\"effects\":{\"blur\":16,\"dim\":25,\"frost\":35,\"atmosphere\":30},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"565a9f77-6e49-458e-bff4-d20922d996ce\"}",
+        "main": "{\"schemaVersion\":2,\"revision\":9,\"selection\":{\"kind\":\"none\"},\"effects\":{\"blur\":16,\"dim\":25,\"frost\":35,\"atmosphere\":30},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"2292b2d8-8045-40f7-9a1c-dfe67897b97d\"}",
         "sidecar": {
           "schemaVersion": 1,
           "variant": "mesh",
           "revision": 9,
-          "sourceId": "565a9f77-6e49-458e-bff4-d20922d996ce"
+          "sourceId": "2292b2d8-8045-40f7-9a1c-dfe67897b97d"
         },
         "lightHero": "radial-gradient(120% 140% at 12% 0%, color-mix(in srgb, rgb(52, 84, 138) 24%, transparent 76%) 0%, transparent 55%), radial-gradient(110% 130% at 88% 18%, color-mix(in srgb, rgb(219, 220, 225) 18%, transparent 82%) 0%, transparent 60%), linear-gradient(160deg, rgb(213, 214, 219) 0%, rgb(217, 218, 22",
         "darkHero": "radial-gradient(120% 140% at 12% 0%, color-mix(in srgb, rgb(122, 162, 247) 24%, transparent 76%) 0%, transparent 55%), radial-gradient(110% 130% at 88% 18%, color-mix(in srgb, rgb(84, 85, 96) 18%, transparent 82%) 0%, transparent 60%), linear-gradient(160deg, rgb(26, 27, 38) 0%, rgb(71, 72, 84) 100%"
       },
-      "at": "2026-12-14T14:06:49.181Z"
+      "at": "2026-12-14T15:01:43.802Z"
     },
     {
       "id": "wallpaper.style-clear",
       "title": "Clear from the style selection removes the generated layer and the style sidecar (no resurrectable style)",
       "status": "pass",
       "detail": "style=false; attr=null; sidecar=; pressed none=true style=false",
-      "at": "2026-12-14T14:06:49.521Z"
+      "at": "2026-12-14T15:01:44.153Z"
     },
     {
       "id": "wallpaper.effects-blur-dim",
       "title": "blur/dim sliders update the wallpaper layer (filter + veil)",
       "status": "pass",
       "detail": "sliders={\"blur\":20,\"dim\":60,\"frost\":35,\"atmosphere\":30}; filter=blur(20px); veil=rgba(0, 0, 0, 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
-      "at": "2026-12-14T14:06:50.118Z"
+      "at": "2026-12-14T15:01:44.741Z"
     },
     {
       "id": "wallpaper.frost",
@@ -5880,126 +5880,126 @@
       "evidence": {
         "styleText": "body[data-dsh-wallpaper]::before{content:'';position:fixed;inset:-24px;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(0deg, #f6f1e7 0 22px, #efe8da 22px 23px);background-position:center;background-size:cover;filter:blur(20px)}\nbody[data-dsh-wallpaper]::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(0,0,0,0.60)}\nbody[data-dsh-wallpaper]{background-color:transparent}\n.dsh-livery-wallpaper-overlay{position:fixed;inset:0;z-index:90;pointer-events:none;background-image:repeating-linear-gradient(0deg, #f6f1e7 0 22px, #efe8da 22px 23px);background-size:cover;background-position:center;filter:blur(20px);opacity:0.30;mix-blend-mode:soft-light}\n@media (forced-colors: active){body[data-dsh-wallpaper]::before,body[data-dsh-wallpaper]::after,.dsh-livery-wallpaper-overlay{display:none}body[data-dsh-wallpaper]{background-color:revert}}\n"
       },
-      "at": "2026-12-14T14:06:50.220Z"
+      "at": "2026-12-14T15:01:44.856Z"
     },
     {
       "id": "wallpaper.reset",
       "title": "reset restores the default blur/dim/frost/atmosphere values",
       "status": "pass",
       "detail": "sliders={\"blur\":8,\"dim\":25,\"frost\":35,\"atmosphere\":30}; filter=filter:blur(8px)",
-      "at": "2026-12-14T14:06:50.350Z"
+      "at": "2026-12-14T15:01:44.979Z"
     },
     {
       "id": "wallpaper.persistence-layer",
       "title": "the persisted wallpaper layer (body attribute + atmosphere overlay) is re-applied globally after a reload, before the panel mounts",
       "status": "pass",
       "detail": "attr=(present); style=true; overlay=true; opacity=0.6",
-      "at": "2026-12-14T14:07:11.747Z"
+      "at": "2026-12-14T15:02:06.394Z"
     },
     {
       "id": "recent.reload-persist",
       "title": "Recent wallpapers survive a hard reload (localStorage history + cached thumbnails)",
       "status": "pass",
       "detail": "items=2; cached=[\"true\",\"true\"]",
-      "at": "2026-12-14T14:07:12.410Z"
+      "at": "2026-12-14T15:02:07.043Z"
     },
     {
       "id": "wallpaper.persistence",
       "title": "selected wallpaper and effects persist across a hard reload",
       "status": "pass",
       "detail": "global layer attr=true; builtin=paper; sliders={\"blur\":12,\"dim\":40,\"frost\":55,\"atmosphere\":60}; stored={\"schemaVersion\":2,\"revision\":19,\"selection\":{\"kind\":\"builtin\",\"id\":\"paper\"},\"effects\":{\"blur\":12,\"dim\":40,\"frost\":55,\"atmosphere\":60},\"position\":{\"x\":50,\"y\":50",
-      "at": "2026-12-14T14:07:12.410Z"
+      "at": "2026-12-14T15:02:07.043Z"
     },
     {
       "id": "wallpaper.tab-reload",
       "title": "the wallpaper tab survives a hard reload (sessionStorage mirror)",
       "status": "pass",
       "detail": "reopened=true; wallpaper tab auto-selected after reload=true; overlay=true",
-      "at": "2026-12-14T14:07:12.410Z"
+      "at": "2026-12-14T15:02:07.043Z"
     },
     {
       "id": "wallpaper.upload-accept",
       "title": "upload input accepts the documented image MIME set",
       "status": "pass",
       "detail": "accept=\"image/jpeg,image/png,image/webp,image/avif\"",
-      "at": "2026-12-14T14:07:12.682Z"
+      "at": "2026-12-14T15:02:07.313Z"
     },
     {
       "id": "wallpaper.upload-applied",
       "title": "uploading a PNG applies a blob: wallpaper layer stored in IndexedDB",
       "status": "pass",
-      "detail": "blobInStyle=true; stored={\"schemaVersion\":2,\"revision\":20,\"selection\":{\"kind\":\"upload\",\"key\":\"upload-1797257232690-0lmnppzomh\"},\"effects\":{\"blur\":12,\"dim\":40,\"frost\"; error=\"\"",
-      "at": "2026-12-14T14:07:13.128Z"
+      "detail": "blobInStyle=true; stored={\"schemaVersion\":2,\"revision\":20,\"selection\":{\"kind\":\"upload\",\"key\":\"upload-1797260527325-01j73sqsek\"},\"effects\":{\"blur\":12,\"dim\":40,\"frost\"; error=\"\"",
+      "at": "2026-12-14T15:02:07.760Z"
     },
     {
       "id": "wallpaper.upload-invalid-type",
       "title": "a non-image upload is rejected with a validation message",
       "status": "pass",
       "detail": "error=\"不支持的图片格式。\"",
-      "at": "2026-12-14T14:07:13.199Z"
+      "at": "2026-12-14T15:02:07.826Z"
     },
     {
       "id": "wallpaper.upload-invalid-size",
       "title": "an upload above the 10 MiB cap is rejected with a validation message",
       "status": "pass",
       "detail": "error=\"图片超过 10 MiB。\"",
-      "at": "2026-12-14T14:07:14.088Z"
+      "at": "2026-12-14T15:02:08.681Z"
     },
     {
       "id": "wallpaper.upload-reload",
       "title": "an uploaded wallpaper re-hydrates from IndexedDB after a hard reload",
       "status": "pass",
-      "detail": "blobInStyle=true; attribute=; stored={\"schemaVersion\":2,\"revision\":20,\"selection\":{\"kind\":\"upload\",\"key\":\"upload-1797257232690-0lmnppzomh\"},\"effects\":{\"blur\"",
-      "at": "2026-12-14T14:07:29.688Z"
+      "detail": "blobInStyle=true; attribute=; stored={\"schemaVersion\":2,\"revision\":20,\"selection\":{\"kind\":\"upload\",\"key\":\"upload-1797260527325-01j73sqsek\"},\"effects\":{\"blur\"",
+      "at": "2026-12-14T15:02:24.310Z"
     },
     {
       "id": "wallpaper.url-validation",
       "title": "non-https / javascript / data URLs are rejected with a validation message",
       "status": "pass",
       "detail": "http://insecure.test/a.j rejected=true; javascript:alert(1) rejected=true; data:image/svg+xml,<svg/ rejected=true",
-      "at": "2026-12-14T14:07:30.095Z"
+      "at": "2026-12-14T15:02:24.730Z"
     },
     {
       "id": "wallpaper.url-accepted",
       "title": "https custom image URLs are accepted and applied through the owned layer",
       "status": "pass",
       "detail": "blob=true fetchOk=true rawInStyle=false; attr=; error=\"\" (custom URLs surface no attribution line by design)",
-      "at": "2026-12-14T14:07:30.412Z"
+      "at": "2026-12-14T15:02:25.048Z"
     },
     {
       "id": "wallpaper.remote-failure",
       "title": "failed remote cache (network/status/MIME/redirect) keeps the previous selection/storage, records no history/raw CSS, and never requests a private/insecure redirect target",
       "status": "pass",
       "detail": "[{\"label\":\"network/status failure\",\"url\":\"https://images.example.test/broken.jpg\",\"errorVisible\":true,\"oldSelectionPreserved\":true,\"oldStylePreserved\":true,\"rawInStyle\":false,\"history\":false},{\"label\":\"non-image MIME failure\",\"url\":\"https://images.example.test/mime.jpg\",\"errorVisible\":true,\"oldSelectionPreserved\":true,\"oldStylePreserved\":true,\"rawInStyle\":false,\"history\":false},{\"label\":\"private-host redirect rejection\",\"url\":\"https://images.example.test/redirect-private.jpg\",\"errorVisible\":true,\"oldSelectionPreserved\":true,\"oldStylePreserved\":true,\"rawInStyle\":false,\"history\":false},{\"label\":\"non-https final redirect rejection\",\"url\":\"https://images.example.test/redirect-http.jpg\",\"errorVisible\":true,\"oldSelectionPreserved\":true,\"oldStylePreserved\":true,\"rawInStyle\":false,\"history\":false}]; redirectedTargetRequests=[]",
-      "at": "2026-12-14T14:07:33.571Z"
+      "at": "2026-12-14T15:02:28.231Z"
     },
     {
       "id": "recent.three-entries",
       "title": "a custom https wallpaper is added as the newest Recent entry (3 entries, cached where possible)",
       "status": "pass",
       "detail": "items=[{\"url\":\"https://images.example.test/custom.jpg\",\"cached\":\"true\",\"label\":\"自定义地址 · 已缓存\"},{\"url\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Calm_water.jpg/1280px-Calm_water.jpg\",\"cached\":\"true\",\"label\":\"Calm_water.jpg · 已缓存\"},{\"url\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg\",\"cached\":\"true\",\"label\":\"Morning_ridge.jpg · 已缓存\"}]",
-      "at": "2026-12-14T14:07:33.574Z"
+      "at": "2026-12-14T15:02:28.240Z"
     },
     {
       "id": "recent.reapply",
       "title": "clicking a Recent item re-applies that wallpaper and moves it to newest (cached blob layer is legitimate)",
       "status": "pass",
       "detail": "newest=https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg; expected=https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg; blob=true fetchOk=true rawInStyle=false; hero=\"当前壁纸 移除壁纸 upload.wikimedia.org 维基共享资源 Morning_ridge.jpg · Artist Name · CC BY 4.0 · 维基共享资源 作者 Artist Name 许可 CC BY 4.0 来\"; expectedTitle=\"Morning_ridge.jpg\"",
-      "at": "2026-12-14T14:07:34.212Z"
+      "at": "2026-12-14T15:02:28.887Z"
     },
     {
       "id": "recent.cache-failure",
       "title": "a failed cache download leaves the previous wallpaper selected, records no history entry for the URL, and never falls back to raw CSS",
       "status": "pass",
       "detail": "history=false; rawInStyle=false; selection={\"kind\":\"remote\",\"url\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg\",\"provenance\":{\"providerId\":\"wikimedia\",\"title\":\"Morning_ridge.jpg\",\"creator\":\"Artist Name\",\"license\":\"CC BY 4.0\",\"source\":\"维基共享资源\",\"creatorUrl\":\"https://commons.wikimedia.org/wiki/User:Artist_Name\",\"licenseUrl\":\"https://creativecommons.org/licenses/by/4.0/\",\"sourceUrl\":\"https://commons.wikimedia.org/wiki/File:Morning_ridge.jpg\"}} vs {\"kind\":\"remote\",\"url\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Morning_ridge.jpg/1280px-Morning_ridge.jpg\",\"provenance\":{\"providerId\":\"wikimedia\",\"title\":\"Morning_ridge.jpg\",\"creator\":\"Artist Name\",\"license\":\"CC BY 4.0\",\"source\":\"维基共享资源\",\"creatorUrl\":\"https://commons.wikimedia.org/wiki/User:Artist_Name\",\"licenseUrl\":\"https://creativecommons.org/licenses/by/4.0/\",\"sourceUrl\":\"https://commons.wikimedia.org/wiki/File:Morning_ridge.jpg\"}}; recent 3→3",
-      "at": "2026-12-14T14:07:35.172Z"
+      "at": "2026-12-14T15:02:29.890Z"
     },
     {
       "id": "recent.clear",
       "title": "clear removes the Recent card, the localStorage history and the best-effort remote image cache",
       "status": "pass",
       "detail": "card=false; stored=null; remote cache keys 3→0",
-      "at": "2026-12-14T14:07:36.461Z"
+      "at": "2026-12-14T15:02:31.194Z"
     },
     {
       "id": "wallpaper.adaptive-cover",
@@ -6034,14 +6034,14 @@
           }
         ]
       },
-      "at": "2026-12-14T14:07:38.492Z"
+      "at": "2026-12-14T15:02:33.324Z"
     },
     {
       "id": "wallpaper.atmosphere-conversation",
       "title": "the atmosphere overlay stays present over the host conversation page",
       "status": "pass",
       "detail": "attr=; overlay={\"present\":true,\"id\":\"dsh-livery-wallpaper-overlay\",\"className\":\"dsh-livery-wallpaper-overlay\",\"ariaHidden\":\"true\",\"zIndex\":\"90\",\"pointerEvents\":\"none\",\"opacity\":\"0.6\",\"mixBlendMode\":\"soft-light\",\"backgroundSize\":\"cover\",\"backgroundImage\":\"repeating-linear-gradient(0deg, rgb(246, 241, 231) 0px, rgb(246, 241, 231) 22px, rgb(239, 232, 218) 22px, rgb(239, 232, 218) 23px)\"}",
-      "at": "2026-12-14T14:07:39.728Z"
+      "at": "2026-12-14T15:02:34.572Z"
     },
     {
       "id": "wallpaper.overlay-plugin",
@@ -6057,14 +6057,14 @@
         },
         "perceptible": true
       },
-      "at": "2026-12-14T14:07:43.632Z"
+      "at": "2026-12-14T15:02:38.607Z"
     },
     {
       "id": "wallpaper.source-cleveland-first-batch",
       "title": "the pinned Cleveland manifest source performs one keyless search and renders its direct result",
       "status": "pass",
       "detail": "status=ready; results=[{\"url\":\"https://openaccess-cdn.clevelandart.org/1_print.jpg\",\"selected\":false,\"label\":\"Cleveland Art · Cleveland Artist · CC0 1.0 · 克利夫兰艺术博物馆\",\"provider\":\"cleveland\",\"selectable\":null,\"ariaDisabled\":null,\"thumbSrc\":\"https://openaccess-cdn.clevelandart.org/1_web.jpg\"}]; requests=1→2",
-      "at": "2026-12-14T14:07:44.133Z"
+      "at": "2026-12-14T15:02:39.072Z"
     },
     {
       "id": "wallpaper.direct-search-only-actions",
@@ -6076,7 +6076,7 @@
         "randomPresent": false,
         "capabilityReasonPresent": false
       },
-      "at": "2026-12-14T14:07:44.133Z"
+      "at": "2026-12-14T15:02:39.072Z"
     },
     {
       "id": "wallpaper.direct-image-loads",
@@ -6100,7 +6100,7 @@
           "storedDelivery": "direct"
         }
       },
-      "at": "2026-12-14T14:07:44.189Z"
+      "at": "2026-12-14T15:02:39.115Z"
     },
     {
       "id": "wallpaper.direct-disclosure",
@@ -6110,62 +6110,62 @@
       "evidence": {
         "directHint": "仅在线显示，不缓存；无氛围层，原图可能较大。"
       },
-      "at": "2026-12-14T14:07:44.189Z"
+      "at": "2026-12-14T15:02:39.115Z"
     },
     {
       "id": "wallpaper.direct-img-referrer-policy",
       "title": "the direct <img> uses referrerpolicy=no-referrer",
       "status": "pass",
       "detail": "referrerpolicy=no-referrer",
-      "at": "2026-12-14T14:07:44.189Z"
+      "at": "2026-12-14T15:02:39.115Z"
     },
     {
       "id": "wallpaper.direct-preview-thumb",
       "title": "the hero and result grid use the provider thumbnail; only the body layer uses the full image",
       "status": "pass",
       "detail": "hero=https://openaccess-cdn.clevelandart.org/1_web.jpg; resultThumb=https://openaccess-cdn.clevelandart.org/1_web.jpg",
-      "at": "2026-12-14T14:07:44.189Z"
+      "at": "2026-12-14T15:02:39.115Z"
     },
     {
       "id": "wallpaper.direct-effect-pipeline",
       "title": "direct CSS emits the image layer/effect pipeline without a body background-image or cached URL",
       "status": "pass",
       "detail": "schema=3; delivery=direct; remoteInCss=false",
-      "at": "2026-12-14T14:07:44.189Z"
+      "at": "2026-12-14T15:02:39.115Z"
     },
     {
       "id": "wallpaper.source-met-first-batch",
       "title": "the pinned Met manifest source performs one keyless search plus object detail and renders a public-domain direct result",
       "status": "pass",
       "detail": "status=ready; results=[{\"url\":\"https://images.metmuseum.org/1_full.jpg\",\"selected\":false,\"label\":\"Met Art · Met Artist · Public Domain · 大都会艺术博物馆\",\"provider\":\"met-open-access\",\"selectable\":null,\"ariaDisabled\":null,\"thumbSrc\":\"https://images.metmuseum.org/1_small.jpg\"}]; metRequests=0→2",
-      "at": "2026-12-14T14:07:44.383Z"
+      "at": "2026-12-14T15:02:39.316Z"
     },
     {
       "id": "wallpaper.openverse-notice-legacy",
       "title": "a stored legacy Openverse selection shows the non-endorsement notice and never fetches api.openverse.org",
       "status": "pass",
       "detail": "notice=true; text=\"使用 Openverse 制作，未获得 Openverse 认可或认证。\"; requests=[]",
-      "at": "2026-12-14T14:07:44.797Z"
+      "at": "2026-12-14T15:02:39.737Z"
     },
     {
       "id": "wallpaper.clear",
       "title": "clear removes the owned stylesheet/overlay/attribute and stores a v2 cleared record (or removes the key)",
       "status": "pass",
-      "detail": "stylePresent=false; attribute=null; overlay=false; stored={\"schemaVersion\":2,\"revision\":2,\"selection\":{\"kind\":\"none\"},\"effects\":{\"blur\":8,\"dim\":25,\"frost\":35,\"atmosphere\":30},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"540ba2b3-bc9a-48ff-87e2-debc689788ea\"}",
-      "at": "2026-12-14T14:07:55.026Z"
+      "detail": "stylePresent=false; attribute=null; overlay=false; stored={\"schemaVersion\":2,\"revision\":2,\"selection\":{\"kind\":\"none\"},\"effects\":{\"blur\":8,\"dim\":25,\"frost\":35,\"atmosphere\":30},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"26cfbec1-17c6-4277-b990-9f58249f6045\"}",
+      "at": "2026-12-14T15:02:49.959Z"
     },
     {
       "id": "wallpaper.tab-restore",
       "title": "returning to the 视觉风格 tab restores the gallery and the wallpaper layer stays cleared",
       "status": "pass",
       "detail": "style selected=true; stylePanel=true; wallpaperPanel=false",
-      "at": "2026-12-14T14:07:55.127Z"
+      "at": "2026-12-14T15:02:50.075Z"
     },
     {
       "id": "visual.matrix-shots",
       "title": "real screenshots captured for 1440/1024/767 × light/dark × online-wallpaper off/on",
       "status": "pass",
-      "detail": "frames=12; bytes=[111475,97194,105448,111808,67237,105865,109422,66705,65832,87102,86404,65538]",
+      "detail": "frames=12; bytes=[111475,97194,105448,111808,67237,108457,111234,68517,65832,87102,86404,65538]",
       "evidence": {
         "frames": [
           "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/screens/0.2.2-rc.1-web-chrome/zh-light-visual-1440-light-off.png",
@@ -6187,16 +6187,16 @@
           105448,
           111808,
           67237,
-          105865,
-          109422,
-          66705,
+          108457,
+          111234,
+          68517,
           65832,
           87102,
           86404,
           65538
         ]
       },
-      "at": "2026-12-14T14:08:04.084Z"
+      "at": "2026-12-14T15:02:59.193Z"
     },
     {
       "id": "visual.no-overflow-767",
@@ -6215,7 +6215,7 @@
           "bodyScrollWidth": 767
         }
       },
-      "at": "2026-12-14T14:08:05.068Z"
+      "at": "2026-12-14T15:03:00.235Z"
     },
     {
       "id": "visual.narrow-card-order",
@@ -6254,7 +6254,7 @@
           }
         }
       },
-      "at": "2026-12-14T14:08:05.068Z"
+      "at": "2026-12-14T15:03:00.235Z"
     },
     {
       "id": "visual.theme-tokens",
@@ -6291,7 +6291,7 @@
           "contentFontSize": "14px"
         }
       },
-      "at": "2026-12-14T14:08:06.357Z"
+      "at": "2026-12-14T15:03:26.487Z"
     },
     {
       "id": "visual.frost-steps",
@@ -6338,13 +6338,13 @@
           }
         ]
       },
-      "at": "2026-12-14T14:08:08.474Z"
+      "at": "2026-12-14T15:03:28.591Z"
     },
     {
       "id": "visual.atmosphere-steps",
       "title": "atmosphere 0/30/60 maps to no overlay / 0.30 / 0.60 opacity, below floating UI",
       "status": "pass",
-      "detail": "atmo=0 overlay={\"present\":false} | atmo=30 overlay={\"present\":true,\"id\":\"dsh-livery-wallpaper-overlay\",\"className\":\"dsh-livery-wallpaper-overlay\",\"ariaHidden\":\"true\",\"zIndex\":\"90\",\"pointerEvents\":\"none\",\"opacity\":\"0.3\",\"mixBlendMode\":\"soft-light\",\"backgroundSize\":\"cover\",\"backgroundImage\":\"url(\\\"blob:http://127.0.0.1:53788/e1f2cabb-88e8-48b0-8d57-22537ca3f8ca\\\")\"} | atmo=60 overlay={\"present\":true,\"id\":\"dsh-livery-wallpaper-overlay\",\"className\":\"dsh-livery-wallpaper-overlay\",\"ariaHidden\":\"true\",\"zIndex\":\"90\",\"pointerEvents\":\"none\",\"opacity\":\"0.6\",\"mixBlendMode\":\"soft-light\",\"backgroundSize\":\"cover\",\"backgroundImage\":\"url(\\\"blob:http://127.0.0.1:53788/e1f2cabb-88e8-48b0-8d57-22537ca3f8ca\\\")\"}",
+      "detail": "atmo=0 overlay={\"present\":false} | atmo=30 overlay={\"present\":true,\"id\":\"dsh-livery-wallpaper-overlay\",\"className\":\"dsh-livery-wallpaper-overlay\",\"ariaHidden\":\"true\",\"zIndex\":\"90\",\"pointerEvents\":\"none\",\"opacity\":\"0.3\",\"mixBlendMode\":\"soft-light\",\"backgroundSize\":\"cover\",\"backgroundImage\":\"url(\\\"blob:http://127.0.0.1:62653/967422af-3db3-4bbb-be52-532c37d67797\\\")\"} | atmo=60 overlay={\"present\":true,\"id\":\"dsh-livery-wallpaper-overlay\",\"className\":\"dsh-livery-wallpaper-overlay\",\"ariaHidden\":\"true\",\"zIndex\":\"90\",\"pointerEvents\":\"none\",\"opacity\":\"0.6\",\"mixBlendMode\":\"soft-light\",\"backgroundSize\":\"cover\",\"backgroundImage\":\"url(\\\"blob:http://127.0.0.1:62653/967422af-3db3-4bbb-be52-532c37d67797\\\")\"}",
       "evidence": {
         "atmosphereStates": [
           {
@@ -6365,7 +6365,7 @@
               "opacity": "0.3",
               "mixBlendMode": "soft-light",
               "backgroundSize": "cover",
-              "backgroundImage": "url(\"blob:http://127.0.0.1:53788/e1f2cabb-88e8-48b0-8d57-22537ca3f8ca\")"
+              "backgroundImage": "url(\"blob:http://127.0.0.1:62653/967422af-3db3-4bbb-be52-532c37d67797\")"
             }
           },
           {
@@ -6380,12 +6380,12 @@
               "opacity": "0.6",
               "mixBlendMode": "soft-light",
               "backgroundSize": "cover",
-              "backgroundImage": "url(\"blob:http://127.0.0.1:53788/e1f2cabb-88e8-48b0-8d57-22537ca3f8ca\")"
+              "backgroundImage": "url(\"blob:http://127.0.0.1:62653/967422af-3db3-4bbb-be52-532c37d67797\")"
             }
           }
         ]
       },
-      "at": "2026-12-14T14:08:10.314Z"
+      "at": "2026-12-14T15:03:30.459Z"
     },
     {
       "id": "visual.forced-colors",
@@ -6401,7 +6401,7 @@
           "boxShadow": "none"
         }
       },
-      "at": "2026-12-14T14:08:10.897Z"
+      "at": "2026-12-14T15:03:31.065Z"
     },
     {
       "id": "visual.reduced-transparency",
@@ -6417,7 +6417,7 @@
           "boxShadow": "none"
         }
       },
-      "at": "2026-12-14T14:08:11.496Z"
+      "at": "2026-12-14T15:03:31.654Z"
     },
     {
       "id": "visual.keyboard-focus",
@@ -6431,7 +6431,7 @@
           "boxShadow": "none"
         }
       },
-      "at": "2026-12-14T14:08:13.080Z"
+      "at": "2026-12-14T15:03:33.310Z"
     },
     {
       "id": "visual.selected-state",
@@ -6445,7 +6445,7 @@
           "pressed": "true"
         }
       },
-      "at": "2026-12-14T14:08:13.080Z"
+      "at": "2026-12-14T15:03:33.310Z"
     },
     {
       "id": "visual.floating-surfaces",
@@ -6460,14 +6460,14 @@
           "overlayZ": 90
         }
       },
-      "at": "2026-12-14T14:08:14.043Z"
+      "at": "2026-12-14T15:09:32.905Z"
     },
     {
       "id": "visual.other-floating-surfaces",
       "title": "confirm dialog / Toast / Tooltip / Menu / HoverCard stay opaque above the atmosphere",
       "status": "skip",
       "detail": "not triggerable without synthetic host interactions in this shell; Settings modal path covers the shared floating-surface token",
-      "at": "2026-12-14T14:08:14.043Z"
+      "at": "2026-12-14T15:09:32.905Z"
     },
     {
       "id": "visual.menu-surface-opaque",
@@ -6491,21 +6491,21 @@
           "tokenMenu": "#d7d8dd"
         }
       },
-      "at": "2026-12-14T14:08:14.054Z"
+      "at": "2026-12-14T15:09:32.930Z"
     },
     {
       "id": "visual.jobs-popover-opaque",
       "title": "the real background-jobs popover and subagent cards are opaque over a wallpaper",
       "status": "skip",
       "detail": "background jobs are not triggerable in this shell; visual.menu-surface-opaque + derive/unit tests cover the MenuSurface and fill-l1/l2 tokens",
-      "at": "2026-12-14T14:08:14.054Z"
+      "at": "2026-12-14T15:09:32.930Z"
     },
     {
       "id": "visual.stock-wallpaper-menu-opaque",
       "title": "stock style + active wallpaper gets opaque menu/fill surfaces from the wallpaper bridge rule",
       "status": "skip",
       "detail": "this matrix state always has an active Livery style; the stock-only branch is covered by the wallpaper CSS unit assertion and the stock token values",
-      "at": "2026-12-14T14:08:14.054Z"
+      "at": "2026-12-14T15:09:32.930Z"
     },
     {
       "id": "merged.position-remote",
@@ -6529,21 +6529,21 @@
           "y": 100
         }
       },
-      "at": "2026-12-14T14:08:16.718Z"
+      "at": "2026-12-14T15:09:35.649Z"
     },
     {
       "id": "merged.position-keyboard",
       "title": "position radios are keyboard operable with native radio semantics",
       "status": "pass",
       "detail": "keyboard={\"x\":100,\"y\":50} group={\"present\":true,\"radios\":9,\"name\":\"wallpaper-position\",\"checked\":\"wallpaper-position-right\",\"checkedValue\":\"100,50\"}",
-      "at": "2026-12-14T14:08:17.066Z"
+      "at": "2026-12-14T15:09:36.018Z"
     },
     {
       "id": "merged.position-builtin-hidden",
       "title": "built-in wallpaper hides the focal-position control",
       "status": "pass",
       "detail": "group={\"present\":false} attr=",
-      "at": "2026-12-14T14:08:17.297Z"
+      "at": "2026-12-14T15:09:36.263Z"
     },
     {
       "id": "merged.preset-export",
@@ -6553,7 +6553,7 @@
       "evidence": {
         "exported": "{ \"schemaVersion\": 2, \"createdWith\": \"dsh-livery/0.2.6\", \"styleId\": \"tokyo-night\", \"wallpaper\": { \"kind\": \"builtin\", \"id\": \"paper\" }, \"effects\": { \"blur\": 12, \"dim\": 40, \"frost\": 35, \"atmosphere\": 60 }, \"position\": { \"x\": 50, \"y\": 50 } }"
       },
-      "at": "2026-12-14T14:08:18.223Z"
+      "at": "2026-12-14T15:09:37.213Z"
     },
     {
       "id": "merged.preset-style-export",
@@ -6563,46 +6563,46 @@
       "evidence": {
         "exported": "{ \"schemaVersion\": 2, \"createdWith\": \"dsh-livery/0.2.6\", \"styleId\": \"tokyo-night\", \"wallpaper\": { \"kind\": \"style\", \"variant\": \"mesh\" }, \"effects\": { \"blur\": 12, \"dim\": 40, \"frost\": 35, \"atmosphere\": 60 }, \"position\": { \"x\": 50, \"y\": 50 } }"
       },
-      "at": "2026-12-14T14:08:19.443Z"
+      "at": "2026-12-14T15:09:38.466Z"
     },
     {
       "id": "merged.preset-style-roundtrip",
       "title": "importing and applying the exported style preset restores the CSS-only style selection through the sidecar",
       "status": "pass",
-      "detail": "applyStatus=\"预设已应用。关闭提示\"; selection={\"kind\":\"none\"}; sidecar={\"schemaVersion\":1,\"variant\":\"mesh\",\"revision\":32,\"sourceId\":\"540ba2b3-bc9a-48ff-87e2-debc689788ea\"}; heroKind=style; style=true",
+      "detail": "applyStatus=\"预设已应用。关闭提示\"; selection={\"kind\":\"none\"}; sidecar={\"schemaVersion\":1,\"variant\":\"mesh\",\"revision\":32,\"sourceId\":\"26cfbec1-17c6-4277-b990-9f58249f6045\"}; heroKind=style; style=true",
       "evidence": {
         "sidecar": {
           "schemaVersion": 1,
           "variant": "mesh",
           "revision": 32,
-          "sourceId": "540ba2b3-bc9a-48ff-87e2-debc689788ea"
+          "sourceId": "26cfbec1-17c6-4277-b990-9f58249f6045"
         },
         "selection": {
           "kind": "none"
         }
       },
-      "at": "2026-12-14T14:08:20.688Z"
+      "at": "2026-12-14T15:09:39.719Z"
     },
     {
       "id": "merged.preset-import-diff",
       "title": "valid preset import shows a diff with the changed style/wallpaper/effects/position",
       "status": "pass",
       "detail": "preset={\"card\":true,\"exportButton\":true,\"importFile\":true,\"diff\":true,\"diffRows\":4,\"apply\":true,\"cancel\":true,\"exportStatus\":\"\",\"importStatus\":\"已载入 dsh-livery/0.1.4 的预设。\",\"applyStatus\":\"\",\"error\":null} diffRows=4",
-      "at": "2026-12-14T14:08:21.595Z"
+      "at": "2026-12-14T15:09:40.673Z"
     },
     {
       "id": "merged.preset-apply-atomic",
       "title": "preset apply switches style + wallpaper + effects + position together from one confirmed action",
       "status": "pass",
-      "detail": "applyStatus=\"预设已应用。关闭提示\" stored={\"schemaVersion\":2,\"revision\":34,\"selection\":{\"kind\":\"remote\",\"url\":\"https://images.example.test/preset.jpg\"},\"effects\":{\"blur\":14,\"dim\":30,\"frost\":45,\"atmosphere\":25},\"position\":{\"x\":100,\"y\":100},\"sourceId\":\"540ba2b3-bc",
-      "at": "2026-12-14T14:08:22.198Z"
+      "detail": "applyStatus=\"预设已应用。关闭提示\" stored={\"schemaVersion\":2,\"revision\":34,\"selection\":{\"kind\":\"remote\",\"url\":\"https://images.example.test/preset.jpg\"},\"effects\":{\"blur\":14,\"dim\":30,\"frost\":45,\"atmosphere\":25},\"position\":{\"x\":100,\"y\":100},\"sourceId\":\"26cfbec1-17",
+      "at": "2026-12-14T15:09:41.274Z"
     },
     {
       "id": "merged.preset-invalid-rejected",
       "title": "invalid presets are rejected with a stable preset-error id and ARIA invalid/describedby/errormessage",
       "status": "pass",
       "detail": "[{\"name\":\"unknown-field\",\"error\":{\"id\":\"preset-error\",\"kind\":\"import\",\"code\":\"unknown-field\",\"text\":\"预设包含不支持的字段（css）。关闭提示\",\"importAriaInvalid\":\"true\",\"importDescribedBy\":\"preset-error\",\"importErrorMessage\":\"preset-error\",\"retryWallpaper\":false}},{\"name\":\"bad-url\",\"error\":{\"id\":\"preset-error\",\"kind\":\"import\",\"code\":\"wallpaper-url\",\"text\":\"预设壁纸不是有效的 https 图片地址。关闭提示\",\"importAriaInvalid\":\"true\",\"importDescribedBy\":\"preset-error\",\"importErrorMessage\":\"preset-error\",\"retryWallpaper\":false}},{\"name\":\"bad-position\",\"error\":{\"id\":\"preset-error\",\"kind\":\"import\",\"code\":\"position\",\"text\":\"预设的焦点位置无效。关闭提示\",\"importAriaInvalid\":\"true\",\"importDescribedBy\":\"preset-error\",\"importErrorMessage\":\"preset-error\",\"retryWallpaper\":false}},{\"name\":\"oversize\",\"error\":{\"id\":\"preset-error\",\"kind\":\"import\",\"code\":\"too-large\",\"text\":\"预设文件超过 64 KB。关闭提示\",\"importAriaInvalid\":\"true\",\"importDescribedBy\":\"preset-error\",\"importErrorMessage\":\"preset-error\",\"retryWallpaper\":false}}]",
-      "at": "2026-12-14T14:08:25.031Z"
+      "at": "2026-12-14T15:09:44.138Z"
     },
     {
       "id": "merged.preset-v2-attribution",
@@ -6644,21 +6644,21 @@
           }
         ]
       },
-      "at": "2026-12-14T14:08:25.988Z"
+      "at": "2026-12-14T15:09:45.124Z"
     },
     {
       "id": "merged.preset-v2-attribution-invalid",
       "title": "a v2 preset with a non-https attribution URL is rejected with the attribution problem code",
       "status": "pass",
       "detail": "error={\"id\":\"preset-error\",\"kind\":\"import\",\"code\":\"attribution\",\"text\":\"预设的图片署名无效。关闭提示\",\"importAriaInvalid\":\"true\",\"importDescribedBy\":\"preset-error\",\"importErrorMessage\":\"preset-error\",\"retryWallpaper\":false}; selection={\"kind\":\"remote\",\"url\":\"https://images.example.test/preset-v2.jpg\",\"provenance\":{\"title\":\"Otter at Dawn\",\"creator\":\"V2 Tester\",\"license\":\"CC BY 4.0\",\"source\":\"Example\",\"creatorUrl\":\"https://images.example.test/creator\",\"licenseUrl\":\"https://creativecommons.org/licenses/by/4.0/\",\"sourceUrl\":\"https://images.example.test/source\"}}",
-      "at": "2026-12-14T14:08:26.495Z"
+      "at": "2026-12-14T15:09:45.640Z"
     },
     {
       "id": "merged.preset-v2-variant",
       "title": "the new wallpaper-variant problem code rejects unknown style variants; a v1 file claiming kind:style is wallpaper-kind",
       "status": "pass",
       "detail": "badVariant={\"id\":\"preset-error\",\"kind\":\"import\",\"code\":\"wallpaper-variant\",\"text\":\"预设使用了不支持的风格壁纸变体。关闭提示\",\"importAriaInvalid\":\"true\",\"importDescribedBy\":\"preset-error\",\"importErrorMessage\":\"preset-error\",\"retryWallpaper\":false}; v1Style={\"id\":\"preset-error\",\"kind\":\"import\",\"code\":\"wallpaper-kind\",\"text\":\"预设使用了不支持的壁纸类型。关闭提示\",\"importAriaInvalid\":\"true\",\"importDescribedBy\":\"preset-error\",\"importErrorMessage\":\"preset-error\",\"retryWallpaper\":false}",
-      "at": "2026-12-14T14:08:28.140Z"
+      "at": "2026-12-14T15:09:47.372Z"
     },
     {
       "id": "merged.preset-partial-failure",
@@ -6688,42 +6688,42 @@
         },
         "heroAttribution": "Partial Preset · Tester · CC0 · https://images.example.test"
       },
-      "at": "2026-12-14T14:08:29.884Z"
+      "at": "2026-12-14T15:09:49.275Z"
     },
     {
       "id": "merged.state-migration-v1",
       "title": "legacy v1 flat records hydrate position 50/50 without clearing wallpaper, persist as v2 on the next change, and corrupt records are ignored",
       "status": "pass",
-      "detail": "visible={\"kind\":\"builtin\",\"id\":\"aurora\",\"blur\":12,\"dim\":40,\"frost\":35,\"atmosphere\":60} style=true attr=\"\"; persisted={\"schemaVersion\":2,\"revision\":1,\"selection\":{\"kind\":\"builtin\",\"id\":\"aurora\"},\"effects\":{\"blur\":12,\"dim\":40,\"frost\":60,\"atmosphere\":60},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"db61fb88-c7ba-4d8f-b498-97088bf76998\"} style=true attr=\"\"; corruptStyle=true corruptAttr=\"\" corruptStored={not-json",
-      "at": "2026-12-14T14:08:56.582Z"
+      "detail": "visible={\"kind\":\"builtin\",\"id\":\"aurora\",\"blur\":12,\"dim\":40,\"frost\":35,\"atmosphere\":60} style=true attr=\"\"; persisted={\"schemaVersion\":2,\"revision\":1,\"selection\":{\"kind\":\"builtin\",\"id\":\"aurora\"},\"effects\":{\"blur\":12,\"dim\":40,\"frost\":60,\"atmosphere\":60},\"position\":{\"x\":50,\"y\":50},\"sourceId\":\"2f47b079-f469-42da-bb02-5d212fb62230\"} style=true attr=\"\"; corruptStyle=true corruptAttr=\"\" corruptStored={not-json",
+      "at": "2026-12-14T15:10:15.972Z"
     },
     {
       "id": "merged.clear-local-data",
       "title": "clear-local-data keeps the current wallpaper, reports a result, and clears disposable local history/cache",
       "status": "pass",
-      "detail": "dbBefore=[{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797257285737,\"lastUsedAt\":1797257318276,\"sourceUrl\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Calm_water.jpg/1280px-Calm_water.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797257295787,\"lastUsedAt\":1797257318275,\"sourceUrl\":\"https://images.example.test/remote.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797257309470,\"lastUsedAt\":1797257318249,\"sourceUrl\":\"https://images.example.test/partial.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797257301747,\"lastUsedAt\":1797257318268,\"sourceUrl\":\"https://images.example.test/preset.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797257305570,\"lastUsedAt\":1797257318267,\"sourceUrl\":\"https://images.example.test/preset-v2.jpg\",\"hasBlob\":true},{\"kind\":\"upload\",\"size\":70,\"createdAt\":1797257232696,\"lastUsedAt\":1797257232696,\"sourceUrl\":null,\"hasBlob\":true},{\"kind\":\"upload\",\"size\":70,\"createdAt\":1797257341060,\"lastUsedAt\":1797257341060,\"sourceUrl\":null,\"hasBlob\":true}]; cleared={\"status\":\"cleared\",\"removed\":\"5\",\"text\":\"已清理 5 个图片；当前壁纸保留。\"}; currentBlob=true attr=",
-      "at": "2026-12-14T14:09:02.496Z"
+      "detail": "dbBefore=[{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797260580923,\"lastUsedAt\":1797260997646,\"sourceUrl\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Calm_water.jpg/1280px-Calm_water.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797260974708,\"lastUsedAt\":1797260997642,\"sourceUrl\":\"https://images.example.test/remote.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797260988840,\"lastUsedAt\":1797260997614,\"sourceUrl\":\"https://images.example.test/partial.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797260980798,\"lastUsedAt\":1797260997637,\"sourceUrl\":\"https://images.example.test/preset.jpg\",\"hasBlob\":true},{\"kind\":\"remote\",\"size\":70,\"createdAt\":1797260984691,\"lastUsedAt\":1797260997633,\"sourceUrl\":\"https://images.example.test/preset-v2.jpg\",\"hasBlob\":true},{\"kind\":\"upload\",\"size\":70,\"createdAt\":1797260527325,\"lastUsedAt\":1797260527325,\"sourceUrl\":null,\"hasBlob\":true},{\"kind\":\"upload\",\"size\":70,\"createdAt\":1797261020489,\"lastUsedAt\":1797261020489,\"sourceUrl\":null,\"hasBlob\":true}]; cleared={\"status\":\"cleared\",\"removed\":\"5\",\"text\":\"已清理 5 个图片；当前壁纸保留。\"}; currentBlob=true attr=",
+      "at": "2026-12-14T15:10:21.968Z"
     },
     {
       "id": "merged.two-tab-sync",
       "title": "a second real page in the same profile applies wallpaper/position changes through storage events without reload loops",
       "status": "pass",
       "detail": "selection={\"kind\":\"remote\",\"url\":\"https://images.example.test/sync.jpg\",\"provenance\":{\"title\":\"自定义地址\",\"source\":\"images.example.test\"}} position={\"x\":0,\"y\":0} style=true attr=\"\" storageEvents=9",
-      "at": "2026-12-14T14:09:20.672Z"
+      "at": "2026-12-14T15:10:40.080Z"
     },
     {
       "id": "merged.two-tab-clear",
       "title": "clearing wallpaper in page A clears page B through the same sync path",
       "status": "pass",
       "detail": "style=false attr=null",
-      "at": "2026-12-14T14:09:20.692Z"
+      "at": "2026-12-14T15:10:40.111Z"
     },
     {
       "id": "merged.two-tab-upload-ref",
       "title": "page B externally adopts an upload selection, publishes its own ref, and clear-local-data protects the current upload ref",
       "status": "pass",
-      "detail": "{\"uploadKey\":\"upload-1797257360696-0kh69m7h4c\",\"refRows\":2,\"refsAfterAdopt\":[{\"key\":\"dsh-livery.wallpaper.ref.a1914630-b27a-4f50-8ff8-08279fe7060f\",\"uploads\":[],\"updatedAt\":1797257264385},{\"key\":\"dsh-livery.wallpaper.ref.4d83bd2b-dc96-401d-82d7-e5e65c2108f6\",\"uploads\":[\"upload-1797257360696-0kh69m7h4c\",\"upload-1797257341060-0twc13sfo0\"],\"updatedAt\":1797257360699},{\"key\":\"dsh-livery.wallpaper.ref.a1a6e929-2847-456d-b8c3-ffbd5c01c8f3\",\"uploads\":[\"upload-1797257232690-0lmnppzomh\"],\"updatedAt\":1797257232697},{\"key\":\"dsh-livery.wallpaper.ref.540ba2b3-bc9a-48ff-87e2-debc689788ea\",\"uploads\":[],\"updatedAt\":1797257309471},{\"key\":\"dsh-livery.wallpaper.ref.565a9f77-6e49-458e-bff4-d20922d996ce\",\"uploads\":[],\"updatedAt\":1797257210593},{\"key\":\"dsh-livery.wallpaper.ref.db61fb88-c7ba-4d8f-b498-97088bf76998\",\"uploads\":[\"upload-1797257360696-0kh69m7h4c\"],\"updatedAt\":1797257360698}],\"uploadBSelection\":{\"kind\":\"upload\",\"key\":\"upload-1797257360696-0kh69m7h4c\"},\"clearProtection\":{\"result\":\"cleared\",\"selectionKept\":true,\"refsStillContain\":true,\"stylePresent\":true}}",
-      "at": "2026-12-14T14:09:21.103Z"
+      "detail": "{\"uploadKey\":\"upload-1797261040116-0qcz2y4rwo\",\"refRows\":2,\"refsAfterAdopt\":[{\"key\":\"dsh-livery.wallpaper.ref.2292b2d8-8045-40f7-9a1c-dfe67897b97d\",\"uploads\":[],\"updatedAt\":1797260505223},{\"key\":\"dsh-livery.wallpaper.ref.26cfbec1-17c6-4277-b990-9f58249f6045\",\"uploads\":[],\"updatedAt\":1797260988842},{\"key\":\"dsh-livery.wallpaper.ref.2f47b079-f469-42da-bb02-5d212fb62230\",\"uploads\":[\"upload-1797261040116-0qcz2y4rwo\"],\"updatedAt\":1797261040117},{\"key\":\"dsh-livery.wallpaper.ref.7f39f4b3-8b05-4eda-820a-83560aa06890\",\"uploads\":[],\"updatedAt\":1797260559317},{\"key\":\"dsh-livery.wallpaper.ref.8b67d81a-255f-43d7-a624-0d691234dd4a\",\"uploads\":[\"upload-1797260527325-01j73sqsek\"],\"updatedAt\":1797260527326},{\"key\":\"dsh-livery.wallpaper.ref.56857cfd-7f1b-430a-8ec8-f4796fe3b20f\",\"uploads\":[\"upload-1797261040116-0qcz2y4rwo\",\"upload-1797261020488-0jb4cjgbyo\"],\"updatedAt\":1797261040117}],\"uploadBSelection\":{\"kind\":\"upload\",\"key\":\"upload-1797261040116-0qcz2y4rwo\"},\"clearProtection\":{\"result\":\"cleared\",\"selectionKept\":true,\"refsStillContain\":true,\"stylePresent\":true}}",
+      "at": "2026-12-14T15:10:40.513Z"
     },
     {
       "id": "perf.catalog-size",
@@ -6740,16 +6740,16 @@
           "method": "raw bytes of GET /livery/api/catalog in the isolated rc.2 Web run"
         }
       },
-      "at": "2026-12-14T14:09:25.245Z"
+      "at": "2026-12-14T15:10:44.646Z"
     },
     {
       "id": "perf.cold-start",
       "title": "cold-start time stays near the measured baseline (warn only unless extreme)",
       "status": "pass",
-      "detail": "actual boot=1822ms fcp=136ms; baseline p50=1919ms p95=2021ms; pass",
+      "detail": "actual boot=1719ms fcp=136ms; baseline p50=1919ms p95=2021ms; pass",
       "evidence": {
         "sample": {
-          "bootMs": 1822,
+          "bootMs": 1719,
           "firstContentfulPaintMs": 136,
           "firstPaintMs": 36
         },
@@ -6764,14 +6764,14 @@
           "method": "host cold boot ready (dsh web line) with stock/off wallpaper, three serial boots on one isolated home"
         }
       },
-      "at": "2026-12-14T14:09:25.245Z"
+      "at": "2026-12-14T15:10:44.646Z"
     },
     {
       "id": "network.openverse-canary",
       "title": "real Openverse API canary is non-blocking",
       "status": "warn",
-      "detail": "network unavailable/third-party failure: fetch failed",
-      "at": "2026-12-14T14:09:25.564Z"
+      "detail": "network unavailable/third-party failure: This operation was aborted",
+      "at": "2026-12-14T15:10:54.649Z"
     },
     {
       "id": "restore.stock",
@@ -6790,21 +6790,21 @@
           "rgba(0, 0, 0, 0.04)"
         ]
       },
-      "at": "2026-12-14T14:09:26.600Z"
+      "at": "2026-12-14T15:10:55.645Z"
     },
     {
       "id": "restore.no-styles",
       "title": "Restore removes Livery-owned style elements",
       "status": "pass",
       "detail": "0 livery style element(s)",
-      "at": "2026-12-14T14:09:26.600Z"
+      "at": "2026-12-14T15:10:55.645Z"
     },
     {
       "id": "restore.persists",
       "title": "stock restore survives a hard reload",
       "status": "pass",
       "detail": "body attr=null handshake=(absent)",
-      "at": "2026-12-14T14:09:27.762Z"
+      "at": "2026-12-14T15:10:56.794Z"
     },
     {
       "id": "console.no-livery-errors",
@@ -6817,88 +6817,95 @@
         "ownedFailed": [],
         "ownedHttpErrors": []
       },
-      "at": "2026-12-14T14:09:27.789Z"
+      "at": "2026-12-14T15:10:56.835Z"
     },
     {
       "id": "previews.no-404",
       "title": "no 404 responses for /livery/assets/previews/*",
       "status": "pass",
       "detail": "0 404 preview response(s)",
-      "at": "2026-12-14T14:09:27.789Z"
+      "at": "2026-12-14T15:10:56.835Z"
+    },
+    {
+      "id": "console.host-warnings",
+      "title": "host/plugin console warnings outside Livery ownership",
+      "status": "warn",
+      "detail": "1 warning(s): [connection] connection lost, retry #1",
+      "at": "2026-12-14T15:10:56.835Z"
     },
     {
       "id": "lifecycle.sigterm",
       "title": "SIGTERM stops the web service cleanly and closes the port",
       "status": "pass",
-      "detail": "exit=0 signal=null shutdown=125ms portClosed=true forced=false",
-      "at": "2026-12-14T14:09:27.926Z"
+      "detail": "exit=0 signal=null shutdown=121ms portClosed=true forced=false",
+      "at": "2026-12-14T15:10:56.967Z"
     },
     {
       "id": "lifecycle.uninstall",
       "title": "official `dsh plugin remove` uninstalls without residue in the profile manifest",
       "status": "pass",
-      "detail": "exit=0 depPresent=false bundleSelected=false duration=152ms",
+      "detail": "exit=0 depPresent=false bundleSelected=false duration=174ms",
       "evidence": {
-        "stdout": "Packages: -1 - dependencies: - dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz Done in 50ms using pnpm v12.3.4",
+        "stdout": "Packages: -1 - dependencies: - dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz Done in 59ms using pnpm v12.3.4",
         "stderr": ""
       },
-      "at": "2026-12-14T14:09:28.079Z"
+      "at": "2026-12-14T15:10:57.141Z"
     },
     {
       "id": "residue.no-boot-row",
       "title": "after uninstall the boot graph has no plugin row",
       "status": "pass",
       "detail": "73 entries, none for dsh-livery",
-      "at": "2026-12-14T14:09:30.159Z"
+      "at": "2026-12-14T15:10:59.180Z"
     },
     {
       "id": "residue.no-dom",
       "title": "after uninstall + restart body has no Livery attributes or style elements",
       "status": "pass",
       "detail": "data-dsh-livery=null data-dsh-livery-hash=null styles=0",
-      "at": "2026-12-14T14:09:30.898Z"
+      "at": "2026-12-14T15:10:59.931Z"
     },
     {
       "id": "residue.stock-tokens",
       "title": "after uninstall + restart computed tokens equal the stock baseline",
       "status": "pass",
       "detail": "actual=[\"rgb(255, 255, 255)\",\"rgb(15, 17, 21)\",\"rgba(0, 0, 0, 0.04)\"] stock=[\"rgb(255, 255, 255)\",\"rgb(15, 17, 21)\",\"rgba(0, 0, 0, 0.04)\"]",
-      "at": "2026-12-14T14:09:30.898Z"
+      "at": "2026-12-14T15:10:59.931Z"
     },
     {
       "id": "residue.no-boot-payload",
       "title": "after uninstall the first-frame handshake global is absent",
       "status": "pass",
       "detail": "window.__DSH_LIVERY_BOOT__=false",
-      "at": "2026-12-14T14:09:30.900Z"
+      "at": "2026-12-14T15:10:59.937Z"
     },
     {
       "id": "residue.catalog-route",
       "title": "after uninstall /livery/api/catalog returns 404",
       "status": "pass",
       "detail": "GET /livery/api/catalog → 404",
-      "at": "2026-12-14T14:09:30.901Z"
+      "at": "2026-12-14T15:10:59.938Z"
     },
     {
       "id": "residue.preview-route",
       "title": "after uninstall /livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/fjord-zh-light.svg returns 404",
       "status": "pass",
       "detail": "GET /livery/assets/previews/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c/fjord-zh-light.svg → 404",
-      "at": "2026-12-14T14:09:30.901Z"
+      "at": "2026-12-14T15:10:59.938Z"
     },
     {
       "id": "residue.plugin-route",
       "title": "after uninstall /plugins/dsh-livery/client.js returns 404",
       "status": "pass",
       "detail": "GET /plugins/dsh-livery/client.js → 404",
-      "at": "2026-12-14T14:09:30.902Z"
+      "at": "2026-12-14T15:10:59.938Z"
     },
     {
       "id": "residue.old-bundle-url",
       "title": "after uninstall the previously served client bundle URL returns 404",
       "status": "pass",
-      "detail": "GET /plugins/??dsh-livery/client.js&rev=ac55b23a1958 → 404",
-      "at": "2026-12-14T14:09:30.902Z"
+      "detail": "GET /plugins/??dsh-livery/client.js&rev=11fbcd77035a → 404",
+      "at": "2026-12-14T15:10:59.939Z"
     },
     {
       "id": "residue.profile-manifest",
@@ -6910,14 +6917,14 @@
         "after": "# dsh-livery acceptance harness rows (isolated acceptance home — safe to discard)\n# Pin the locale exactly like the user's real web profile does, and skip the\n# first-run welcome notice so settings automation is deterministic.\n- id: locale\n  config:\n    preference: zh\n- id: ui-settings-general\n  name: '@deepseek-ai/dsh-client-ui-settings-general'\n  config:\n    welcomeNoticeVersion: 2026-09-28.1\n- id: livery\n  name: dsh-livery\n  config:\n    skinId: stock\n",
         "staleSettingsRow": false
       },
-      "at": "2026-12-14T14:09:30.940Z"
+      "at": "2026-12-14T15:11:00.010Z"
     },
     {
       "id": "lifecycle.final-stop",
       "title": "final SIGTERM stops the restarted service and closes the port",
       "status": "pass",
       "detail": "exit=0 portClosed=true forced=false",
-      "at": "2026-12-14T14:09:31.060Z"
+      "at": "2026-12-14T15:11:00.116Z"
     }
   ],
   "artifacts": {
@@ -7501,57 +7508,52 @@
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-001.png",
           "index": 1,
-          "t": 43
+          "t": 44
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-002.png",
           "index": 2,
-          "t": 141
+          "t": 143
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-003.png",
           "index": 3,
-          "t": 166
+          "t": 163
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-004.png",
           "index": 4,
-          "t": 176
+          "t": 179
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-005.png",
           "index": 5,
-          "t": 192
+          "t": 193
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-006.png",
           "index": 6,
-          "t": 210
+          "t": 214
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-007.png",
           "index": 7,
-          "t": 229
+          "t": 228
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-008.png",
           "index": 8,
-          "t": 241
+          "t": 244
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-009.png",
           "index": 9,
-          "t": 258
+          "t": 259
         },
         {
           "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-010.png",
           "index": 10,
-          "t": 275
-        },
-        {
-          "path": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-011.png",
-          "index": 11,
-          "t": 297
+          "t": 281
         }
       ],
       "manifest": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance-026/0.2.2-rc.1-web/filmstrip/0.2.2-rc.1-web-chrome/zh-light-firstpaint-manifest.json"
@@ -20015,15 +20017,15 @@
       }
     },
     "firstPaint": {
-      "frames": 12,
+      "frames": 11,
       "paintTimings": {
-        "timeOrigin": 1797257177274.9,
-        "responseStart": 12.300000190734863,
-        "domContentLoaded": 27,
-        "load": 137.80000019073486,
+        "timeOrigin": 1797260471705.6,
+        "responseStart": 12.5,
+        "domContentLoaded": 27.899999618530273,
+        "load": 135.89999961853027,
         "firstPaint": 36,
         "firstContentfulPaint": 136,
-        "duration": 137.80000019073486
+        "duration": 135.89999961853027
       },
       "samples": [
         {
@@ -20039,7 +20041,7 @@
           "liveryStyles": 1
         },
         {
-          "t": 32,
+          "t": 31,
           "htmlLang": "zh-CN",
           "themeSource": "system",
           "dark": false,
@@ -20051,7 +20053,7 @@
           "liveryStyles": 1
         },
         {
-          "t": 115,
+          "t": 131,
           "htmlLang": "zh-CN",
           "themeSource": "system",
           "dark": false,
@@ -20071,7 +20073,7 @@
           "hash": "sha256:6e32567a204191d0283fbfc9a7ad9712c64232e08bf5325697fb9b83ce3ddd99",
           "tokenBg": "#f0f3f6",
           "bg": "rgb(240, 243, 246)",
-          "bootStyle": false,
+          "bootStyle": true,
           "liveryStyles": 1
         },
         {
@@ -20087,7 +20089,7 @@
           "liveryStyles": 1
         },
         {
-          "t": 182,
+          "t": 181,
           "htmlLang": "zh-CN",
           "themeSource": "system",
           "dark": false,
@@ -20123,7 +20125,7 @@
           "liveryStyles": 1
         },
         {
-          "t": 232,
+          "t": 231,
           "htmlLang": "zh-CN",
           "themeSource": "system",
           "dark": false,
@@ -20159,7 +20161,7 @@
           "liveryStyles": 1
         },
         {
-          "t": 282,
+          "t": 281,
           "htmlLang": "zh-CN",
           "themeSource": "system",
           "dark": false,
@@ -20195,7 +20197,7 @@
           "liveryStyles": 1
         },
         {
-          "t": 332,
+          "t": 331,
           "htmlLang": "zh-CN",
           "themeSource": "system",
           "dark": false,
@@ -20278,49 +20280,49 @@
         "stopped": true,
         "exitCode": 0,
         "signal": null,
-        "shutdownMs": 125,
+        "shutdownMs": 121,
         "forceKilled": false,
-        "port": 53788,
+        "port": 62653,
         "portClosed": true,
         "portClosedWaitedMs": 0,
         "logPath": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/logs/web.log",
-        "logTail": "dsh web: http://127.0.0.1:53788/?token=<redacted>\n"
+        "logTail": "dsh web: http://127.0.0.1:62653/?token=<redacted>\n"
       },
       "uninstall": {
         "phase": "uninstall",
         "command": "<home>/Personal/openprojects/dsh-livery/.tmp/release-acceptance/hosts/0.2.2-rc.1.sh plugin --profile web remove dsh-livery",
-        "startedAt": "2026-12-14T14:09:28.079Z",
+        "startedAt": "2026-12-14T15:10:57.141Z",
         "exitCode": 0,
         "signal": null,
         "timedOut": false,
-        "durationMs": 152,
-        "stdout": "Packages: -1\n-\n\ndependencies:\n- dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz\n\nDone in 50ms using pnpm v12.3.4\n",
+        "durationMs": 174,
+        "stdout": "Packages: -1\n-\n\ndependencies:\n- dsh-livery file:<home>/Personal/openprojects/dsh-livery/.tmp/candidate-026/dsh-livery-0.2.6.tgz\n\nDone in 59ms using pnpm v12.3.4\n",
         "stderr": "",
         "dependencyPresent": false,
         "bundleSelected": false
       },
       "postUninstallBoot": {
-        "url": "http://127.0.0.1:54310/?token=<redacted>",
-        "baseUrl": "http://127.0.0.1:54310",
-        "port": 54310,
-        "readyMs": 1617
+        "url": "http://127.0.0.1:64248/?token=<redacted>",
+        "baseUrl": "http://127.0.0.1:64248",
+        "port": 64248,
+        "readyMs": 1517
       },
       "stopAfterResidue": {
         "stopped": true,
         "exitCode": 0,
         "signal": null,
-        "shutdownMs": 120,
+        "shutdownMs": 106,
         "forceKilled": false,
-        "port": 54310,
+        "port": 64248,
         "portClosed": true,
         "portClosedWaitedMs": 0,
         "logPath": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/logs/web-post-uninstall.log",
-        "logTail": "dsh web: http://127.0.0.1:54310/?token=<redacted>\n"
+        "logTail": "dsh web: http://127.0.0.1:64248/?token=<redacted>\n"
       }
     },
     "profile": {
       "state": {
-        "profileDir": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797256917/profiles/web",
+        "profileDir": "<home>/Personal/openprojects/dsh-livery/.tmp/acceptance/026-0.2.2-rc.1-web-1797259730/profiles/web",
         "exists": true,
         "dependencies": {},
         "bundles": [
@@ -20331,11 +20333,11 @@
       },
       "pluginManagerLogs": [
         {
-          "operation": "operation-BBPJAF",
+          "operation": "operation-ofoGou",
           "pnpmLogTail": ""
         },
         {
-          "operation": "operation-UmsCTJ",
+          "operation": "operation-yt7uUx",
           "pnpmLogTail": ""
         }
       ]

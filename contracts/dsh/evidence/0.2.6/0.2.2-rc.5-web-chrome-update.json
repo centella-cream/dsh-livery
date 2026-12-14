@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
-  "commit": "b47ffe7de46708a37a32fe74c451240e35a59c4c",
+  "commit": "29c93152ec7f1e9861a356621b09a399948ef83d",
   "packageVersion": "0.2.6",
-  "tarballSha256": "94e933c2fd1d12f9d7930428288424dcbd54a06d82ce599da350374fab952596",
-  "tarballBytes": 4009341,
-  "generatedAt": "2026-12-14T14:48:29.092Z",
+  "tarballSha256": "4b16b7e10658665e8e79135b22085103dc2c57c30012fbd40f56379b331d30cc",
+  "tarballBytes": 4009331,
+  "generatedAt": "2026-12-14T15:45:44.297Z",
   "scope": {
     "hostVersion": "0.2.2-rc.5",
     "profile": "web",
@@ -122,7 +122,7 @@
     "fromSha256": "9e536cd73bb4d9d8e8ba8e2823d23c34b5f2c890c1f04f2552edac5341d8a861",
     "fromBytes": 3990602,
     "toVersion": "0.2.6",
-    "toSha256": "94e933c2fd1d12f9d7930428288424dcbd54a06d82ce599da350374fab952596",
+    "toSha256": "4b16b7e10658665e8e79135b22085103dc2c57c30012fbd40f56379b331d30cc",
     "trigger": "host-install-dialog",
     "pageReloaded": false,
     "staleBootObserved": true,
@@ -143,10 +143,10 @@
   "runs": [
     {
       "id": "0.2.2-rc.5-web-update",
-      "commit": "b47ffe7de46708a37a32fe74c451240e35a59c4c",
+      "commit": "29c93152ec7f1e9861a356621b09a399948ef83d",
       "hostVersion": "0.2.2-rc.5",
       "adapterId": "dsh-0.2.2-rc.5-r1",
-      "tarballSha256": "94e933c2fd1d12f9d7930428288424dcbd54a06d82ce599da350374fab952596",
+      "tarballSha256": "4b16b7e10658665e8e79135b22085103dc2c57c30012fbd40f56379b331d30cc",
       "summary": {
         "pass": 35,
         "fail": 0,
@@ -155,9 +155,9 @@
         "total": 38
       },
       "probe": "contracts/dsh/evidence/0.2.6/probes/0.2.2-rc.5-web-update.json",
-      "probeSha256": "6d3c68780413d8723e36a5c85a4ea1d94d9679133bd41e2ffd2cf94e8985912f",
+      "probeSha256": "7e8af7db278f064dd373bdb8a9a4603b8066786370c3b38513224122a645f1e3",
       "report": "contracts/dsh/evidence/0.2.6/reports/0.2.2-rc.5-web-update.md",
-      "reportSha256": "d3a87afd7e459c71607cbbb1d731dc5bc11f4844f581b3031e0a6fb97fd28ac6"
+      "reportSha256": "6d7bc5bd8bc0392d2de542ac640a0abb6892cc7082a7307fccded62fe3018ddf"
     }
   ]
 }

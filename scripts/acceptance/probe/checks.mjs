@@ -1235,10 +1235,24 @@ export async function checkPluginDetail(ctx) {
 
   // ---- runtime: open Plugins → Livery and assert the contributed surface ----
   try {
-    // 0.3.0-rc.2 can surface a first-run/update prompt after initial boot; an
-    // undismissed modal mask would intercept the sidebar click.
-    await dismissFirstRunDialogs(page).catch(() => {})
-    await openPluginsPanel(page)
+    // 0.3.0-rc.2 can surface a first-run/update prompt after initial boot (and
+    // sometimes after a short delay); an undismissed modal mask would intercept
+    // the sidebar click, so dismiss again and retry before declaring skip.
+    let opened = false
+    let lastError
+    for (let attempt = 0; attempt < 4 && !opened; attempt += 1) {
+      await dismissFirstRunDialogs(page).catch(() => {})
+      await page.waitForTimeout(600)
+      try {
+        await openPluginsPanel(page)
+        opened = true
+      } catch (error) {
+        lastError = error
+        await page.keyboard.press('Escape').catch(() => {})
+        await page.waitForTimeout(500)
+      }
+    }
+    if (!opened) throw lastError ?? new Error('Plugins page did not open')
   } catch (error) {
     const reason = `plugin-manager page could not be opened in this shell: ${error instanceof Error ? error.message : String(error)}`
     for (const [id, title] of PLUGIN_DETAIL_RUNTIME_CHECKS) if (!runner.checks.some((check) => check.id === id)) runner.skip(id, title, reason)
