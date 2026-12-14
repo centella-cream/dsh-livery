@@ -15,8 +15,10 @@ packaging; they are folded into the `0.1.0` entry.
 
 - **Random / Refresh rotation.** Wikimedia caches an identical
   `generator=random` request URL, so repeated clicks returned the same batch.
-  Random requests now carry a per-request cache buster; the acceptance probe
-  records two distinct random request URLs.
+  Random requests now carry a per-request cache buster. Refresh/换一批 on search
+  follows the provider continuation when available; non-paginated providers
+  rotate the current batch instead of replaying the same page. Acceptance covers
+  both random and search Refresh.
 - **Unusable result cards.** Results with no reusable licence/attribution and
   result thumbnails that fail to load are filtered out instead of rendering as
   dead image cards; the ready count reflects only usable results.

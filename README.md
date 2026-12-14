@@ -33,9 +33,11 @@ are documented in the design notes and CHANGELOG.
 
 `0.2.5` is a bug-fix release for online wallpapers.
 
-- **Random and Refresh actually rotate.** Wikimedia caches identical
-  `generator=random` URLs; every random request now carries a cache-buster, and
-  the acceptance probe verifies two random clicks issue distinct requests.
+- **Random and Refresh actually change the batch.** Wikimedia caches identical
+  `generator=random` URLs, so every random request now carries a cache-buster.
+  Search Refresh follows the provider continuation when one exists; providers
+  without pagination rotate the usable batch instead of replaying the identical
+  page. The acceptance probe verifies both random and search Refresh.
 - **No unusable result cards.** Results without reusable licence/attribution
   and thumbnails that fail to load are no longer rendered as dead image cards.
 - **HD previews that work.** Wikimedia results use its 1280px rendition instead

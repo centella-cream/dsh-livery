@@ -13,13 +13,6 @@ function ResultThumbnail({ src, onBroken }: { readonly src: string; readonly onB
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          onLoad={(event) => {
-            const image = event.currentTarget
-            if (image.naturalWidth * image.naturalHeight > 40_000_000) {
-              setFailed(true)
-              onBroken()
-            }
-          }}
           onError={() => {
             setFailed(true)
             onBroken()

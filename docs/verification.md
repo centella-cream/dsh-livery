@@ -43,10 +43,11 @@ the native macOS window shell.
   critical check ids, build commit and audit envelope. Critical checks are
   re-derived from the raw probe, never trusted from a self-reported list.
 
-**Wallpaper fixes:** Random/Refresh requests carry a cache-buster so repeated
-clicks rotate; unusable/empty-licence cards and failed thumbnails are filtered;
-Wikimedia uses the API 1280px rendition, and direct hero previews fall back to
-the thumbnail with an explicit error when the original cannot load.
+**Wallpaper fixes:** Random requests carry a cache-buster so repeated clicks
+rotate; search Refresh/换一批 follows a continuation or rotates a non-paginated
+batch; unusable/empty-licence cards and failed thumbnails are filtered; Wikimedia
+uses the API 1280px rendition, and direct body layers fall back to the thumbnail
+with an explicit error when the original cannot load.
 
 ## Release `0.2.4` (previous)
 

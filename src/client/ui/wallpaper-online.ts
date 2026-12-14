@@ -49,6 +49,8 @@ export interface OnlineRequestSpec {
   readonly action: OnlineAction
   readonly provider: ProviderChoice
   readonly query: string
+  /** Provider continuation token when this request fetches a later page. */
+  readonly cursor?: string
 }
 
 /** Provider failure classes, in the order the UI documents them. */
@@ -309,6 +311,7 @@ export function createOnlineStudio(options: OnlineStudioOptions = {}): OnlineStu
       outcome = await fetchPage({
         provider: request.provider,
         ...(request.query.length > 0 ? { query: request.query } : {}),
+        ...(request.cursor === undefined ? {} : { cursor: request.cursor }),
         pageSize: ONLINE_PAGE_SIZE,
         ...(controller === undefined ? {} : { signal: controller.signal }),
       })
@@ -407,7 +410,12 @@ export function createOnlineStudio(options: OnlineStudioOptions = {}): OnlineStu
       await run({ action: 'random', provider, query: '' })
     },
     refresh: async () => {
-      await repeatLast(false)
+      const last = snapshot.lastRequest
+      if (last === undefined) return
+      if (last.action === 'random') return run(last)
+      if (snapshot.nextCursor !== undefined) return run({ ...last, cursor: snapshot.nextCursor })
+      const results = snapshot.results
+      if (results.length > 1) publish({ results: [...results.slice(1), results[0]!] })
     },
     retry: async () => {
       await repeatLast(true)

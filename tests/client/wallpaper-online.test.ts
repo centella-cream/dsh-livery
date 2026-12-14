@@ -216,8 +216,7 @@ describe('online studio — request policy', () => {
   it('retries the last request and refreshes it without changing provider', async () => {
     const { fetchPage, requests } = recorder([
       failure({ failure: 'timeout', tried: ['openverse'] }),
-      page([result()]),
-      page([result({ id: 'result-2' })]),
+      page([result({ id: 'result-1' }), result({ id: 'result-2' })]),
     ])
     const studio = createOnlineStudio({ fetchPage })
     studio.setQuery('sea')
@@ -226,7 +225,9 @@ describe('online studio — request policy', () => {
     await studio.retry()
     expect(requests[1]?.query).toBe('sea')
     await studio.refresh()
-    expect(requests[2]?.query).toBe('sea')
+    // No continuation came back: Refresh rotates the usable batch in place.
+    expect(requests).toHaveLength(2)
+    expect(studio.getSnapshot().results.map(item => item.id)).toEqual(['result-2', 'result-1'])
     expect(studio.getSnapshot().servedBy).toBe('openverse')
   })
 
@@ -336,6 +337,33 @@ describe('online studio — capability-gated actions', () => {
     await studio.search()
     expect(requests[0]?.provider).toBe('wikimedia')
     expect(requests[0]?.query).toBe('harbour')
+  })
+})
+
+
+describe('online studio — change batch semantics', () => {
+  it('Refresh follows a provider continuation before falling back to rotation', async () => {
+    const first = { ...page([result({ id: 'a' }), result({ id: 'b' })], 'wikimedia'), nextCursor: 'wm1:next' }
+    const second = { ...page([result({ id: 'c' }), result({ id: 'd' })], 'wikimedia') }
+    const { fetchPage, requests } = recorder([first, second])
+    const studio = createOnlineStudio({ fetchPage, loadManifests: async () => false })
+    await studio.activate()
+    await studio.refresh()
+    expect(requests).toHaveLength(2)
+    expect(requests[1]?.cursor).toBe('wm1:next')
+    expect(studio.getSnapshot().results.map(item => item.id)).toEqual(['c', 'd'])
+    await studio.refresh()
+    expect(requests).toHaveLength(2)
+    expect(studio.getSnapshot().results.map(item => item.id)).toEqual(['d', 'c'])
+  })
+
+  it('Refresh rotates a non-paginated batch without replaying the request', async () => {
+    const { fetchPage, requests } = recorder([page([result({ id: 'a' }), result({ id: 'b' }), result({ id: 'c' })])])
+    const studio = createOnlineStudio({ fetchPage, loadManifests: async () => false })
+    await studio.activate()
+    await studio.refresh()
+    expect(requests).toHaveLength(1)
+    expect(studio.getSnapshot().results.map(item => item.id)).toEqual(['b', 'c', 'a'])
   })
 })
 

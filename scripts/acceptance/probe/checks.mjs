@@ -4377,6 +4377,24 @@ export async function checkWallpaperStudio(ctx) {
       `url=${oneLine(secondUrl, 140)}; links=${JSON.stringify(optionalAttribution.attributionLinks.map((link) => link.kind))}; hero="${oneLine(optionalAttribution.heroAttributionText, 140)}"`,
     )
 
+    // ---- Refresh/换一批 rotates or pages the current search ----
+    const beforeSearchRefresh = await readState()
+    const searchRequestsBeforeRefresh = allRequestCount()
+    await page.locator('[data-testid="wallpaper-refresh"]').click({ timeout: 8_000 })
+    await waitForOnlineStatus('ready', 20_000)
+    await sleep(400)
+    const afterSearchRefresh = await readState()
+    expect(
+      runner,
+      'wallpaper.refresh-search',
+      'Refresh/换一批 changes the search batch: it follows a provider continuation or rotates a non-paginated batch, never replays the same page unchanged',
+      afterSearchRefresh.results.length === beforeSearchRefresh.results.length &&
+        JSON.stringify(afterSearchRefresh.results.map((item) => item.url)) !== JSON.stringify(beforeSearchRefresh.results.map((item) => item.url)) &&
+        allRequestCount() === searchRequestsBeforeRefresh,
+      `order ${JSON.stringify(beforeSearchRefresh.results.map((item) => item.url).slice(0, 2))} → ${JSON.stringify(afterSearchRefresh.results.map((item) => item.url).slice(0, 2))}; requests ${searchRequestsBeforeRefresh}→${allRequestCount()}`,
+      { before: beforeSearchRefresh.results.map((item) => item.url), after: afterSearchRefresh.results.map((item) => item.url) },
+    )
+
     // ---- provider switching clears state and never fetches implicitly ----
     const requestsBeforeProviderSwitch = allRequestCount()
     await selectProvider('wikimedia')
