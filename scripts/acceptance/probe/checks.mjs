@@ -1235,6 +1235,9 @@ export async function checkPluginDetail(ctx) {
 
   // ---- runtime: open Plugins → Livery and assert the contributed surface ----
   try {
+    // 0.3.0-rc.2 can surface a first-run/update prompt after initial boot; an
+    // undismissed modal mask would intercept the sidebar click.
+    await dismissFirstRunDialogs(page).catch(() => {})
     await openPluginsPanel(page)
   } catch (error) {
     const reason = `plugin-manager page could not be opened in this shell: ${error instanceof Error ? error.message : String(error)}`
