@@ -159,8 +159,16 @@ describe('resolveAdapter', () => {
     expect(resolveAdapter()).toBeUndefined()
   })
 
-  it('returns undefined for an in-range uncertified version (exact-only policy)', () => {
-    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.2' })
+  it('reuses the newest certified adapter for a future same-minor build', () => {
+    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.3' })
+    expect(resolveAdapter()?.hostVersion).toBe('0.3.0-rc.2')
+    expect(resolveAdapter()?.adapterId).toBe('dsh-0.3.0-rc.2-r1')
+  })
+
+  it('returns undefined for an older or unknown-line uncertified version', () => {
+    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.2.1' })
+    expect(resolveAdapter()).toBeUndefined()
+    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.4.0-rc.1' })
     expect(resolveAdapter()).toBeUndefined()
   })
 })
@@ -173,17 +181,27 @@ describe('bootStateForConfig', () => {
     expect(state.gate.codes).toContain('gate.version-unknown')
   })
 
-  it('fails closed for a readable in-range uncertified version (no compat injection)', () => {
-    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.2' })
+  it('accepts a future same-minor build through the family adapter', () => {
+    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.3' })
+    const state = bootStateForConfig({ skinId: { get: () => 'fjord' } } as unknown as LiveryHostConfig)
+    expect(state.gate.accepted).toBe(true)
+    expect(state.accepted).toBe(true)
+    expect(state.rows).toHaveLength(3)
+    expect(state.gate.observedHostVersion).toBe('0.3.0-rc.3')
+    expect(state.payload.hostVersion).toBe('0.3.0-rc.2')
+    expect(state.diagnostics.join('\n')).toContain('gate.compatibility-fallback')
+    expect((state.payload as { compat?: boolean }).compat).toBeUndefined()
+  })
+
+  it('fails closed for an older uncertified or unknown-line version', () => {
+    setHostEnvironmentForTests({ profileKind: 'web', observedHostVersion: '0.3.0-rc.0' })
     const state = bootStateForConfig({ skinId: { get: () => 'fjord' } } as unknown as LiveryHostConfig)
     expect(state.gate.accepted).toBe(false)
     expect(state.accepted).toBe(false)
     expect(state.rows).toEqual([])
     expect(state.gate.codes).toContain('gate.version-mismatch')
     expect(state.payload.adapterId).toBe('')
-    expect(state.payload.hostVersion).toBe('0.3.0-rc.2')
-    expect(state.diagnostics.join('\n')).not.toContain('compat.mode')
-    expect((state.payload as { compat?: boolean }).compat).toBeUndefined()
+    expect(state.payload.hostVersion).toBe('0.3.0-rc.0')
   })
 
   it('fails closed for an out-of-range host version', () => {

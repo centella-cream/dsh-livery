@@ -38,6 +38,7 @@ import {
 } from '../core/types.js'
 import { findLivery, renderBootCssFromCatalog } from '../core/catalog.js'
 import {
+  ADAPTERS,
   SUPPORTED_HOST_VERSIONS,
   adapterForVersion,
   type AdapterRecord,
@@ -140,27 +141,78 @@ function normalizeObservedVersion(version: string | null | undefined): string | 
   return trimmed === '' ? null : trimmed
 }
 
+/** Parsed DSH version: numeric core plus optional semver prerelease. */
+function parseHostVersion(version: string): { readonly core: readonly [number, number, number]; readonly pre: readonly string[] | undefined } | undefined {
+  const match = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/u.exec(version)
+  if (match === null) return undefined
+  return {
+    core: [Number(match[1]), Number(match[2]), Number(match[3])],
+    pre: match[4] === undefined ? undefined : match[4].split('.'),
+  }
+}
+
+/**
+ * Compare two readable DSH versions (semver order, including prereleases).
+ * Returns a negative number when left < right, positive when left > right.
+ */
+export function compareHostVersions(left: string, right: string): number {
+  const a = parseHostVersion(left)
+  const b = parseHostVersion(right)
+  if (a === undefined || b === undefined) return 0
+  for (let index = 0; index < 3; index += 1) {
+    const delta = a.core[index]! - b.core[index]!
+    if (delta !== 0) return delta
+  }
+  if (a.pre === undefined && b.pre === undefined) return 0
+  if (a.pre === undefined) return 1
+  if (b.pre === undefined) return -1
+  const length = Math.max(a.pre.length, b.pre.length)
+  for (let index = 0; index < length; index += 1) {
+    const l = a.pre[index]
+    const r = b.pre[index]
+    if (l === undefined) return -1
+    if (r === undefined) return 1
+    if (l === r) continue
+    const ln = /^\d+$/u.test(l)
+    const rn = /^\d+$/u.test(r)
+    if (ln && rn) return Number(l) - Number(r)
+    if (ln !== rn) return ln ? -1 : 1
+    return l < r ? -1 : 1
+  }
+  return 0
+}
+
 /**
  * Resolve a readable host version to an adapter.
  *
- * Release policy is *exact only*: the version must be one the shipped registry
- * certifies for this package. There is no compatibility fallback — an
- * in-range-but-uncertified or unreadable version fails closed (stock, zero
- * rows, routes 404) instead of being served a contract compiled for another
- * host build.
+ * Exact certified builds always win. For forward compatibility, an unknown
+ * build in the same `major.minor` line as the newest certified adapter, at or
+ * above that adapter's version, reuses the newest certified adapter for that
+ * line. This covers small DSH prerelease/patch bumps without a new plugin
+ * release; unknown lines and older uncertified builds still fail closed.
  * @param observedHostVersion - readable host version, or null.
- * @returns the exact certified adapter, or `undefined` when uncertified.
+ * @returns the matching certified adapter, or `undefined` when incompatible.
  */
 export function resolveAdapterForVersion(
   observedHostVersion: string | null,
 ): AdapterRecord | undefined {
   const version = observedHostVersion ?? undefined
-  return version === undefined ? undefined : adapterForVersion(version)
+  const exact = adapterForVersion(version)
+  if (exact !== undefined || version === undefined) return exact
+  const parsed = parseHostVersion(version)
+  if (parsed === undefined) return undefined
+  const family = `${parsed.core[0]}.${parsed.core[1]}.`
+  const familyAdapters = ADAPTERS.filter((adapter) => adapter.hostVersion.startsWith(family))
+  const newest = familyAdapters.at(-1)
+  if (newest === undefined || compareHostVersions(version, newest.hostVersion) < 0) return undefined
+  return newest
 }
 
 /** Whether the observed version is newer than the exact adapter but in the supported family. */
-export function isCompatibilityFallback(_observedHostVersion: string | null, _adapter: AdapterRecord): boolean {
-  return false
+export function isCompatibilityFallback(observedHostVersion: string | null, adapter: AdapterRecord): boolean {
+  return observedHostVersion !== null
+    && observedHostVersion !== adapter.hostVersion
+    && adapterForVersion(observedHostVersion) === undefined
 }
 
 /**
@@ -398,7 +450,7 @@ export function computeBootState(input: BootStateInput): BootState {
   const diagnostics = [
     ...buildDiagnostics(gate, capabilities),
     ...(compatibilityFallback
-      ? [`gate.host-unsupported: observed DSH ${observedHostVersion} is not exact-certified`]
+      ? [`gate.compatibility-fallback: observed DSH ${observedHostVersion} is not exact-certified; using certified ${adapter.hostVersion} adapter ${adapter.adapterId} in same-minor compatibility mode`]
       : []),
   ]
 

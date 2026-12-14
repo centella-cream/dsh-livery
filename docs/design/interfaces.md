@@ -280,7 +280,7 @@ into the main record; it lives in the sidecar `dsh-livery.wallpaper.style.v1` as
   plus `index.json`.
 - `schemas/`, `liveries/` and `contracts/dsh/<version>/` — shipped data.
 
-Client gzip budget is **72 KiB (73,728 B)** for 0.2.2 — a reviewed
+Client gzip budget is **73 KiB (74,752 B)** since 0.2.6 (was 72 KiB / 73,728 B for 0.2.2) — a reviewed
 increase from 60 KiB for the wallpaper studio, provider registry and detail
 surface. Per-livery/boot compiled CSS is **14 KiB** and the package tarball cap
 stays at **4 MiB (4,194,304 B)**; `scripts/build.mjs` and the release/probe gates

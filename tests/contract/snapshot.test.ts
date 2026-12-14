@@ -23,9 +23,9 @@ import type { AdapterManifest, ContractSnapshot, SupportMatrix } from '../../src
 const workspace = process.cwd()
 
 /** Every frozen contract snapshot stays on disk for audit/diff. */
-const HISTORICAL_VERSIONS = ['0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1']
+const HISTORICAL_VERSIONS = ['0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1', '0.3.0-rc.2']
 /** Formal support matrix: these host builds are generated/shipped (0.1.3). */
-const SHIPPED_VERSIONS = ['0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1']
+const SHIPPED_VERSIONS = ['0.2.1-rc.2', '0.2.1-rc.3', '0.2.1-rc.4', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.1', '0.3.0-rc.2']
 
 // Optional local verification: set DSH_INSTALL to a matching @deepseek-ai/dsh
 // package root (e.g. `.../node_modules/@deepseek-ai/dsh`). CI skips these checks.
@@ -137,6 +137,7 @@ describe('formal support matrix schema v2 (0.1.3 exact certification claims)', (
       'contracts/dsh/evidence/0.2.3/0.2.1-rc.2-web-chrome.json',
       'contracts/dsh/evidence/0.2.4/0.2.1-rc.2-web-chrome.json',
       'contracts/dsh/evidence/0.2.5/0.2.1-rc.2-web-chrome.json',
+      'contracts/dsh/evidence/0.2.6/0.2.1-rc.2-web-chrome.json',
     ])
     expect(supportedProfiles(web)).toEqual(['web.chrome'])
     expect(notSupportedProfiles(web)).toEqual(['desktop.macos', 'desktop.win32', 'web.edge'])
@@ -375,6 +376,14 @@ describe('formal support matrix schema v2 (0.1.3 exact certification claims)', (
           { family: 'chromium', versions: ['152.0.7977.169'] },
         ],
       },
+      '0.3.0-rc.2': {
+        profiles: ['web', 'desktop'],
+        platforms: ['web', 'darwin'],
+        browsers: [
+          { family: 'chrome', versions: ['156.0.8078.48'] },
+          { family: 'chromium', versions: ['152.0.7977.169'] },
+        ],
+      },
     }
     for (const version of SHIPPED_VERSIONS) {
       const contract = await readContract(version)
@@ -413,9 +422,11 @@ describe('generated shipped registry', () => {
     const shipped = await shippedSnapshots(workspace)
     expect(registry.ADAPTERS.map((adapter) => adapter.hostVersion)).toEqual(SHIPPED_VERSIONS)
     expect(registry.ADAPTER_IDENTITIES.map((identity) => identity.hostVersion)).toEqual(SHIPPED_VERSIONS)
+    const clientIdentities = await import('../../src/generated/adapter-identities.js')
+    expect(clientIdentities.ADAPTER_IDENTITIES).toEqual(registry.ADAPTER_IDENTITIES)
     expect(registry.SUPPORTED_HOST_VERSIONS).toEqual(SHIPPED_VERSIONS)
     expect(registry.SUPPORTED_HOST_VERSIONS_LITE).toEqual(SHIPPED_VERSIONS)
-    expect(registry.DEFAULT_ADAPTER.hostVersion).toBe('0.3.0-rc.1')
+    expect(registry.DEFAULT_ADAPTER.hostVersion).toBe('0.3.0-rc.2')
     expect(registry.adapterForVersion('0.2.1-rc.2')?.adapterId).toBe('dsh-0.2.1-rc.2-r1')
     expect(registry.adapterForVersion('0.2.1-rc.3')?.adapterId).toBe('dsh-0.2.1-rc.3-r1')
     expect(registry.adapterForVersion('0.2.1-rc.4')?.adapterId).toBe('dsh-0.2.1-rc.4-r1')
@@ -479,7 +490,7 @@ describe('generated shipped registry', () => {
       files?: string[]
       dsh?: { client?: { platform?: string; external?: string[] }; compatibility?: { dshReleases?: Record<string, string> } }
     }
-    expect(pkg.version).toBe('0.2.5')
+    expect(pkg.version).toBe('0.2.6')
     expect(pkg.engines?.dsh).toBe('>=0.2.1-rc.2 <0.4.0')
     expect(pkg.engines?.node).toBe('^22.23.1 || ^24.21.0')
     expect(pkg.dsh?.client?.platform).toBe('web')
@@ -494,12 +505,14 @@ describe('generated shipped registry', () => {
       '0.2.2-rc.3': 'compatible-preview',
       '0.2.2-rc.5': 'compatible-preview',
       '0.3.0-rc.1': 'compatible-preview',
+      '0.3.0-rc.2': 'compatible-preview',
     })
     expect(pkg.files).toContain('contracts/dsh/0.2.1-rc.4')
     expect(pkg.files).toContain('contracts/dsh/0.2.1-rc.5')
     expect(pkg.files).toContain('contracts/dsh/0.2.2-rc.1')
     expect(pkg.files).toContain('contracts/dsh/0.2.2-rc.2')
     expect(pkg.files).toContain('contracts/dsh/0.2.2-rc.3')
+    expect(pkg.files).toContain('contracts/dsh/0.3.0-rc.2')
     expect(pkg.files).not.toContain('contracts/dsh/0.2.0-rc.2')
   })
 })

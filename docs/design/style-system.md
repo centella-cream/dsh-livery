@@ -166,7 +166,7 @@ licences).
   The accepted `0.2.1` probe measured a largest livery of **9,066 B** (bauhaus);
   the current `0.2.2` candidate measures **10,366 B** and must be re-measured on
   the final tarball.
-- Client gzip budget is **72 KiB (73,728 B)** — an explicit, reviewed increase
+- Client gzip budget is **73 KiB (74,752 B)** — an explicit, reviewed increase for the 0.2.6 rc.2 client identity (previously 72 KiB / 73,728 B)
   from 60 KiB for the wallpaper studio, provider registry, direct layer and
   detail surface. The accepted `0.2.2` build measured 73,094 B; the 0.2.3
   candidate measures **73,462 B (266 B headroom)**. The exact measured bytes and

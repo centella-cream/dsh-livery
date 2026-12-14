@@ -1,6 +1,58 @@
 # Verification
 
-## Release `0.2.5` (current)
+## Release `0.2.6` (current)
+
+The `0.2.6` artifact is `dsh-livery-0.2.6.tgz`. Its exact sha256, byte size, file
+count and run commit are recorded in every committed evidence file under
+`contracts/dsh/evidence/0.2.6/`.
+
+`0.2.6` adds exact-certified DSH `0.3.0-rc.2` support and restores same-minor
+forward-compatible adapter selection. It declares 17 scopes (9 Web + 8 Desktop)
+and the `0.2.5 → 0.2.6` Web update transition:
+
+| Host | Profile / platform | Certified runtime | Result |
+|---|---|---|---|
+| DSH `0.2.1-rc.2` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.1-rc.4` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.1-rc.5` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.1` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.2` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.3` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.2.2-rc.5` | Web, Chrome `156.0.8078.48` | Node `22.23.1` | **PASS** |
+| DSH `0.3.0-rc.1` | Web, Chrome `156.0.8078.48` | Node `24.22.3` | **PASS** |
+| DSH `0.3.0-rc.2` | Web, Chrome `156.0.8078.48` | Node `24.22.3` | **PASS** |
+| DSH `0.2.1-rc.3` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.1-rc.5` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.1` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.2` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.3` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.2.2-rc.5` | Desktop app, macOS | Electron `44.7.0` / Node `24.21.0` | **PASS** |
+| DSH `0.3.0-rc.1` | Desktop app, macOS | Electron `44.11.5` / Node `24.22.3` | **PASS** |
+| DSH `0.3.0-rc.2` | Desktop app, macOS | Electron `44.11.5` / Node `24.22.3` | **PASS** |
+
+Every scope records zero failed checks; exact pass/skip/warn counts are in the
+per-scope probe and evidence JSON. The isolated `0.2.5 → 0.2.6` Web update
+transition passes without a page reload on the required host. The Desktop probe
+covers the real Electron renderer with an isolated app home/user-data dir, not
+the native macOS window shell.
+
+### Evidence
+
+- `contracts/dsh/evidence/0.2.6/` contains one schema-v2 JSON per declared scope
+  (17 files), plus one schema-v3 Web update file, sanitized raw probes, reports
+  and canonical audit envelopes.
+- Each schema-v2 file binds the exact tarball sha256/bytes, probe/report sha256,
+  critical check ids, build commit and audit envelope. Critical checks are
+  re-derived from the raw probe, never trusted from a self-reported list.
+
+**Compatibility policy:** exact certified adapters always win. An unknown newer
+build in a certified `major.minor` line (for example `0.3.0-rc.3` or `0.3.1`)
+reuses that line's newest certified adapter and records
+`gate.compatibility-fallback`; older uncertified builds and unknown lines remain
+fail-closed. `0.3.0-rc.2` is exact-certified here and shares the `0.3.0-rc.1`
+catalog profile through a reviewed catalog-profile override.
+
+## Release `0.2.5` (previous)
 
 The `0.2.5` artifact is `dsh-livery-0.2.5.tgz`. Its exact sha256, byte size, file
 count and run commit are recorded in every committed evidence file under
@@ -29,7 +81,7 @@ through the official plugin-manager path and probed on all of them:
 | DSH `0.3.0-rc.1` | Desktop app, macOS | Electron `44.11.5` / Node `24.22.3` | **PASS** |
 
 Every scope records zero failed checks; exact pass/skip/warn counts are in the
-per-scope probe and evidence JSON. The isolated `0.2.3 → 0.2.5` Web update
+per-scope probe and evidence JSON. The isolated `0.2.4 → 0.2.5` Web update
 transition passes without a page reload on the required host. The Desktop probe
 covers the real Electron renderer with an isolated app home/user-data dir, not
 the native macOS window shell.
@@ -201,7 +253,7 @@ shell.
 
 | Measure | Budget | Result |
 |---|---|---|
-| Client bundle gzip | 72 KiB (73,728 B) | within budget (build gate) |
+| Client bundle gzip | 73 KiB (74,752 B) | within budget (build gate) |
 | Client gzip headroom | review if <100 B | 0.2.3 release: 73,462 B / 266 B headroom — explicit pre-release review item |
 | Largest livery/boot CSS | 14 KiB (14,336 B) | within budget (build gate) |
 | Host bundle gzip | 360 KiB (368,640 B) | within budget (build gate) |

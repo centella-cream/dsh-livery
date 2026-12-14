@@ -1,6 +1,6 @@
-# DSH compatibility architecture (0.2.5)
+# DSH compatibility architecture (0.2.6)
 
-Status: current for the released DSH Livery `0.2.5` artifact. The previous
+Status: current for the released DSH Livery `0.2.6` artifact. The previous
 compatibility model is retained below only as context.
 
 ## Why the old model broke
@@ -14,20 +14,29 @@ host bundle grow by roughly 150 KiB gzip per version.
 
 ## Model
 
-1. **Exact certification decides admission.** A host version is admitted only
-   when it appears in the formal matrix. In-range uncertified builds fail closed
-   before adapter selection; there is no `compatible-preview` runtime path.
-2. **Catalog profiles are shared by review.** `contracts/dsh/catalog-profile-overrides.json`
+1. **Exact certification decides the base adapter.** A host version listed in the
+   formal matrix resolves to its exact adapter first and always wins.
+2. **Same-minor forward compatibility.** For an unknown readable version, the
+   host reuses the newest certified adapter in the same `major.minor` line only
+   when the observed version is at or above that adapter's version (semver order,
+   including prereleases). Examples: `0.3.0-rc.3`/`0.3.1` → the `0.3.0-rc.2`
+   adapter; `0.2.3-rc.1` → the `0.2.2-rc.5` adapter. Older uncertified builds,
+   unknown lines and unreadable versions still fail closed. The decision is
+   recorded as `gate.compatibility-fallback`; the payload still pins the certified
+   adapter identity, so the client handshake and preview paths stay exact.
+3. **Catalog profiles are shared by review.** `contracts/dsh/catalog-profile-overrides.json`
    records reviewed profile reuse. The provider must have identical
    loader/host/client API hashes and layout-compatible slots; token additions are
    safe because every livery token is emitted concretely and unknown tokens inherit
-   stock. The compiler skips byte-identity only for explicit shared-profile records.
+   stock. The compiler skips byte-identity only for explicit shared-profile records,
+   and the client-safe adapter identity table applies the same override map.
    HMR never relaxes this: a stale boot payload is accepted only when its
    `catalogProfile` strictly equals the matched adapter's profile.
-3. **Evidence stays exact.** Formal evidence and stable/preview claims are bound
-   to exact host versions and artifact bytes. Unknown builds emit
-   `gate.host-unsupported`, never a compatibility success claim.
-4. **Package manager range.** `engines.dsh` is `>=0.2.1-rc.2 <0.4.0` as an
+4. **Evidence stays exact.** Formal evidence and stable/preview claims are bound
+   to exact host versions and artifact bytes. Compatibility fallback is a runtime
+   behaviour covered by unit/contract tests; it is not an evidence substitute for
+   a listed scope.
+5. **Package manager range.** `engines.dsh` is `>=0.2.1-rc.2 <0.4.0` as an
    installability declaration only. `dsh.compatibility.dshReleases` lists the exact
    runtime-certified builds.
 
@@ -37,23 +46,23 @@ host bundle grow by roughly 150 KiB gzip per version.
   an override with a reviewed reason, run full acceptance on the new host, and add
   exact evidence. No new catalog profile is needed.
 - If API hashes differ: add a new adapter/profile and follow the full evidence chain.
-- Unknown builds are not claimed and do not run: an in-range but uncertified
-  build fails closed before adapter selection. Promote a build only with exact
-  evidence (and, where profile sharing applies, a reviewed override) before
-  listing it as stable or preview.
+- Unknown newer builds in a certified line run through the same-minor fallback;
+  unknown lines and older uncertified builds fail closed. Promote a build to an
+  exact claim only with exact evidence (and, where profile sharing applies, a
+  reviewed override) before listing it as stable or preview.
 - Extending the HMR stale allowlist (`STALE_BOOT_VERSIONS`) is also a reviewed
   release change tied to an accepted transition, not a compatibility fallback.
 
-## Verified baseline: 0.2.4 (current)
+## Verified baseline: 0.2.6 (current)
 
-- The `0.2.5` artifact was accepted on all 15 declared scopes (8 Web + 7 Desktop)
+- The `0.2.6` artifact was accepted on all 17 declared scopes (9 Web + 8 Desktop)
   with isolated `DSH_HOME`, official plugin-manager install of the exact tarball,
-  and committed evidence under `contracts/dsh/evidence/0.2.5/`.
+  and committed evidence under `contracts/dsh/evidence/0.2.6/`.
 - Desktop scopes run the real Electron app; Web scopes run the declared Chrome
   build. Exact counts and the desktop renderer boundary are in
   [`docs/verification.md`](../verification.md).
-- One schema-v3 Web update transition from the exact published `0.2.4` tarball to
-  the accepted `0.2.5` candidate is bound in the same evidence directory. Earlier
+- One schema-v3 Web update transition from the exact published `0.2.5` tarball to
+  the accepted `0.2.6` candidate is bound in the same evidence directory. Earlier
   evidence is retained but never reused for `0.2.4` bytes.
 
 ## Hot update (HMR) — 0.2.2
@@ -69,7 +78,7 @@ safe:
 - style elements are reference-counted/shared across a hot replacement, and a
   stale host boot style is removed by the new confirmed apply;
 - the 0.2.2 client accepts a boot payload from one exact previous build as
-  `stale`: `STALE_BOOT_VERSIONS = ['0.2.1']`. The check order is payload shape →
+  `stale`: `STALE_BOOT_VERSIONS = ['0.2.1', '0.2.2', '0.2.3', '0.2.4', '0.2.5']`. The check order is payload shape →
   certified `(hostVersion, adapterId, contractHash)` triple → `entryId` → exact
   version allowlist → strict `catalogProfile === adapter.catalogProfile` →
   `accepted`. It is exact string equality only: no semver, prefix or range

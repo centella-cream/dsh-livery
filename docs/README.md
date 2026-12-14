@@ -1,22 +1,22 @@
 # Documentation
 
-**`0.2.5` is the current release (`dsh-livery@0.2.5`).** The authoritative
+**`0.2.6` is the current release (`dsh-livery@0.2.6`).** The authoritative
 support policy is `contracts/dsh/support-matrix.json`; the exact accepted artifact
-and probe evidence are recorded in `contracts/dsh/evidence/0.2.5/` and
+and probe evidence are recorded in `contracts/dsh/evidence/0.2.6/` and
 `docs/verification.md`.
 
-`0.2.5` is a bug-fix release for online wallpapers: random/refresh rotation,
-usable-result filtering and working HD display. It keeps the same 15 scopes
-(8 Web + 7 Desktop) and the `0.2.4 → 0.2.5` Web update transition.
+`0.2.6` adds exact-certified DSH `0.3.0-rc.2` support and same-minor
+forward-compatible adapter fallback. It declares 17 scopes (9 Web + 8 Desktop)
+and the `0.2.5 → 0.2.6` Web update transition.
 
-## Livery 0.2.5 acceptance scope
+## Livery 0.2.6 acceptance scope
 
-This table records the DSH host builds against which the **`0.2.5` artifact** was
+This table records the DSH host builds against which the **`0.2.6` artifact** was
 accepted against the formal support policy (see
 `contracts/dsh/support-matrix.json` and [multi-version policy](design/multi-version.md)
 for stable vs preview rules).
 
-| Host | Scope | Status (Livery `0.2.5`) |
+| Host | Scope | Status (Livery `0.2.6`) |
 |---|---|---|
 | DSH `0.2.1-rc.2` | Web Profile, Chrome 156.0.8078.48, Node 22.23.1 | Stable certified (npm `latest`); Web accepted |
 | DSH `0.2.1-rc.3` | Desktop app, macOS, Electron 44.7.0 / Node 24.21.0, Chromium 152.0.7977.130 | Stable certified renderer surface (GitHub-tagged); Desktop accepted |
@@ -27,8 +27,9 @@ for stable vs preview rules).
 | DSH `0.2.2-rc.3` | Web + Desktop macOS, Chrome 156.0.8078.48 / Electron 44.7.0 / Node 24.21.0 / Chromium 152.0.7977.130 | Preview (npm `next`); Web + Desktop accepted |
 | DSH `0.2.2-rc.5` | Web + Desktop macOS, Chrome 156.0.8078.48 / Electron 44.7.0 / Node 22.23.1 / 24.21.0 / Chromium 152.0.7977.130 | Preview (npm `latest`); Web + Desktop accepted |
 | DSH `0.3.0-rc.1` | Web + Desktop macOS, Chrome 156.0.8078.48 / Electron 44.11.5 / Node 22.23.1 / 24.22.3 / Chromium 152.0.7977.169 | Preview (npm `next`, GitHub prerelease); Web + Desktop accepted |
+| DSH `0.3.0-rc.2` | Web + Desktop macOS, Chrome 156.0.8078.48 / Electron 44.11.5 / Node 24.22.3 / Chromium 152.0.7977.169 | Preview (npm `latest`, GitHub prerelease); Web + Desktop accepted |
 
-These are nine host adapters and 15 scopes (8 Web + 7 Desktop).
+These are ten host adapters and 17 scopes (9 Web + 8 Desktop).
 ## Current documents
 
 - **[Verification](verification.md)** — release scope, exact artifact binding,
@@ -44,7 +45,7 @@ These are nine host adapters and 15 scopes (8 Web + 7 Desktop).
   vs next-preview rules, how to add a DSH release without dropping older ones.
 - **[Style system](design/style-system.md)** — the 28 styles across palette,
   typography, shape, material and type scale.
-- **[Host contrast audit](design/host-contrast-audit.md)** — host-component token pairs checked against the stock host, with the badge/send/error regressions fixed for 0.3.0 and the 0.2.4/0.2.5 line.
+- **[Host contrast audit](design/host-contrast-audit.md)** — host-component token pairs checked against the stock host, with the badge/send/error regressions fixed for 0.3.0 and the 0.2.4/0.2.5/0.2.6 line.
 - **[Style gallery and GUI recipes](design/style-gallery.md)** — compact catalog,
   style-DNA labels and the terminal/brutal/pill/editorial surface recipes.
 - **[Design references](research/design-references.md)** — palette attributions
@@ -63,6 +64,7 @@ These are nine host adapters and 15 scopes (8 Web + 7 Desktop).
   Slot proof covers 6 of 8 hosts: `0.2.1-rc.2` (Web) is covered by the runtime
   detail check; `0.2.1-rc.3` (Desktop) has no runtime detail check, so it is a
   documented per-scope limitation, not a passed claim.
+- **[0.2.6 plan](design/0.2.6-plan.md)** — DSH `0.3.0-rc.2` certification, same-minor compatibility fallback, contract-extractor and client-identity fixes.
 - **[0.2.5 plan](design/0.2.5-plan.md)** — online wallpaper random rotation, usable-result filtering, HD fallback and the 0.2.4 → 0.2.5 update path.
 - **[0.2.4 plan](design/0.2.4-plan.md)** — DSH 0.3.0-rc.1 adapter, React 19 baseline, host-token inheritance and recommended-badge regression fix.
 - **[0.2.3 plan](design/0.2.3-plan.md)** — shipped 0.2.3 release notes for two keyless direct wallpaper

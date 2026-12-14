@@ -8,12 +8,14 @@
 
 import { describe, expect, it } from 'vitest'
 import {
+  compareHostVersions,
   computeBootState,
   escapeAttribute,
   escapeJsonForScript,
   escapeStyleText,
   renderBootAttributeScript,
   renderBootStyleHtml,
+  resolveAdapterForVersion,
   type BootStateInput,
 } from '../../src/host/boot.js'
 import { buildCatalog } from '../../src/host/catalog.js'
@@ -228,13 +230,34 @@ describe('computeBootState — unknown / uncertified host versions', () => {
     expect(state.diagnostics.join('\n')).toContain('gate.version-unknown')
   })
 
-  it('fails closed for a same-family uncertified future rc under exact-only policy', () => {
-    const state = computeBootState({ ...unresolvedInput('0.2.3-rc.1'), skinId: 'fjord' })
-    expect(state.gate.accepted).toBe(false)
-    expect(state.accepted).toBe(false)
-    expect(state.rows).toEqual([])
-    expect(state.gate.codes).toContain('gate.version-mismatch')
-    expect(state.diagnostics.join('\n')).not.toContain('compatibility-fallback')
+  it('reuses the newest certified adapter for a future same-minor build', () => {
+    const state = computeBootState({ ...unresolvedInput('0.3.0-rc.3'), skinId: 'fjord' })
+    expect(state.gate.accepted).toBe(true)
+    expect(state.accepted).toBe(true)
+    expect(state.rows).toHaveLength(3)
+    expect(state.adapter?.hostVersion).toBe('0.3.0-rc.2')
+    expect(state.gate.observedHostVersion).toBe('0.3.0-rc.3')
+    expect(state.payload.hostVersion).toBe('0.3.0-rc.2')
+    expect(state.diagnostics.join('\n')).toContain('gate.compatibility-fallback')
+    expect(state.diagnostics.join('\n')).toContain('0.3.0-rc.3')
+  })
+
+  it('orders host versions with prereleases and numeric identifiers', () => {
+    expect(compareHostVersions('0.3.0-rc.3', '0.3.0-rc.2')).toBeGreaterThan(0)
+    expect(compareHostVersions('0.3.0-rc.10', '0.3.0-rc.2')).toBeGreaterThan(0)
+    expect(compareHostVersions('0.3.0', '0.3.0-rc.2')).toBeGreaterThan(0)
+    expect(compareHostVersions('0.2.2-rc.6', '0.2.2-rc.5')).toBeGreaterThan(0)
+    expect(compareHostVersions('0.2.1-rc.9', '0.2.2-rc.5')).toBeLessThan(0)
+    expect(compareHostVersions('0.3.0-rc.2', '0.3.0-rc.2')).toBe(0)
+  })
+
+  it('resolves future same-minor builds to the family adapter and rejects unknown lines', () => {
+    expect(resolveAdapterForVersion('0.3.0-rc.3')?.hostVersion).toBe('0.3.0-rc.2')
+    expect(resolveAdapterForVersion('0.3.1')?.hostVersion).toBe('0.3.0-rc.2')
+    expect(resolveAdapterForVersion('0.2.3-rc.1')?.hostVersion).toBe('0.2.2-rc.5')
+    expect(resolveAdapterForVersion('0.3.0-rc.0')).toBeUndefined()
+    expect(resolveAdapterForVersion('0.4.0-rc.1')).toBeUndefined()
+    expect(resolveAdapterForVersion('0.2.2-rc.4')).toBeUndefined()
   })
 
   it.each(['9.9.9', '1.0.0', '0.1.9', '0.2.0-alpha.1', 'not-a-version'])(
@@ -250,11 +273,11 @@ describe('computeBootState — unknown / uncertified host versions', () => {
     },
   )
 
-  it.each(['0.3.0-rc.2', '0.2.1', '0.2.0'])(
-    'fails closed for readable in-range uncertified version %s (no compat injection)',
+  it.each(['0.3.0-rc.0', '0.2.1', '0.2.0', '0.2.2-rc.4'])(
+    'fails closed for an older or unsupported unknown version %s',
     (version) => {
-      // 0.2.2+ same-family versions use the newest certified adapter; older
-      // 0.2.1 and out-of-family builds still fail closed.
+      // Only versions at/above the newest certified build in a known minor line
+      // may use that family adapter; older uncertified builds still fail closed.
       const state = computeBootState({ ...unresolvedInput(version), skinId: 'fjord' })
       expect(state.gate.accepted, version).toBe(false)
       expect(state.accepted, version).toBe(false)

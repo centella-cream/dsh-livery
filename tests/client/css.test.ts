@@ -8,7 +8,7 @@ describe('client stylesheet (plan §18.3 / §18.8)', () => {
     // the stylesheet past the old 14KB ceiling; 0.2.2 adds the wallpaper preset
     // cards, Classic group, provider row and attribution links. 30KB is the
     // working budget for this feature round (Lead owns the final accepted number;
-    // the packed client gzip cap is 72 KiB).
+    // the packed client gzip cap is 73 KiB).
     expect(new TextEncoder().encode(CLIENT_CSS).length).toBeLessThanOrEqual(30 * 1024)
   })
 

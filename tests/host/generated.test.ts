@@ -353,10 +353,10 @@ describe.skipIf(!COMPILED)('generated boot per adapter', () => {
     expect(unknown.gate.codes).toContain('gate.version-unknown')
   })
 
-  it('fails closed for unsupported families (no compat injection)', () => {
-    // Exact released contracts only: a readable in-range version with no shipped
-    // adapter must not receive boot CSS, rows, or a synthetic compat identity.
-    for (const version of ['0.2.1', '0.2.0', '0.3.0-rc.2']) {
+  it('fails closed for unsupported or older unknown families', () => {
+    // Only a newer build in an already-certified minor line reuses the family
+    // adapter; unknown lines and older uncertified builds stay closed.
+    for (const version of ['0.2.1', '0.2.0', '0.3.0-rc.0', '0.4.0-rc.1']) {
       if (SUPPORTED_HOST_VERSIONS.includes(version)) continue
       const state = realBootState(version, 'fjord')
       const label = version

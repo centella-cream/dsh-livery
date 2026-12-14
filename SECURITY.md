@@ -4,14 +4,14 @@
 
 | Version | Supported |
 |---|---|
-| `0.2.5` (current release) | Yes |
-| `0.2.4` (previous release) | No (superseded) |
+| `0.2.6` (current release) | Yes |
+| `0.2.5` (previous release) | No (superseded) |
 | `0.2.3` (previous release) | No (superseded) |
 | `0.2.2` (previous release) | No (superseded) |
 | `0.2.1` (previous release) | No (superseded) |
 | `0.1.x` (prior releases) | No (superseded) |
 
-This document describes the `0.2.5` release artifact, including the online wallpaper fixes and exact DSH support. The direct-display sources use a plugin-owned `<img>` layer; their CORS-less image CDNs are never fetched into the Blob cache.
+This document describes the `0.2.6` release artifact, including DSH `0.3.0-rc.2` support and same-minor forward-compatible adapter selection. The direct-display sources use a plugin-owned `<img>` layer; their CORS-less image CDNs are never fetched into the Blob cache.
 
 The supported scope is the exact matrix in
 [contracts/dsh/support-matrix.json](contracts/dsh/support-matrix.json), documented in

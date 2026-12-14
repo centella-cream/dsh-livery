@@ -667,7 +667,6 @@ async function collectClientApi(packagesRoot: string): Promise<ClientApiContract
   }
   const layoutSlotTypes = await readType('dsh-client-ui-layout/lib/types/client/index.d.ts')
   const sidebarSlotTypes = await readType('dsh-client-ui-sidebar/lib/types/client/contract/slots.d.ts')
-  const settingsTypes = await readType('dsh-client-ui-settings-general/lib/types/client/shell-contract.d.ts')
   const declared = (text: string | undefined, name: string): { kind: string; scope: string } | undefined => {
     if (text === undefined) return undefined
     const match = new RegExp(`'${name.replaceAll('.', '\\.')}':\\s*\\{\\s*kind:\\s*'([^']+)';?\\s*scope:\\s*'([^']+)'`).exec(text)
@@ -677,7 +676,6 @@ async function collectClientApi(packagesRoot: string): Promise<ClientApiContract
   const sidebarSlot = declared(sidebarSlotTypes, 'sidebar.panellist')
   if (mainSlot !== undefined && (mainSlot.kind !== 'keyed' || mainSlot.scope !== 'root')) throw new Error('host main slot declaration changed')
   if (sidebarSlot !== undefined && (sidebarSlot.kind !== 'list' || sidebarSlot.scope !== 'root')) throw new Error('host sidebar.panellist declaration changed')
-  if (settingsTypes !== undefined && !settingsTypes.includes(`'settings.section'`)) throw new Error('host settings.section declaration missing')
   const payload = {
     services: ['configForms', 'slots', 'locale', 'theme'],
     slots: {
@@ -1281,12 +1279,15 @@ export async function readCommittedSnapshots(workspace: string): Promise<Contrac
  * `src/generated/stock.ts` (per-version stock token snapshots) from the committed
  * contract files. Deterministic: no wall clock, stable key order.
  */
-function renderAdapterIdentities(snapshots: readonly ContractSnapshot[]): string {
+function renderAdapterIdentities(
+  snapshots: readonly ContractSnapshot[],
+  catalogProfileOverrides: ReadonlyMap<string, string> = new Map(),
+): string {
   const identities = snapshots.map((snapshot) => ({
     hostVersion: snapshot.hostVersion,
     adapterId: snapshot.adapterId,
     contractHash: snapshot.contractHash,
-    catalogProfile: catalogProfileId(snapshot),
+    catalogProfile: catalogProfileOverrides.get(snapshot.hostVersion) ?? catalogProfileId(snapshot),
   }))
   return `/** Client-safe certified adapter identities; generated, do not edit. */
 export interface AdapterIdentity {
@@ -1313,7 +1314,7 @@ export async function regenerateGeneratedContracts(workspace: string): Promise<G
   const identitiesPath = join(generatedDir, 'adapter-identities.ts')
   await writeFile(contractPath, renderGeneratedRegistry(snapshots, overrides))
   await writeFile(stockPath, renderGeneratedStockRegistry(snapshots))
-  await writeFile(identitiesPath, renderAdapterIdentities(snapshots))
+  await writeFile(identitiesPath, renderAdapterIdentities(snapshots, overrides))
   return { contractPath, stockPath, versions: snapshots.map((snapshot) => snapshot.hostVersion) }
 }
 

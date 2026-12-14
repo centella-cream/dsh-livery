@@ -11,15 +11,18 @@ A visual layer for DeepSeek Harness: **28 curated styles**, a wallpaper studio w
 access-gated online images and blur/frost effects, and a style gallery. It is a
 plugin, not a host theme takeover.
 
-> **Release status: `0.2.5` is the current release (2026-12-14).**
-> The artifact is `dsh-livery@0.2.5`; all 15 declared scopes and the
-> `0.2.4 → 0.2.5` Web in-process update transition have acceptance evidence.
+> **Release status: `0.2.6` is the current release (2026-12-14).**
+> The artifact is `dsh-livery@0.2.6`; all 17 declared scopes (9 Web + 8 Desktop)
+> and the `0.2.5 → 0.2.6` Web in-process update transition have acceptance evidence.
 > **Stable certified:** DSH `0.2.1-rc.2` + Web Profile, and DSH `0.2.1-rc.3` +
 > macOS Desktop. **Preview:** DSH `0.2.1-rc.4` Web, DSH `0.2.1-rc.5` Web/Desktop,
 > DSH `0.2.2-rc.1` Web/Desktop, DSH `0.2.2-rc.2` Web/Desktop, DSH `0.2.2-rc.3`
-> Web/Desktop, DSH `0.2.2-rc.5` Web/Desktop and DSH `0.3.0-rc.1` Web/Desktop.
-> The `0.2.5` claim is **exact-certified only**: unknown builds fail closed;
-> Windows Desktop, Edge and other DSH builds remain unsupported.
+> Web/Desktop, DSH `0.2.2-rc.5` Web/Desktop, DSH `0.3.0-rc.1` Web/Desktop and
+> DSH `0.3.0-rc.2` Web/Desktop.
+> **Compatibility policy:** every listed build is exact-certified. Runtime also
+> reuses the newest certified adapter for a newer build in the same `major.minor`
+> line (for example a future `0.3.0-rc.x`); older uncertified builds and unknown
+> lines fail closed. Windows Desktop, Edge and other DSH builds remain unsupported.
 
 English · [中文](README.zh.md)
 
@@ -30,7 +33,27 @@ Livery follows the DSH host locale. The Visual Style page shown here is unchange
 in `0.2.3`; the wallpaper studio, direct-display sources and plugin-detail surface
 are documented in the design notes and CHANGELOG.
 
-## What's new in 0.2.5
+## What's new in 0.2.6
+
+`0.2.6` adapts to DSH `0.3.0-rc.2` and restores forward-compatible adapters.
+
+- **DSH `0.3.0-rc.2` support.** Exact-certified on Web Profile/Chrome and the
+  macOS Desktop app, using the same render-affecting contract and catalog
+  profile as `0.3.0-rc.1` through a reviewed catalog-profile override.
+- **Generic same-minor compatibility.** Exact certified adapters still win; an
+  unknown newer build in a certified `major.minor` line (for example
+  `0.3.0-rc.3` or `0.3.1`) reuses that line's newest certified adapter instead
+  of failing closed. Older uncertified builds and unknown lines still fail closed.
+- **Contract extractor fix.** `0.3.0-rc.2` moved the `settings.section` slot
+  declaration into the settings-domain slots package; the extractor now checks
+  the canonical slot contract.
+- **Client identity fix.** The client-safe adapter identity table now applies
+  reviewed catalog-profile overrides, so host and client agree on the shared
+  `0.3.0` profile.
+- **Explicit client budget review.** The client gzip cap moves from 72 KiB to
+  73 KiB (74,752 B) for the new certified adapter identity; measured 73,726 B.
+
+## What's new in 0.2.5 (previous)
 
 `0.2.5` is a bug-fix release for online wallpapers.
 
@@ -212,15 +235,16 @@ selectors or hashed host classes.
 
 ## Supported DSH builds
 
-`engines.dsh` is the reviewed 0.2 **installability** range; runtime acceptance is exact-certified only:
+`engines.dsh` is the reviewed 0.2/0.3 **installability** range:
 
 ```text
->=0.2.1-rc.2 <0.3.0
+>=0.2.1-rc.2 <0.4.0
 ```
 
-Only builds listed in the formal matrix have a runtime adapter. An in-range but
-uncertified build installs but fails closed before adapter selection; there is no
-version-string compatibility fallback.
+Exact certified builds always win. An unknown newer build in a certified
+`major.minor` line (for example `0.3.0-rc.3` or `0.3.1`) reuses that line's newest
+certified adapter and records `gate.compatibility-fallback`. Older uncertified
+builds, unknown lines and unreadable versions fail closed.
 
 | Host build | Entry | Runtime | Status |
 |---|---|---|---|
@@ -233,6 +257,7 @@ version-string compatibility fallback.
 | DSH `0.2.2-rc.3` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.7.0` / Node `24.21.0` / Chromium `152.0.7977.130` | **Preview** (npm `next`) |
 | DSH `0.2.2-rc.5` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.7.0` / Node `22.23.1` / `24.21.0` / Chromium `152.0.7977.130` | **Preview** (npm `latest`, GitHub prerelease) |
 | DSH `0.3.0-rc.1` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.11.5` / Node `22.23.1` / `24.22.3` / Chromium `152.0.7977.169` | **Preview** (npm `next`, GitHub prerelease) |
+| DSH `0.3.0-rc.2` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.11.5` / Node `24.22.3` / Chromium `152.0.7977.169` | **Preview** (npm `latest`, GitHub prerelease) |
 
 Preview claims are not stability claims: they still require a listed exact
 adapter, and 0.3+ or API-divergent builds fail closed. Stable support requires a non-prerelease official GitHub
@@ -243,19 +268,19 @@ outside plugin certification. Full policy: [docs/design/multi-version.md](docs/d
 
 ## Install
 
-Latest published package: [`dsh-livery@0.2.5`](https://www.npmjs.com/package/dsh-livery).
+Latest published package: [`dsh-livery@0.2.6`](https://www.npmjs.com/package/dsh-livery).
 
 ### Web Profile
 
 ```bash
-dsh plugin --profile web add dsh-livery@0.2.5
+dsh plugin --profile web add dsh-livery@0.2.6
 dsh web
 ```
 
 ### Desktop app
 
 ```bash
-dsh plugin --profile desktop add dsh-livery@0.2.5
+dsh plugin --profile desktop add dsh-livery@0.2.6
 ```
 
 Restart the app after the package changes. You can also install by package name
@@ -266,20 +291,20 @@ tarball after verifying its published sha256. Never install an unverified tarbal
 
 ## Verification
 
-The `0.2.5` artifact passed full isolated acceptance on all 15 Web/Desktop
+The `0.2.6` artifact passed full isolated acceptance on all 17 Web/Desktop
 scopes: Web `0.2.1-rc.2`, `0.2.1-rc.4`, `0.2.1-rc.5`, `0.2.2-rc.1`,
-`0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and Desktop
-`0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`,
-`0.2.2-rc.5`, `0.3.0-rc.1`, with **zero failed checks** in every scope. A real
-`0.2.4 → 0.2.5` Web update was also accepted through the running Host's plugin
-manager: no page reload, stale startup frame observed, catalog re-adopted and
-manager outcome `applied`. Evidence is bound under
-`contracts/dsh/evidence/0.2.5/`. Scope, exact counts,
+`0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, `0.3.0-rc.2`, and
+Desktop `0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`,
+`0.2.2-rc.5`, `0.3.0-rc.1`, `0.3.0-rc.2`, with **zero failed checks** in every
+scope. A real `0.2.5 → 0.2.6` Web update was also accepted through the running
+Host's plugin manager: no page reload, stale startup frame observed, catalog
+re-adopted and manager outcome `applied`. Evidence is bound under
+`contracts/dsh/evidence/0.2.6/`. Scope, exact counts,
 artifact sha256 and limitations: [docs/verification.md](docs/verification.md).
 
 Release gates include `tsc`, the full test suite, token/contrast/CSS audits,
 loader-ABI checks, exact support-matrix / release gates, explicit budgets (client
-gzip 72 KiB, per-livery/boot CSS 14 KiB, tarball 4 MiB), the provider-access gate
+gzip 73 KiB, per-livery/boot CSS 14 KiB, tarball 4 MiB), the provider-access gate
 record, `release:prepare` and `prepublish-check`. The publish workflow never
 rebuilds the accepted tarball.
 
@@ -292,9 +317,12 @@ rebuilds the accepted tarball.
 
 ## Earlier releases
 
+- **0.2.6** — DSH `0.3.0-rc.2` support, generic same-minor adapter fallback,
+  contract-extractor/identity fixes and `0.2.5 → 0.2.6` Web update path. Current
+  release.
 - **0.2.5** — online wallpaper bug-fix release: random rotation, usable
   result filtering, working HD display and the `0.2.4 → 0.2.5` Web hot-update
-  path. Current release.
+  path.
 - **0.2.4** — DSH `0.3.0-rc.1` Web/Desktop certification, React 19 baseline,
   host-token coverage and recommended-badge contrast regression fix.
 - **0.2.3** — keyless direct-display Cleveland/Met sources, Host-served provider

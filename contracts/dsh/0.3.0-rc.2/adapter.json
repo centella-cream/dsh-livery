@@ -1,0 +1,35 @@
+{
+  "hostVersion": "0.3.0-rc.2",
+  "adapterId": "dsh-0.3.0-rc.2-r1",
+  "loaderAbi": "sha256:37fe2849dd5941521cb258957a67db6f70b4f5189f5b8507250b4a3a4d2608a1",
+  "hostApiContract": "sha256:1ce1640532781607b87af31de39b4d324deb237e1991ac30179c908cc0f36570",
+  "clientApiContract": "sha256:d4685a9a85e7181a986e6f81be85830d0e27b17d6e75d51aab0850b27b88f2c8",
+  "tokenContract": "sha256:48d91d38bfeac2eef5f72122b2bc00f2345de7e6225892e80eba5cdff814df36",
+  "layoutContract": "sha256:1596d267494853b74d2e269e7385d6c2db502f7757d7f7027ef5bbe8a8142347",
+  "profileSchema": "sha256:c69037ab42d16630c0d316b67c8461bdb11032c43cdd3143b107ec47610f5a72",
+  "contractHash": "sha256:3e51d59a455c87d5b461c85b7c9c05fc9f6e90a74b5d058e47c7f5d2c05bc364",
+  "nodeRange": "^24.22.3 || >=26.13.1",
+  "clientTarget": "chrome120",
+  "verifiedProfiles": [
+    "web",
+    "desktop"
+  ],
+  "verifiedPlatforms": [
+    "web",
+    "darwin"
+  ],
+  "verifiedBrowsers": [
+    {
+      "family": "chrome",
+      "versions": [
+        "156.0.8078.48"
+      ]
+    },
+    {
+      "family": "chromium",
+      "versions": [
+        "152.0.7977.169"
+      ]
+    }
+  ]
+}

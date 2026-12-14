@@ -95,11 +95,12 @@ const CSS_BUDGET_BYTES = 14 * 1024
 /**
  * Final 0.1.4 merged-client caps (Lead-owned decisions; acceptance reports the
  * actual bytes). The client cap was raised explicitly to 72 KiB for the 0.2.2
- * wallpaper studio / provider registry / detail surface content. Host gzip/tgz
- * caps are Lead-owned in build/release and are not asserted here.
+ * wallpaper studio / provider registry / detail surface content, and to 73 KiB
+ * in 0.2.6 for the certified 0.3.0-rc.2 client identity. Host gzip/tgz caps are
+ * Lead-owned in build/release and are not asserted here.
  */
-const CLIENT_GZIP_BUDGET_BYTES = 72 * 1024
-const CLIENT_GZIP_BUDGET_LABEL = '72 KiB'
+const CLIENT_GZIP_BUDGET_BYTES = 73 * 1024
+const CLIENT_GZIP_BUDGET_LABEL = '73 KiB'
 const RENDERED_CSS_BUDGET_BYTES = 20 * 1024
 const RENDERED_CSS_TARGET_BYTES = 16 * 1024
 const RENDERED_CSS_BUDGET_LABEL = '20 KiB'

@@ -7,6 +7,44 @@ support; `0.1.2` added the latest-DSH preview and fixed wallpaper UI/layering;
 Earlier development rounds used temporary internal version numbers for evidence
 packaging; they are folded into the `0.1.0` entry.
 
+## [0.2.6] — 2026-12-14
+
+`0.2.6` is a DSH compatibility release. It adds exact-certified DSH
+`0.3.0-rc.2` support and restores forward-compatible adapter selection so small
+DSH upgrades no longer require a new plugin release.
+
+### Added
+
+- Exact DSH `0.3.0-rc.2` contract snapshot and adapter, certified on Web
+  Profile/Chrome and the macOS Desktop app. Its loader/host/client/token/layout
+  contracts match `0.3.0-rc.1`; a reviewed catalog-profile override shares the
+  existing `0.3.0` catalog profile instead of compiling a duplicate profile.
+- **Same-minor forward compatibility.** `resolveAdapterForVersion` now falls back
+  to the newest certified adapter in the same `major.minor` line when the
+  observed build is newer than that adapter (for example `0.3.0-rc.3`,
+  `0.3.1`, `0.2.2`); older uncertified builds and unknown lines remain fail-closed.
+  Existing exact adapters still win. The compatibility decision is recorded as
+  `gate.compatibility-fallback` in diagnostics.
+
+### Fixed
+
+- Contract extraction accepts `0.3.0-rc.2`, where `settings.section` is declared
+  in the settings-domain slots package rather than in the general settings shell
+  contract.
+- The client-safe `ADAPTER_IDENTITIES` generator now applies reviewed
+  catalog-profile overrides, so the client handshake accepts the host catalog
+  for a shared profile (`0.3.0-rc.2` was previously rejected as a profile
+  mismatch by the client).
+- `STALE_BOOT_VERSIONS` includes `0.2.5` for the `0.2.5 → 0.2.6` in-process Web
+  update transition.
+
+### Changed
+
+- Client gzip budget is explicitly raised from 72 KiB to 73 KiB (74,752 B) for
+  the new certified adapter identity in the client registry; measured 73,726 B.
+- Support scope grows from 15 to 17 scopes: 9 Web + 8 Desktop, plus the
+  `0.2.5 → 0.2.6` Web update transition.
+
 ## [0.2.5] — 2026-12-14
 
 `0.2.5` is a bug-fix release for the online wallpaper studio.

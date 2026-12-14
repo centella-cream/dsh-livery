@@ -1005,6 +1005,114 @@ export const ADAPTERS: readonly AdapterRecord[] = [
       "dsh-web-frontend/dist/assets/index-DhwETCdw.js"
     ],
     "capturedAt": "2026-12-13T14:59:04.668Z"
+  },
+  {
+    "hostVersion": "0.3.0-rc.2",
+    "adapterId": "dsh-0.3.0-rc.2-r1",
+    "contractHash": "sha256:3e51d59a455c87d5b461c85b7c9c05fc9f6e90a74b5d058e47c7f5d2c05bc364",
+    "loaderAbiHash": "sha256:37fe2849dd5941521cb258957a67db6f70b4f5189f5b8507250b4a3a4d2608a1",
+    "hostApiHash": "sha256:1ce1640532781607b87af31de39b4d324deb237e1991ac30179c908cc0f36570",
+    "clientApiHash": "sha256:d4685a9a85e7181a986e6f81be85830d0e27b17d6e75d51aab0850b27b88f2c8",
+    "tokenHash": "sha256:48d91d38bfeac2eef5f72122b2bc00f2345de7e6225892e80eba5cdff814df36",
+    "layoutHash": "sha256:1596d267494853b74d2e269e7385d6c2db502f7757d7f7027ef5bbe8a8142347",
+    "profileSchemaHash": "sha256:c69037ab42d16630c0d316b67c8461bdb11032c43cdd3143b107ec47610f5a72",
+    "nodeRange": "^24.22.3 || >=26.13.1",
+    "nodeRangeSource": "declared",
+    "clientTarget": "chrome120",
+    "platformModules": [
+      "@deepseek-ai/cordis",
+      "zod",
+      "@deepseek-ai/dsh-client-store",
+      "react",
+      "react/jsx-runtime",
+      "react-dom",
+      "react-dom/client",
+      "@tanstack/react-virtual",
+      "@deepseek-ai/dsh-client-ui-slots",
+      "@deepseek-ai/dsh-client-ui-primitives",
+      "@deepseek-ai/dsh-client-ui-dockkit"
+    ],
+    "capabilities": {
+      "theme-css": {
+        "id": "theme-css",
+        "available": true,
+        "provenance": "documented",
+        "required": true,
+        "detail": "Host token sheets declare 444 --dsw-* tokens over 245 consumed by shipped packages; scoped overrides on body[data-dsh-livery] win by specificity."
+      },
+      "host-font-family": {
+        "id": "host-font-family",
+        "available": true,
+        "provenance": "documented",
+        "required": true,
+        "detail": "Host design tokens expose --dsw-font-family and the --dsw-font-markdown-* ladder; body-scoped declarations override stock."
+      },
+      "host-font-role-hooks": {
+        "id": "host-font-role-hooks",
+        "available": true,
+        "provenance": "documented",
+        "required": false,
+        "detail": "Documented host font role hooks (--dsh-font-family-text, --dsh-font-family-code) are present; themes set the hook, never the composite ladder."
+      },
+      "surface-material": {
+        "id": "surface-material",
+        "available": true,
+        "provenance": "documented",
+        "required": false,
+        "detail": "Alias surface, border, elevation and shadow tokens are documented design tokens."
+      },
+      "host-density-tokens": {
+        "id": "host-density-tokens",
+        "available": false,
+        "provenance": "absent",
+        "required": false,
+        "detail": "No documented spacing/control token settable at document level; density falls back to host."
+      },
+      "host-transcript-width": {
+        "id": "host-transcript-width",
+        "available": false,
+        "provenance": "absent",
+        "required": false,
+        "detail": "Conversation width is a host-owned user-dragged preference published on component-local custom properties; no public document-level hook. Falls back to host."
+      },
+      "host-message-flow": {
+        "id": "host-message-flow",
+        "available": false,
+        "provenance": "absent",
+        "required": false,
+        "detail": "Flow gaps are declared on internal component containers; no documented public hook. Falls back to stock."
+      },
+      "reduced-transparency": {
+        "id": "reduced-transparency",
+        "available": true,
+        "provenance": "documented",
+        "required": false,
+        "detail": "CSS media query supported by the certified browser set."
+      },
+      "forced-colors": {
+        "id": "forced-colors",
+        "available": true,
+        "provenance": "documented",
+        "required": false,
+        "detail": "CSS media query supported by the certified browser set."
+      },
+      "reduced-motion": {
+        "id": "reduced-motion",
+        "available": true,
+        "provenance": "documented",
+        "required": false,
+        "detail": "CSS media query supported by the certified browser set."
+      }
+    },
+    "catalogProfile": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe",
+    "sharedProfile": true,
+    "sourceKind": "installed-package",
+    "sourceEvidence": [
+      "dsh-client-modules/lib/client.js",
+      "dsh-client-modules/lib/index.js",
+      "dsh-web-frontend/dist/assets/index-DhwETCdw.js"
+    ],
+    "capturedAt": "2026-12-14T13:05:59.403Z"
   }
 ]
 
@@ -1076,11 +1184,17 @@ export const ADAPTER_IDENTITIES: readonly AdapterIdentity[] = [
     "adapterId": "dsh-0.3.0-rc.1-r1",
     "contractHash": "sha256:950b018a93175540621e44482e745d5940a50a0f06ea82fa5847107339829092",
     "catalogProfile": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe"
+  },
+  {
+    "hostVersion": "0.3.0-rc.2",
+    "adapterId": "dsh-0.3.0-rc.2-r1",
+    "contractHash": "sha256:3e51d59a455c87d5b461c85b7c9c05fc9f6e90a74b5d058e47c7f5d2c05bc364",
+    "catalogProfile": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe"
   }
 ]
 
 /** Exact allowlist of shipped host versions (lite form). */
-export const SUPPORTED_HOST_VERSIONS_LITE: readonly string[] = ["0.2.1-rc.2","0.2.1-rc.3","0.2.1-rc.4","0.2.1-rc.5","0.2.2-rc.1","0.2.2-rc.2","0.2.2-rc.3","0.2.2-rc.5","0.3.0-rc.1"]
+export const SUPPORTED_HOST_VERSIONS_LITE: readonly string[] = ["0.2.1-rc.2","0.2.1-rc.3","0.2.1-rc.4","0.2.1-rc.5","0.2.2-rc.1","0.2.2-rc.2","0.2.2-rc.3","0.2.2-rc.5","0.3.0-rc.1","0.3.0-rc.2"]
 
 /** Registry by exact host version. */
 export const ADAPTER_BY_VERSION: Readonly<Record<string, AdapterRecord>> = Object.fromEntries(

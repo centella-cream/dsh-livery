@@ -18,12 +18,14 @@ ticket disagree, ask the Lead before weakening it.
 
 ### API compatibility + exact evidence (0.1.8 model)
 
-- `engines.dsh` is the reviewed 0.2 compatibility **installability** range
-  (`>=0.2.1-rc.2 <0.3.0`). It does not grant runtime compatibility.
-- Runtime is **exact-only**: a host must resolve to an exact adapter in
-  `src/generated/contract.ts`; an in-range unlisted build fails closed before
-  adapter selection. There is no version-string fallback and no
-  `gate.compatibility-fallback` success path.
+- `engines.dsh` is the reviewed 0.2/0.3 compatibility **installability** range
+  (`>=0.2.1-rc.2 <0.4.0`). It does not grant runtime compatibility on its own.
+- Runtime prefers an **exact** adapter in `src/generated/contract.ts`. For an
+  unknown readable version it may reuse the newest certified adapter in the same
+  `major.minor` line only when the observed version is at or above that adapter's
+  version (e.g. `0.3.0-rc.3` → the `0.3.0-rc.2` adapter); this records
+  `gate.compatibility-fallback` in diagnostics. Older uncertified builds,
+  unknown lines and unreadable versions still fail closed.
 - Every exact-certified adapter needs a frozen `contracts/dsh/<version>/` snapshot
   and a matching matrix entry. Do not add a version by editing only `engines.dsh`.
 - Catalog profiles may be shared across API-compatible builds only through
@@ -67,8 +69,9 @@ Do this in one change set, without dropping an older declared version:
    tagging.
 
 “Forward compatibility” means preserving every already-declared version while
-adding evidence for the new one. Unknown builds fail closed; installability does
-not imply runtime support.
+adding evidence for the new one. Newer builds in a certified minor line may use
+the same-minor fallback; older uncertified builds and unknown lines fail closed.
+Installability does not imply runtime support.
 
 ## 3. Acceptance must use independent environments
 

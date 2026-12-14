@@ -10,13 +10,13 @@
 DeepSeek Harness 的视觉层插件：**28 套精选风格**、带访问门禁的在线图片与虚化/磨砂效果的壁纸
 工作室，以及视觉风格画廊。它以插件形式提供视觉层，**不接管宿主主题**。
 
-> **发布状态：`0.2.5` 是当前版本（2026-12-14）。**
-> 制品为 `dsh-livery@0.2.5`；15 个声明 scope 与 `0.2.4 → 0.2.5` Web 进程内更新转换均已绑定验收证据。
+> **发布状态：`0.2.6` 是当前版本（2026-12-14）。**
+> 制品为 `dsh-livery@0.2.6`；17 个声明 scope（9 Web + 8 Desktop）与 `0.2.5 → 0.2.6` Web 进程内更新转换均已绑定验收证据。
 > **稳定认证：** DSH `0.2.1-rc.2` + Web Profile，DSH `0.2.1-rc.3` + macOS Desktop。
 > **预览：** DSH `0.2.1-rc.4` Web、DSH `0.2.1-rc.5` Web/Desktop、DSH `0.2.2-rc.1`
 > Web/Desktop、DSH `0.2.2-rc.2` Web/Desktop、DSH `0.2.2-rc.3` Web/Desktop、DSH `0.2.2-rc.5`
-> Web/Desktop、DSH `0.3.0-rc.1` Web/Desktop。`0.2.5` 只接受 exact-certified 宿主：
-> 未知构建整体 fail closed；Windows Desktop、Edge 和其他 DSH 构建不在支持范围内。
+> Web/Desktop、DSH `0.3.0-rc.1` Web/Desktop、DSH `0.3.0-rc.2` Web/Desktop。
+> **兼容策略：** 所列构建均为 exact-certified；运行时对同一 `major.minor` 线内更新且不低于最新认证版本的未知构建，复用该线最新认证适配器（例如未来的 `0.3.0-rc.x`）；更旧或未知线仍 fail closed。Windows Desktop、Edge 和其他 DSH 构建不在支持范围内。
 
 [English](README.md) · 中文
 
@@ -24,7 +24,17 @@ DeepSeek Harness 的视觉层插件：**28 套精选风格**、带访问门禁�
 
 截图为中文界面；英文 README 使用英文界面。Livery 跟随 DSH 宿主语言。这里的视觉风格页在 `0.2.3` 中未改变；新的壁纸工作室与插件详情面见设计文档和 CHANGELOG。
 
-## 0.2.5 更新
+## 0.2.6 更新
+
+`0.2.6` 适配 DSH `0.3.0-rc.2`，并恢复前向兼容适配器能力。
+
+- **支持 DSH `0.3.0-rc.2`。** Web Profile/Chrome 与 macOS Desktop app 完成 exact 认证；通过与 `0.3.0-rc.1` 相同的渲染契约和 catalog profile（经评审的 catalog-profile override）复用。
+- **同 minor 通用兼容。** 已认证版本仍精确匹配；已认证 `major.minor` 线内更新且不低于最新认证版本的未知构建（如 `0.3.0-rc.3`、`0.3.1`）复用该线最新适配器，不再需要为每个小版本发插件。更旧或未知线仍 fail closed。
+- **契约提取修复。** `0.3.0-rc.2` 将 `settings.section` slot 声明移入 settings 域 slots 包；提取器改为校验规范 slot 契约。
+- **客户端身份修复。** client-safe adapter identity 表现在应用已评审的 catalog-profile override，保证 host/client 共享同一 `0.3.0` profile。
+- **显式客户端预算评审。** client gzip 上限由 72 KiB 上调至 73 KiB（74,752 B），用于新增认证适配器身份；实测 73,726 B。
+
+## 0.2.5 更新（上一版）
 
 `0.2.5` 是在线壁纸的修复版本。
 
@@ -130,13 +140,13 @@ token；不写任何逐插件选择器或宿主 hashed class。
 
 ## 支持的 DSH 版本
 
-`engines.dsh` 是经过 review 的 0.2 **可安装范围**；运行时只接受 exact-certified 宿主：
+`engines.dsh` 是经过 review 的 0.2/0.3 **可安装范围**：
 
 ```text
->=0.2.1-rc.2 <0.3.0
+>=0.2.1-rc.2 <0.4.0
 ```
 
-只有正式矩阵中的构建才有运行时 adapter；范围内但未认证的构建可以安装，但会在 adapter 选择前 fail closed，不做版本号 fallback。
+已认证版本始终精确优先；已认证 `major.minor` 线内更新的未知构建（如 `0.3.0-rc.3`、`0.3.1`）复用该线最新认证适配器并记录 `gate.compatibility-fallback`。更旧或未知线的构建仍 fail closed。
 
 | 宿主版本 | 入口 | 运行时 | 状态 |
 |---|---|---|---|
@@ -149,6 +159,7 @@ token；不写任何逐插件选择器或宿主 hashed class。
 | DSH `0.2.2-rc.3` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.7.0` / Node `24.21.0` / Chromium `152.0.7977.130` | **预览**（npm `next`） |
 | DSH `0.2.2-rc.5` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.7.0` / Node `22.23.1` / `24.21.0` / Chromium `152.0.7977.130` | **预览**（npm `latest`，GitHub prerelease） |
 | DSH `0.3.0-rc.1` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.11.5` / Node `22.23.1` / `24.22.3` / Chromium `152.0.7977.169` | **预览**（npm `next`，GitHub prerelease） |
+| DSH `0.3.0-rc.2` | Web + macOS Desktop | Chrome `156.0.8078.48` / Electron `44.11.5` / Node `24.22.3` / Chromium `152.0.7977.169` | **预览**（npm `latest`，GitHub prerelease） |
 
 预览声明不是稳定性承诺：它仍要求矩阵中列出的精确 adapter，0.3+ 或 API 不一致的
 构建仍会 fail closed。稳定支持要求官方 GitHub 非 prerelease 发布和 npm `latest` 上匹配的签名包；npm `next` 和 GitHub
@@ -158,19 +169,19 @@ Dock/rightbar 和系统级 DPI 由宿主负责，不在插件认证范围内。�
 
 ## 安装
 
-npm 最新发布版：[`dsh-livery@0.2.5`](https://www.npmjs.com/package/dsh-livery)。
+npm 最新发布版：[`dsh-livery@0.2.6`](https://www.npmjs.com/package/dsh-livery)。
 
 ### Web Profile
 
 ```bash
-dsh plugin --profile web add dsh-livery@0.2.5
+dsh plugin --profile web add dsh-livery@0.2.6
 dsh web
 ```
 
 ### Desktop app
 
 ```bash
-dsh plugin --profile desktop add dsh-livery@0.2.5
+dsh plugin --profile desktop add dsh-livery@0.2.6
 ```
 
 包变化后重启 App。也可以在 **设置 → 插件** 中按包名安装。
@@ -180,12 +191,12 @@ sha256。不要安装未校验的 tarball。
 
 ## 验收
 
-`0.2.5` 制品已在全部 15 个 Web/Desktop scope 上完成隔离全量验收：
-Web `0.2.1-rc.2`、`0.2.1-rc.4`、`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1`
-与 Desktop `0.2.1-rc.3`、`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1`，
-每个 scope 均为 **0 失败**。同时通过运行中的宿主插件管理器完成真实的 `0.2.4 → 0.2.5`
+`0.2.6` 制品已在全部 17 个 Web/Desktop scope 上完成隔离全量验收：
+Web `0.2.1-rc.2`、`0.2.1-rc.4`、`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1`、`0.3.0-rc.2`
+与 Desktop `0.2.1-rc.3`、`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1`、`0.3.0-rc.2`，
+每个 scope 均为 **0 失败**。同时通过运行中的宿主插件管理器完成真实的 `0.2.5 → 0.2.6`
 Web 更新验收：无页面重载、观察到 stale startup frame、catalog 重新采用、manager outcome
-为 `applied`。证据绑定在 `contracts/dsh/evidence/0.2.5/`。范围、精确计数、制品 sha256 和
+为 `applied`。证据绑定在 `contracts/dsh/evidence/0.2.6/`。范围、精确计数、制品 sha256 和
 已知限制见 [docs/verification.md](docs/verification.md)。
 
 发布门禁包括 `tsc`、完整测试、token/对比度/CSS 审计、loader ABI、支持矩阵/release
@@ -201,7 +212,8 @@ Web 更新验收：无页面重载、观察到 stale startup frame、catalog 重
 
 ## 早期版本
 
-- **0.2.5** — 在线壁纸修复：随机轮换、不可用结果过滤、高清显示修复与 `0.2.4 → 0.2.5` Web 热更新路径。当前版本。
+- **0.2.6** — 支持 DSH `0.3.0-rc.2`、同 minor 通用兼容回退、契约提取/身份修复与 `0.2.5 → 0.2.6` Web 更新路径。当前版本。
+- **0.2.5** — 在线壁纸修复：随机轮换、不可用结果过滤、高清显示修复与 `0.2.4 → 0.2.5` Web 热更新路径。
 - **0.2.4** — DSH `0.3.0-rc.1` Web/Desktop 认证、React 19 基线、宿主 token 覆盖与“推荐”徽标对比度回归修复。
 - **0.2.3** — 免密钥直连 Cleveland/Met 图源、Host 提供的 provider manifest、仅搜索控件层级、
   宿主 token 对对比度加固与 `0.2.2 → 0.2.3` Web 热更新路径。

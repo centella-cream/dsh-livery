@@ -1,26 +1,29 @@
 # Multi-version policy
 
-**Status (0.2.5):** current policy for the released DSH Livery `0.2.5`
+**Status (0.2.6):** current policy for the released DSH Livery `0.2.6`
 artifact. The previous baselines are `dsh-livery@0.2.3` and `0.2.1`. This page replaces the earlier compatibility-range/compat-mode proposal, which
 was removed and is archived under
 [`docs/archive/`](https://github.com/centella-cream/dsh-livery/tree/main/docs/archive).
 
-## 1. Exact certified builds + reviewed compatibility range
+## 1. Exact certified builds + same-minor forward compatibility
 
-The plugin ships exactly one adapter per formally certified DSH build; the
-current matrix declares **nine** host adapters (`0.2.1-rc.2` through
-`0.3.0-rc.1`). The exact builds and their acceptance evidence are in
-`contracts/dsh/support-matrix.json`. `0.2.5` keeps the 0.3.0-rc.1 family and drops
-none, so every previously declared host stays exact-certified. `engines.dsh` is the reviewed installability range:
+The plugin ships one exact adapter per formally certified DSH build; the current
+matrix declares **ten** host adapters (`0.2.1-rc.2` through `0.3.0-rc.2`). The
+exact builds and their acceptance evidence are in
+`contracts/dsh/support-matrix.json`. `0.2.6` adds `0.3.0-rc.2` and drops none, so
+every previously declared host stays exact-certified. `engines.dsh` is the
+reviewed installability range:
 
 ```text
 >=0.2.1-rc.2 <0.4.0
 ```
 
-A host inside that range but absent from the exact registry installs but fails
-closed before adapter selection; there is no compatibility fallback. Exact
-certification is proven by a frozen contract snapshot and real host acceptance,
-not inferred from a version string alone.
+Runtime resolution checks exact adapters first. For an unknown newer build in a
+certified `major.minor` line, it reuses that line's newest certified adapter and
+records `gate.compatibility-fallback` (for example a future `0.3.0-rc.3` uses the
+`0.3.0-rc.2` adapter). Older uncertified builds, unknown lines and unreadable
+versions fail closed. Exact certification is still proven by a frozen contract
+snapshot and real host acceptance, not inferred from a version string alone.
 
 ## 2. Stable vs next-channel preview
 
@@ -35,8 +38,9 @@ not inferred from a version string alone.
 | `0.2.2-rc.3` | npm `next` / prerelease | Preview (Web + Desktop) |
 | `0.2.2-rc.5` | npm `latest` | Preview (Web + Desktop) |
 | `0.3.0-rc.1` | npm `next` / GitHub prerelease | Preview (Web + Desktop) |
+| `0.3.0-rc.2` | npm `latest` / GitHub prerelease | Preview (Web + Desktop) |
 
-This is the full nine-host matrix declared in `contracts/dsh/support-matrix.json`;
+This is the full ten-host matrix declared in `contracts/dsh/support-matrix.json`;
 `docs/verification.md` records which scopes are accepted for which Livery
 artifact. The distribution channel above is certification metadata for the exact
 build, not a promise that a prerelease version is the current channel head.
@@ -96,7 +100,7 @@ minimum sequence is:
    shared profile.
 5. **Run all declared scopes.** The release gate must re-run every previously
    declared scope plus the new one on the same exact candidate tarball (the
-   current matrix is 15 scopes: 8 Web + 7 Desktop across nine host adapters).
+   current matrix is 17 scopes: 9 Web + 8 Desktop across ten host adapters).
    Preserve the old evidence rather than replacing it with an unbound report;
    changing the adapter/matrix/package bytes invalidates every earlier acceptance
    run.
@@ -112,7 +116,7 @@ minimum sequence is:
 
 `contracts/dsh/<version>/contract.json` is the frozen source of truth for each
 shipped adapter's contract class hashes and capability facts; the current
-registry contains **nine** adapters. `src/generated/contract.ts` is regenerated
+registry contains **ten** adapters. `src/generated/contract.ts` is regenerated
 from the formal matrix and snapshots; tests assert that it is byte-reproducible.
 
 Adapters that share the same render-affecting token contract share a
@@ -123,16 +127,18 @@ token contracts.
 
 ## 5. Forward compatibility, declared precisely
 
-“Forward compatibility” here means **preserving every version already declared
-in the matrix while adding a new one**, not silently accepting unknown future
-versions. Exact certified builds remain the evidence authority. The `0.2.2`
-client is exact-certified only; in-range uncertified builds fail closed and there
-is no compatibility fallback. The single reviewed in-process transition is the
-Web stale-boot allowlist described in §2 — an exact previous-build entry, not a
+“Forward compatibility” here means two things: preserving every version already
+declared in the matrix while adding a new one, and allowing an unknown newer
+build inside a certified `major.minor` line to reuse that line's newest certified
+adapter (`gate.compatibility-fallback`). Exact certified builds remain the
+evidence authority and always take precedence. Older uncertified builds and
+unknown lines fail closed. The single reviewed in-process transition is the Web
+stale-boot allowlist described in §2 — an exact previous-build entry, not a
 range or a fallback.
 
-When upstream publishes a new DSH version, the correct action is a plugin release
-that adds a verified adapter for it, not a range that guesses compatibility. If a
+A new **major/minor** line (for example `0.4.x`) or a contract/API change still
+requires a new adapter, snapshot and evidence. A small upgrade inside a certified
+line does not. If a
 new release is only on npm `next`, ship it as preview compatibility with the
 channel caveat; promote it to stable only after the upstream GitHub tag and a
 fresh acceptance run.

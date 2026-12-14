@@ -6,7 +6,7 @@
  * adapter in `sourceAdapters` serves these exact CSS bytes and previews.
  * Source manifests: `liveries/<id>/manifest.json`.
  * 
- * compilerVersion: 0.2.5
+ * compilerVersion: 0.2.6
  * profiles: sha256:d2be3f5cfc144f4200185faa05cda85830d64a103eec6b8cf6262f22a4c43150, sha256:53e0ceb22a79f9f96cebdaa7250cb801a99ad5864dbe623afff96dba7abeb6ae, sha256:d79417c43791d0dc1ed795d6309001c66185eaef168d5521ea2a4de263602f05, sha256:b67980c9300f2eaa594180a91af0a4ea24821963bc43227c3dd87944a44a2b1a, sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c, sha256:5261f8acff0ab84417fc51a6d5c6b1b2b20fba0deee3560e49e8d4c8d613139e, sha256:5ce72e7e7775556b5c707db4d50d5697d8049a210711571b561c937045af4e04, sha256:0a58dee4f5c8d5669c976a02e8c2981bd04468a5d998af3e8c9354346c89be94, sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe
  * 
  * `liveries:check` fails the build if this file drifts from the manifests.
@@ -18,7 +18,7 @@ export type CatalogProfile = CatalogProfileData
 
 export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
   "sha256:0a58dee4f5c8d5669c976a02e8c2981bd04468a5d998af3e8c9354346c89be94": {
-    "compiledAt": "2026-12-14T22:13:46.000Z",
+    "compiledAt": "2026-07-25T11:33:59.000Z",
     "liveries": [
       {
         "audit": {
@@ -60322,10 +60322,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.2-rc.5"
     ],
-    "sourceHash": "sha256:c728d09aa4fdc59d82b6d75f3cd13174ffa86a9e8f7facec395a0f620cc0dc5f"
+    "sourceHash": "sha256:71d6f82717336badcf794f5038614d29ff1331dcf6adc129d0064855d344ee99"
   },
   "sha256:5261f8acff0ab84417fc51a6d5c6b1b2b20fba0deee3560e49e8d4c8d613139e": {
-    "compiledAt": "2026-08-11T04:54:13.000Z",
+    "compiledAt": "2026-08-19T09:19:12.000Z",
     "liveries": [
       {
         "audit": {
@@ -120629,10 +120629,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.2-rc.2"
     ],
-    "sourceHash": "sha256:e4964975c9b217d1b6bdbc5f4b36b6d34c320fe6d7983f1c04bac3b1376e0b75"
+    "sourceHash": "sha256:1f42f4103aae9e8f003d9b3843f04302b1bc7911b280b89323111365b4ee37ce"
   },
   "sha256:53e0ceb22a79f9f96cebdaa7250cb801a99ad5864dbe623afff96dba7abeb6ae": {
-    "compiledAt": "2026-09-03T21:42:52.000Z",
+    "compiledAt": "2026-05-31T22:39:42.000Z",
     "liveries": [
       {
         "audit": {
@@ -178404,10 +178404,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.1-rc.3"
     ],
-    "sourceHash": "sha256:6302a6dc5093f44fde86240341f3186b07211d9aa83b03b4efb9bffcb9bb8f2d"
+    "sourceHash": "sha256:8dc1162eb4deb01cebc2e0cbacc50463dd042ab56c10b67bfdcc054c7810b516"
   },
   "sha256:5ce72e7e7775556b5c707db4d50d5697d8049a210711571b561c937045af4e04": {
-    "compiledAt": "2026-07-13T02:44:27.000Z",
+    "compiledAt": "2026-10-23T14:11:20.000Z",
     "liveries": [
       {
         "audit": {
@@ -238711,10 +238711,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.2-rc.3"
     ],
-    "sourceHash": "sha256:fec0c08bda0a918ebe9d5499504c9b63fe16a16cb096e252834155b60d951a87"
+    "sourceHash": "sha256:fb857388f96694e36ccfa027b72d1beaeed745867d332ac0721a69d07c393ac4"
   },
   "sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c": {
-    "compiledAt": "2026-10-15T11:05:20.000Z",
+    "compiledAt": "2026-04-06T12:10:44.000Z",
     "liveries": [
       {
         "audit": {
@@ -297198,10 +297198,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.2-rc.1"
     ],
-    "sourceHash": "sha256:66fbd7709e4118369039eca8137c3d610ee377d3dceebcebf9d59b6437773dca"
+    "sourceHash": "sha256:47eb8ec4a42074295a82afca6e19db3580e3fb2afd57b44152e2809d26aac6b7"
   },
   "sha256:b67980c9300f2eaa594180a91af0a4ea24821963bc43227c3dd87944a44a2b1a": {
-    "compiledAt": "2026-08-02T10:37:55.000Z",
+    "compiledAt": "2026-05-17T16:47:24.000Z",
     "liveries": [
       {
         "audit": {
@@ -354973,10 +354973,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.1-rc.5"
     ],
-    "sourceHash": "sha256:1023010329e7501d8cfa7b2c02e3069c6c4c9c53fae889a2e3d52722ee4f37a4"
+    "sourceHash": "sha256:1742a21cb93b796c533baec46a768b27408ba754b8f3b0828be6e91c581fd46a"
   },
   "sha256:d2be3f5cfc144f4200185faa05cda85830d64a103eec6b8cf6262f22a4c43150": {
-    "compiledAt": "2026-02-04T07:42:07.000Z",
+    "compiledAt": "2026-02-04T20:28:20.000Z",
     "liveries": [
       {
         "audit": {
@@ -412748,10 +412748,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.1-rc.2"
     ],
-    "sourceHash": "sha256:d494facf5ed8e9a5f833cfadbc0c14ad52f4b3426bad18c48ca7eb1c5c1709db"
+    "sourceHash": "sha256:0993f464d00cc8bbf284f6ed290992ec9e32b43972049a0eaa18d87e80b9025c"
   },
   "sha256:d79417c43791d0dc1ed795d6309001c66185eaef168d5521ea2a4de263602f05": {
-    "compiledAt": "2026-03-23T16:03:42.000Z",
+    "compiledAt": "2026-10-31T20:30:05.000Z",
     "liveries": [
       {
         "audit": {
@@ -470523,10 +470523,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     "sourceAdapters": [
       "0.2.1-rc.4"
     ],
-    "sourceHash": "sha256:36ee80ded656648410d75a1757e28cd3e169987034be8968e16561eaa1d75154"
+    "sourceHash": "sha256:942e47cd66c87514b3bb9f7a8adb84e524b9108d3c1f019b4359f419bb572f57"
   },
   "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe": {
-    "compiledAt": "2026-10-10T10:06:04.000Z",
+    "compiledAt": "2026-06-17T16:56:59.000Z",
     "liveries": [
       {
         "audit": {
@@ -532984,9 +532984,10 @@ export const CATALOG_PROFILES: Readonly<Record<string, CatalogProfile>> = {
     ],
     "profileId": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe",
     "sourceAdapters": [
-      "0.3.0-rc.1"
+      "0.3.0-rc.1",
+      "0.3.0-rc.2"
     ],
-    "sourceHash": "sha256:3d9ac50cc5c85734c9efaf510f430b26ee5b3ae5487a2e7f4697d5d9182e0e3b"
+    "sourceHash": "sha256:bcd536db90fb179b085fd1fe64ec8b2a68e81ac503c9a75f36b05bb9a5dcf12f"
   }
 }
 

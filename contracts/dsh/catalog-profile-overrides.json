@@ -1,5 +1,72 @@
 {
   "schemaVersion": 2,
-  "note": "Reviewed catalog-profile reuse for 0.2.0 exact hosts. Identity fields are recomputed from frozen snapshots; v1 overrides are rejected.",
-  "overrides": []
+  "note": "Reviewed catalog-profile reuse for DSH 0.3.0-rc.2: loader/host/client API, token and layout contracts match 0.3.0-rc.1; only host-version identity differs. Reuse the certified 0.3.0-rc.1 profile.",
+  "overrides": [
+    {
+      "schemaVersion": 2,
+      "target": {
+        "profileIdentityVersion": 2,
+        "hostVersion": "0.3.0-rc.2",
+        "loaderAbiHash": "sha256:37fe2849dd5941521cb258957a67db6f70b4f5189f5b8507250b4a3a4d2608a1",
+        "hostApiHash": "sha256:1ce1640532781607b87af31de39b4d324deb237e1991ac30179c908cc0f36570",
+        "clientApiHash": "sha256:d4685a9a85e7181a986e6f81be85830d0e27b17d6e75d51aab0850b27b88f2c8",
+        "tokenHash": "sha256:48d91d38bfeac2eef5f72122b2bc00f2345de7e6225892e80eba5cdff814df36",
+        "layoutHash": "sha256:1596d267494853b74d2e269e7385d6c2db502f7757d7f7027ef5bbe8a8142347",
+        "compilerVersion": "0.2.1",
+        "clientSlotHash": "sha256:9d01925d56110b23e177fb4b25215cbc832294c68d4ecfa06d4e0ace905dfad3",
+        "grammar": {
+          "catalog": 2,
+          "presentation": 2,
+          "decoration": 1,
+          "preview": 1,
+          "parameterSchema": 1
+        },
+        "capabilityVector": [
+          "fontRoleHooks",
+          "hostFontFamily",
+          "surfaceMaterial",
+          "themeCss"
+        ],
+        "catalogProfile": "sha256:69330b5d3db7fb90be6a858a24d3d48bf8a461af98450ddd5f3d36451e3c4f71"
+      },
+      "provider": {
+        "profileIdentityVersion": 2,
+        "hostVersion": "0.3.0-rc.1",
+        "loaderAbiHash": "sha256:37fe2849dd5941521cb258957a67db6f70b4f5189f5b8507250b4a3a4d2608a1",
+        "hostApiHash": "sha256:1ce1640532781607b87af31de39b4d324deb237e1991ac30179c908cc0f36570",
+        "clientApiHash": "sha256:d4685a9a85e7181a986e6f81be85830d0e27b17d6e75d51aab0850b27b88f2c8",
+        "tokenHash": "sha256:48d91d38bfeac2eef5f72122b2bc00f2345de7e6225892e80eba5cdff814df36",
+        "layoutHash": "sha256:1596d267494853b74d2e269e7385d6c2db502f7757d7f7027ef5bbe8a8142347",
+        "compilerVersion": "0.2.1",
+        "clientSlotHash": "sha256:9d01925d56110b23e177fb4b25215cbc832294c68d4ecfa06d4e0ace905dfad3",
+        "grammar": {
+          "catalog": 2,
+          "presentation": 2,
+          "decoration": 1,
+          "preview": 1,
+          "parameterSchema": 1
+        },
+        "capabilityVector": [
+          "fontRoleHooks",
+          "hostFontFamily",
+          "surfaceMaterial",
+          "themeCss"
+        ],
+        "catalogProfile": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe"
+      },
+      "effectiveCatalogProfile": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe",
+      "compatibility": {
+        "tokenChanges": [],
+        "layoutChanges": [
+          {
+            "kind": "value-only",
+            "name": "evidence"
+          }
+        ],
+        "addedCapabilities": [],
+        "removedCapabilities": [],
+        "diffHash": "sha256:b05ae0fec5c7d8448b12d656c3f7d9dd1238339f1cb610908f2221b83619c08e"
+      }
+    }
+  ]
 }

@@ -60,5 +60,11 @@ export const ADAPTER_IDENTITIES: readonly AdapterIdentity[] = [
     "adapterId": "dsh-0.3.0-rc.1-r1",
     "contractHash": "sha256:950b018a93175540621e44482e745d5940a50a0f06ea82fa5847107339829092",
     "catalogProfile": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe"
+  },
+  {
+    "hostVersion": "0.3.0-rc.2",
+    "adapterId": "dsh-0.3.0-rc.2-r1",
+    "contractHash": "sha256:3e51d59a455c87d5b461c85b7c9c05fc9f6e90a74b5d058e47c7f5d2c05bc364",
+    "catalogProfile": "sha256:de83c2208cc202a6d2b0bfb1651ab4dec98324c40021d1311f6ce28d8122ddbe"
   }
 ]
