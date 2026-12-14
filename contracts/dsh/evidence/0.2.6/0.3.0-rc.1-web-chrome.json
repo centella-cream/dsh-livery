@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "commit": "3fbcb6f8cd9f82ee23deaf2ff6bdc9d1f7efc1f0",
+  "commit": "949a612bd53d0316c30e5afb381257218c02cf66",
   "packageVersion": "0.2.6",
   "tarballSha256": "4b16b7e10658665e8e79135b22085103dc2c57c30012fbd40f56379b331d30cc",
   "tarballBytes": 4009331,
-  "generatedAt": "2026-12-14T15:45:43.764Z",
+  "generatedAt": "2026-12-14T16:45:15.220Z",
   "scope": {
     "hostVersion": "0.3.0-rc.1",
     "profile": "web",
@@ -196,7 +196,7 @@
   "runs": [
     {
       "id": "0.3.0-rc.1-web",
-      "commit": "29c93152ec7f1e9861a356621b09a399948ef83d",
+      "commit": "949a612bd53d0316c30e5afb381257218c02cf66",
       "hostVersion": "0.3.0-rc.1",
       "adapterId": "dsh-0.3.0-rc.1-r1",
       "tarballSha256": "4b16b7e10658665e8e79135b22085103dc2c57c30012fbd40f56379b331d30cc",
@@ -208,9 +208,9 @@
         "total": 322
       },
       "probe": "contracts/dsh/evidence/0.2.6/probes/0.3.0-rc.1-web.json",
-      "probeSha256": "4c03ab666cd29674380f7ca9e0824474ca43055bef34fd478530b1e1f1534d7e",
+      "probeSha256": "e4baa62452f4dda0e807f80f735622c73bc581f3f4dac04e839a2f9eb7eb93da",
       "report": "contracts/dsh/evidence/0.2.6/reports/0.3.0-rc.1-web.md",
-      "reportSha256": "6fc158374861369c4bf845d7116eeeb76aabecdd23bdb726bbf47abb15425103"
+      "reportSha256": "071d917e6eda03c9e97d84572ec35bb48bfd65925f44d992844b8b9533ea5638"
     }
   ]
 }
