@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "commit": "fde40f9455f8c807cdc7d5da110282d117c0b068",
+  "packageVersion": "0.2.5",
+  "tarballSha256": "9e536cd73bb4d9d8e8ba8e2823d23c34b5f2c890c1f04f2552edac5341d8a861",
+  "tarballBytes": 3990602,
+  "generatedAt": "2026-12-14T04:30:46.004Z",
+  "scope": {
+    "hostVersion": "0.2.2-rc.1",
+    "profile": "desktop",
+    "platform": "macos",
+    "browserVersion": "152.0.7977.130"
+  },
+  "target": {
+    "scope": {
+      "hostVersion": "0.2.2-rc.1",
+      "profile": "desktop",
+      "platform": "macos",
+      "browser": "chrome",
+      "browserVersion": "152.0.7977.130"
+    },
+    "certification": {
+      "claimTier": "preview",
+      "distributionChannel": "latest",
+      "certifiedBrowserVersions": [
+        "156.0.8078.48",
+        "152.0.7977.130"
+      ],
+      "certifiedRuntimeVersions": [
+        "22.23.1",
+        "24.21.0"
+      ],
+      "upstream": {
+        "githubTag": "dsh-v0.2.2-rc.1",
+        "npmVersion": "0.2.2-rc.1"
+      }
+    }
+  },
+  "criticalChecks": [
+    {
+      "id": "desktop.official-install",
+      "status": "pass",
+      "title": "official rc.3 plugin-manager install accepts the package with no version exemption"
+    },
+    {
+      "id": "desktop.certified-runtime",
+      "status": "pass",
+      "title": "app-bundled CLI reports a certified host version"
+    },
+    {
+      "id": "desktop.renderer-launches",
+      "status": "pass",
+      "title": "real Electron renderer launches under the isolated app runtime"
+    },
+    {
+      "id": "desktop.boot-graph-row",
+      "status": "pass",
+      "title": "boot graph lists the dsh-livery client module"
+    },
+    {
+      "id": "desktop.apply-persists",
+      "status": "pass",
+      "title": "apply writes exactly one livery config mutation into the isolated desktop profile patch"
+    },
+    {
+      "id": "desktop.position-remote",
+      "status": "pass",
+      "title": "desktop renderer applies the nine-grid focal position to remote wallpaper and persists state-v2 position"
+    },
+    {
+      "id": "desktop.reduced-transparency",
+      "status": "pass",
+      "title": "desktop renderer removes translucent card glass under prefers-reduced-transparency:reduce"
+    },
+    {
+      "id": "desktop.floating-surfaces",
+      "status": "pass",
+      "title": "desktop host floating surfaces stay opaque above wallpaper"
+    },
+    {
+      "id": "desktop.restore-stock",
+      "status": "pass",
+      "title": "restore stock removes the livery from the desktop renderer"
+    },
+    {
+      "id": "desktop.matrix-consistency",
+      "status": "pass",
+      "title": "desktop report claims do not exceed the support matrix desktop.macos status"
+    },
+    {
+      "id": "desktop.sidebar-path",
+      "status": "pass",
+      "title": "desktop sidebar path and computed alpha match the frost remaining ratio"
+    }
+  ],
+  "auditEnvelopes": [
+    {
+      "path": "contracts/dsh/evidence/0.2.5/audit-envelopes/sha256:78b5b7bb57f333aa61a40f523927e364be7e47aac2f5cb86aefba48a1c55560c-audit-envelope.json",
+      "sha256": "0571eb580703085ab9c71287d5d582b8d1e23c06bda34688af6314aca765d845"
+    }
+  ],
+  "runs": [
+    {
+      "id": "0.2.2-rc.1-desktop",
+      "commit": "fde40f9455f8c807cdc7d5da110282d117c0b068",
+      "hostVersion": "0.2.2-rc.1",
+      "adapterId": "dsh-0.2.2-rc.1-r1",
+      "tarballSha256": "9e536cd73bb4d9d8e8ba8e2823d23c34b5f2c890c1f04f2552edac5341d8a861",
+      "summary": {
+        "pass": 35,
+        "fail": 0,
+        "skip": 2,
+        "warn": 0,
+        "total": 37
+      },
+      "probe": "contracts/dsh/evidence/0.2.5/probes/0.2.2-rc.1-desktop.json",
+      "probeSha256": "c0fc2e6d40d202ddcc5e6c85b841acdc1dcde1b65173520ce13a04679f7bf874",
+      "report": "contracts/dsh/evidence/0.2.5/reports/0.2.2-rc.1-desktop.md",
+      "reportSha256": "cc41c6d6bdfe2c339d0e1f012c05787331e49d8eeab480c952ead0d02b93ddd4"
+    }
+  ]
+}
