@@ -1,12 +1,12 @@
 # Verification
 
-## Release `0.2.5` (release candidate)
+## Release `0.2.5` (current)
 
 The `0.2.5` artifact is `dsh-livery-0.2.5.tgz`. Its exact sha256, byte size, file
 count and run commit are recorded in every committed evidence file under
 `contracts/dsh/evidence/0.2.5/`.
 
-`0.2.5` is an online-wallpaper bug-fix release candidate and keeps the same 15 declared
+`0.2.5` is an online-wallpaper bug-fix release and keeps the same 15 declared
 scopes (8 Web + 7 Desktop) and exact evidence. The final artifact is installed from the exact tarball
 through the official plugin-manager path and probed on all of them:
 

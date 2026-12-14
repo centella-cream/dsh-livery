@@ -10,8 +10,8 @@
 DeepSeek Harness 的视觉层插件：**28 套精选风格**、带访问门禁的在线图片与虚化/磨砂效果的壁纸
 工作室，以及视觉风格画廊。它以插件形式提供视觉层，**不接管宿主主题**。
 
-> **发布状态：`0.2.5` 是发布候选（本地安装验证完成，尚未发布）。**
-> `0.2.4` 仍是当前已发布版本。`0.2.5` 的正式验收尚未完成，请勿当作已发布版本。
+> **发布状态：`0.2.5` 是当前版本（2026-12-14）。**
+> 制品为 `dsh-livery@0.2.5`；15 个声明 scope 与 `0.2.4 → 0.2.5` Web 进程内更新转换均已绑定验收证据。
 > **稳定认证：** DSH `0.2.1-rc.2` + Web Profile，DSH `0.2.1-rc.3` + macOS Desktop。
 > **预览：** DSH `0.2.1-rc.4` Web、DSH `0.2.1-rc.5` Web/Desktop、DSH `0.2.2-rc.1`
 > Web/Desktop、DSH `0.2.2-rc.2` Web/Desktop、DSH `0.2.2-rc.3` Web/Desktop、DSH `0.2.2-rc.5`
@@ -158,19 +158,19 @@ Dock/rightbar 和系统级 DPI 由宿主负责，不在插件认证范围内。�
 
 ## 安装
 
-npm 最新发布版：[`dsh-livery@0.2.4`](https://www.npmjs.com/package/dsh-livery)。
+npm 最新发布版：[`dsh-livery@0.2.5`](https://www.npmjs.com/package/dsh-livery)。
 
 ### Web Profile
 
 ```bash
-dsh plugin --profile web add dsh-livery@0.2.4
+dsh plugin --profile web add dsh-livery@0.2.5
 dsh web
 ```
 
 ### Desktop app
 
 ```bash
-dsh plugin --profile desktop add dsh-livery@0.2.4
+dsh plugin --profile desktop add dsh-livery@0.2.5
 ```
 
 包变化后重启 App。也可以在 **设置 → 插件** 中按包名安装。
@@ -180,12 +180,12 @@ sha256。不要安装未校验的 tarball。
 
 ## 验收
 
-`0.2.4` 制品已在全部 15 个 Web/Desktop scope 上完成隔离全量验收：
+`0.2.5` 制品已在全部 15 个 Web/Desktop scope 上完成隔离全量验收：
 Web `0.2.1-rc.2`、`0.2.1-rc.4`、`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1`
 与 Desktop `0.2.1-rc.3`、`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1`，
-每个 scope 均为 **0 失败**。同时通过运行中的宿主插件管理器完成真实的 `0.2.3 → 0.2.4`
+每个 scope 均为 **0 失败**。同时通过运行中的宿主插件管理器完成真实的 `0.2.4 → 0.2.5`
 Web 更新验收：无页面重载、观察到 stale startup frame、catalog 重新采用、manager outcome
-为 `applied`。证据绑定在 `contracts/dsh/evidence/0.2.4/`。范围、精确计数、制品 sha256 和
+为 `applied`。证据绑定在 `contracts/dsh/evidence/0.2.5/`。范围、精确计数、制品 sha256 和
 已知限制见 [docs/verification.md](docs/verification.md)。
 
 发布门禁包括 `tsc`、完整测试、token/对比度/CSS 审计、loader ABI、支持矩阵/release

@@ -11,8 +11,9 @@ A visual layer for DeepSeek Harness: **28 curated styles**, a wallpaper studio w
 access-gated online images and blur/frost effects, and a style gallery. It is a
 plugin, not a host theme takeover.
 
-> **Release status: `0.2.5` is a release candidate (local install verification complete; not yet published).**
-> `0.2.4` remains the current published release. Formal acceptance for `0.2.5` is pending; do not treat it as published yet.
+> **Release status: `0.2.5` is the current release (2026-12-14).**
+> The artifact is `dsh-livery@0.2.5`; all 15 declared scopes and the
+> `0.2.4 → 0.2.5` Web in-process update transition have acceptance evidence.
 > **Stable certified:** DSH `0.2.1-rc.2` + Web Profile, and DSH `0.2.1-rc.3` +
 > macOS Desktop. **Preview:** DSH `0.2.1-rc.4` Web, DSH `0.2.1-rc.5` Web/Desktop,
 > DSH `0.2.2-rc.1` Web/Desktop, DSH `0.2.2-rc.2` Web/Desktop, DSH `0.2.2-rc.3`
@@ -242,19 +243,19 @@ outside plugin certification. Full policy: [docs/design/multi-version.md](docs/d
 
 ## Install
 
-Latest published package: [`dsh-livery@0.2.4`](https://www.npmjs.com/package/dsh-livery).
+Latest published package: [`dsh-livery@0.2.5`](https://www.npmjs.com/package/dsh-livery).
 
 ### Web Profile
 
 ```bash
-dsh plugin --profile web add dsh-livery@0.2.4
+dsh plugin --profile web add dsh-livery@0.2.5
 dsh web
 ```
 
 ### Desktop app
 
 ```bash
-dsh plugin --profile desktop add dsh-livery@0.2.4
+dsh plugin --profile desktop add dsh-livery@0.2.5
 ```
 
 Restart the app after the package changes. You can also install by package name
@@ -265,15 +266,15 @@ tarball after verifying its published sha256. Never install an unverified tarbal
 
 ## Verification
 
-The `0.2.4` artifact passed full isolated acceptance on all 15 Web/Desktop
+The `0.2.5` artifact passed full isolated acceptance on all 15 Web/Desktop
 scopes: Web `0.2.1-rc.2`, `0.2.1-rc.4`, `0.2.1-rc.5`, `0.2.2-rc.1`,
 `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.3.0-rc.1`, and Desktop
 `0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`,
 `0.2.2-rc.5`, `0.3.0-rc.1`, with **zero failed checks** in every scope. A real
-`0.2.3 → 0.2.4` Web update was also accepted through the running Host's plugin
+`0.2.4 → 0.2.5` Web update was also accepted through the running Host's plugin
 manager: no page reload, stale startup frame observed, catalog re-adopted and
 manager outcome `applied`. Evidence is bound under
-`contracts/dsh/evidence/0.2.4/`. Scope, exact counts,
+`contracts/dsh/evidence/0.2.5/`. Scope, exact counts,
 artifact sha256 and limitations: [docs/verification.md](docs/verification.md).
 
 Release gates include `tsc`, the full test suite, token/contrast/CSS audits,

@@ -1,6 +1,7 @@
 # Multi-version policy
 
-**Status:** current policy for published DSH Livery `0.2.4`; `0.2.5` is a release candidate. Current baseline is `0.2.4`. The previous baselines are `dsh-livery@0.2.3` and `0.2.1`. This page replaces the earlier compatibility-range/compat-mode proposal, which
+**Status (0.2.5):** current policy for the released DSH Livery `0.2.5`
+artifact. The previous baselines are `dsh-livery@0.2.3` and `0.2.1`. This page replaces the earlier compatibility-range/compat-mode proposal, which
 was removed and is archived under
 [`docs/archive/`](https://github.com/centella-cream/dsh-livery/tree/main/docs/archive).
 

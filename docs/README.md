@@ -1,15 +1,15 @@
 # Documentation
 
-**`0.2.5` is a release candidate (not yet published); `0.2.4` is the current published release.** The authoritative
+**`0.2.5` is the current release (`dsh-livery@0.2.5`).** The authoritative
 support policy is `contracts/dsh/support-matrix.json`; the exact accepted artifact
 and probe evidence are recorded in `contracts/dsh/evidence/0.2.5/` and
 `docs/verification.md`.
 
-`0.2.5` is a bug-fix release candidate for online wallpapers: random/refresh rotation,
+`0.2.5` is a bug-fix release for online wallpapers: random/refresh rotation,
 usable-result filtering and working HD display. It keeps the same 15 scopes
 (8 Web + 7 Desktop) and the `0.2.4 → 0.2.5` Web update transition.
 
-## Livery 0.2.5 candidate scope
+## Livery 0.2.5 acceptance scope
 
 This table records the DSH host builds against which the **`0.2.5` artifact** was
 accepted against the formal support policy (see

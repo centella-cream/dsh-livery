@@ -7,9 +7,9 @@ support; `0.1.2` added the latest-DSH preview and fixed wallpaper UI/layering;
 Earlier development rounds used temporary internal version numbers for evidence
 packaging; they are folded into the `0.1.0` entry.
 
-## [0.2.5] — release candidate (not published)
+## [0.2.5] — 2026-12-14
 
-`0.2.5` is a bug-fix release candidate for the online wallpaper studio. It is not published yet; `0.2.4` remains current.
+`0.2.5` is a bug-fix release for the online wallpaper studio.
 
 ### Fixed
 

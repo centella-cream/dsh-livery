@@ -1,6 +1,6 @@
-# DSH compatibility architecture (0.2.4)
+# DSH compatibility architecture (0.2.5)
 
-Status: current for the published DSH Livery `0.2.4` artifact; `0.2.5` is a release candidate. The previous
+Status: current for the released DSH Livery `0.2.5` artifact. The previous
 compatibility model is retained below only as context.
 
 ## Why the old model broke
