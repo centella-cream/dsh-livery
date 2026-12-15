@@ -43,6 +43,7 @@ These are ten host adapters and 17 scopes (9 Web + 8 Desktop).
 - **[Compatibility architecture](design/compatibility.md)** — exact evidence, shared catalog profiles and reviewed fallback boundaries.
 - **[Multi-version policy](design/multi-version.md)** — API compatibility range, exact evidence, stable
   vs next-preview rules, how to add a DSH release without dropping older ones.
+- **[Release process](design/release-process.md)** — DSH upgrade decision tree, candidate freeze order, acceptance harness rules and the 0.2.6 lessons now enforced by release gates.
 - **[Style system](design/style-system.md)** — the 28 styles across palette,
   typography, shape, material and type scale.
 - **[Host contrast audit](design/host-contrast-audit.md)** — host-component token pairs checked against the stock host, with the badge/send/error regressions fixed for 0.3.0 and the 0.2.4/0.2.5/0.2.6 line.

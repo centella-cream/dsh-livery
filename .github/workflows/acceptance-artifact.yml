@@ -3,6 +3,16 @@ name: acceptance-artifact
 # Immutable producer for the exact candidate consumed by the tag/release
 # workflow. Run this on the product/evidence commit, record the run id in the
 # repository variable LIVERY_ACCEPTANCE_RUN_ID, and never rebuild during release.
+#
+# Release-order invariants (0.2.6 lesson):
+# - this workflow must run at the evidence commit: product, docs, matrix and the
+#   acceptance harness are already frozen there;
+# - every formal-matrix entry must be `released` (release-check blocks
+#   `g6-approved`), because the matrix is packaged bytes;
+# - the probe/evidence run commit must match this commit (or differ only by
+#   `contracts/dsh/evidence/` bookkeeping); never edit harness/docs/matrix after
+#   acceptance without rebuilding and rerunning every scope;
+# - the produced tarball sha256 must equal the accepted candidate sha256.
 on:
   workflow_dispatch:
     inputs:

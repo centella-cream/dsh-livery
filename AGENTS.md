@@ -13,6 +13,7 @@ ticket disagree, ask the Lead before weakening it.
 - Generated adapter registry: `src/generated/contract.ts` (never hand-edit)
 - Release mechanics: `.github/workflows/release.yml`, `scripts/release-check.mjs`,
   `scripts/release-evidence.mjs`, `scripts/prepublish-check.mjs`
+- Release order lessons and freeze checklist: `docs/design/release-process.md`
 
 ## 2. DSH version compatibility
 
@@ -26,13 +27,30 @@ ticket disagree, ask the Lead before weakening it.
   version (e.g. `0.3.0-rc.3` → the `0.3.0-rc.2` adapter); this records
   `gate.compatibility-fallback` in diagnostics. Older uncertified builds,
   unknown lines and unreadable versions still fail closed.
+- **Compatibility fallback is a product invariant.** It existed since 0.1.8, was
+  silently dropped in the 0.2.0 catalog rewrite, and 0.2.4/0.2.5 then required an
+  adapter release for every DSH rc. Do not delete or bypass the same-minor
+  fallback during refactors. Keep tests for: future same-minor rc (`0.3.0-rc.3`),
+  future patch (`0.3.1`), older unknown (`0.3.0-rc.0`), and unknown line (`0.4.0`).
+- **Do not add an exact adapter for every DSH patch.** Extract the contract and
+  run `contract:diff` first. If loader/host/client/token/layout contracts match an
+  existing certified profile, reuse the profile through a reviewed override and
+  rely on same-minor fallback for later builds; add an exact entry only for the
+  new base version (or when the API/contract actually changes).
 - Every exact-certified adapter needs a frozen `contracts/dsh/<version>/` snapshot
   and a matching matrix entry. Do not add a version by editing only `engines.dsh`.
 - Catalog profiles may be shared across API-compatible builds only through
   `contracts/dsh/catalog-profile-overrides.json` with a reviewed v2 document,
   matching loader/host/client API hashes, recomputed provider profile and a
   structured compatibility diff. Do not add a full profile just because a token
-  contract added unused tokens.
+  contract added unused tokens. **Every generator that emits adapter identities
+  must consume the same override map** (`contract.ts` and
+  `adapter-identities.ts`); a host/client profile mismatch is a broken catalog
+  handshake, not a minor cosmetic difference. Keep a parity test.
+- Contract extractors are part of the compatibility contract. When a host moves
+  a type or slot declaration, update the extractor to verify the canonical
+  contract and re-run `contract:diff`; never delete the assertion just to make a
+  snapshot pass.
 - Stable/preview claims and `contracts/dsh/evidence/` remain bound to exact host
   versions and exact artifact bytes.
 
@@ -91,9 +109,28 @@ Installability does not imply runtime support.
   app with an isolated app home/user-data dir.
 - Record exact sha256/bytes/commit/version/adapter identity in evidence. Reports
   must be sanitized (no absolute home paths, no tokens, no local usernames).
+- **Freeze the harness before acceptance.** Commit every probe/harness change
+  before the acceptance runs; all runs that feed one evidence set must execute on
+  one commit with no later probe/script edits. `release-evidence` rejects evidence
+  when anything outside `contracts/dsh/evidence/` changed after the run commit.
+  If the harness needs a fix, make the fix first, then rerun the affected scopes
+  at the committed baseline.
+- **UI overlays and first-run prompts are harness bugs, not product failures.**
+  Dismiss onboarding/update modals and retry navigation before recording a skip;
+  a required check may never be skipped because a modal mask intercepted a click.
+  Similarly, handle known transient screenshot/font/cache waits explicitly, not
+  by weakening assertions.
+- **Flaky infrastructure is not a passing test.** A Vitest worker RPC timeout
+  (`onTaskUpdate`) is an infrastructure failure: rerun and require all tests to
+  pass; never bypass the suite or publish from a failed producer run.
 - Any change to the packaged artifact, matrix or evidence inputs invalidates all
   previous evidence; rebuild and reaccept. Evidence must bind the final bytes, not
   an earlier candidate.
+- **Local install and live UI verification happen before publishing**, not after:
+  install the exact candidate into the workstation profile, restart/reload, and
+  exercise the changed behavior with real network/UI. Host hot reload is not a
+  guarantee; never claim HMR worked unless the acceptance evidence proves the
+  in-process transition and the actual app was verified.
 
 ## 4. UI behavior and visual verification
 
@@ -119,6 +156,29 @@ Installability does not imply runtime support.
 - Build deterministically from a clean commit. Do not embed local runtime
   versions, timestamps, absolute paths or environment details in shipped bytes.
   `.github/workflows/release.yml` pins Node for artifact reproducibility.
+- **Candidate freeze order (0.2.6 lesson).** Finalize code, docs, matrix and
+  harness before building the candidate:
+  1. Add new matrix entries as **`released`** with the planned evidence paths;
+     `g6-approved` is only an intermediate adapter-generation state and must never
+     be used to build a release/acceptance candidate. `release-check` blocks it.
+  2. Freeze README/CHANGELOG/SECURITY/docs, matrix, generated files and all
+     harness/probe scripts in one clean commit; build the acceptance candidate
+     from that commit and record its sha256/bytes.
+  3. Run every declared scope plus the update transition at that exact commit and
+     harness; emit evidence; commit evidence; run producer at the evidence commit
+     and verify its built sha256 equals the accepted candidate. The release tag
+     may follow with evidence bookkeeping commits only.
+  4. After acceptance, only `contracts/dsh/evidence/` may change until tagging.
+     Any docs/matrix/probe/script/product edit invalidates the candidate: rebuild,
+     rerun **all** scopes, and regenerate evidence. Never patch a candidate or
+     probe to make a gate pass.
+  5. `release-check` refuses a dirty worktree outside evidence bookkeeping and any
+     non-`released` matrix entry; `release-evidence` refuses harness drift;
+     `prepublish-check` requires full evidence coverage.
+- **Post-release lessons/docs commits are separate.** Do not fold post-release
+  process documentation into the published artifact or evidence. If an already
+  published release is affected, a new version is required; otherwise commit the
+  lesson separately without bumping/publishing.
 - The release workflow must download and publish the exact accepted tarball; it
   must not rebuild between acceptance and publish.
 - Verify the exact npm artifact bytes after publish. The npm tarball sha256 must
@@ -152,6 +212,17 @@ Installability does not imply runtime support.
   unique isolated homes and run suites serially.
 - Matrix/adapter/package metadata changes alter the tarball. Reaccept after them;
   never reuse evidence from an earlier candidate.
+- `g6-approved` is not a release-candidate state. Promoting it after acceptance
+  changes the packaged matrix bytes and forces a rebuild plus full reacceptance.
+- Do not fix a failing scope by editing probes/evidence or by clearing only the
+  failed output; fix the harness at a committed baseline and rerun, or fix the
+  product and rerun all scopes.
+- When a new DSH version moves a slot/type declaration, fix the extractor's
+  canonical check, not the assertion; verify `contract:diff` and client identity
+  parity before accepting.
+- A modal/onboarding overlay that blocks a sidebar click is a harness regression
+  to fix with dismissal/retry; if a required detail check is skipped, the evidence
+  is invalid even when `fail=0`.
 - `layer-2` is used by host Modal/Settings surfaces. Keeping it out of frost is
   an accepted boundary; plugin cards retain glass through their private token.
 - Do not use the user's `dsh-charter` project as the product subject; it is only a

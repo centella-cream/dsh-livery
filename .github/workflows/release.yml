@@ -1,5 +1,12 @@
 name: release-candidate
 
+# Release-order invariants (0.2.6 lesson):
+# - tag only after acceptance evidence is committed and the producer run
+#   (`LIVERY_ACCEPTANCE_RUN_ID`) succeeds at the evidence commit;
+# - the tag may add only evidence bookkeeping after the run commit; any docs,
+#   matrix, harness or product change invalidates evidence;
+# - this workflow downloads and publishes the exact accepted tarball; it never
+#   rebuilds between acceptance and publish.
 on:
   push:
     tags: ['v*']

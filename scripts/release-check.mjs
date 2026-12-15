@@ -7,6 +7,16 @@
  * README links resolve inside the package, and prints the sha256 of the exact
  * artifact. It is wired into `prepublishOnly`; with the package marked private and
  * the gates failing, accidental publishing is blocked.
+ *
+ * Release-order guards learned from 0.2.6:
+ * - every formal-matrix entry must already be `released` (not `g6-approved`)
+ *   before a release/acceptance candidate is built, because the matrix is
+ *   packaged bytes and promoting it later forces a rebuild + full reacceptance;
+ * - the worktree must be clean apart from evidence bookkeeping, so docs, matrix,
+ *   harness or product edits cannot leak into a candidate or silently invalidate
+ *   acceptance;
+ * - the accepted tarball must be bound to evidence by `release-evidence` /
+ *   `prepublish-check`, and never rebuilt after acceptance.
  */
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -20,6 +30,33 @@ import { verifyProviderGate } from './verify-provider-gate.mjs'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const work = join(root, '.tmp', 'release-check')
 const rootPackage = readPackageJson()
+
+// ---- release-order guards (0.2.6) ----------------------------------------
+// The support matrix is shipped inside the tarball. Promoting a g6-approved
+// entry to released after acceptance changes the artifact bytes and invalidates
+// every probe. Require final status before building or verifying a candidate.
+const formalMatrixEarly = JSON.parse(readFileSync(join(root, 'contracts', 'dsh', 'support-matrix.json'), 'utf8'))
+const unreleased = formalMatrixEarly.entries.filter(entry => entry.status !== 'released')
+if (unreleased.length > 0) {
+  console.error(
+    `release-check: formal matrix entries must be released before building the release candidate: ${unreleased.map(entry => `${entry.hostVersion}(${entry.status})`).join(', ')}`,
+  )
+  process.exit(1)
+}
+// Docs, matrix, harness and product sources are candidate inputs and are frozen
+// by the acceptance run commit. Only evidence bookkeeping may be in flight here
+// (`release:prepare` binds newly emitted evidence before committing it).
+const gitStatus = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: root, encoding: 'utf8' })
+  .trim().split('\n').filter(Boolean)
+const dirtyInputs = gitStatus
+  .map(line => line.slice(3))
+  .filter(file => !file.startsWith('contracts/dsh/evidence/'))
+if (dirtyInputs.length > 0) {
+  console.error(
+    `release-check: worktree is dirty outside evidence bookkeeping; commit docs/matrix/harness/product before building or verifying: ${dirtyInputs.slice(0, 8).join(', ')}`,
+  )
+  process.exit(1)
+}
 
 // Repository-only proof artifacts: the provider gate decides which keyless
 // providers may ship, and the client-slot proof must match the consumed-slot
@@ -76,7 +113,7 @@ if (packageJson.name !== rootPackage.name || packageJson.version !== rootPackage
   process.exit(1)
 }
 // Narrow compatibility: engines.dsh must be the exact formal-matrix shipped set.
-const formalMatrix = JSON.parse(readFileSync(join(root, 'contracts', 'dsh', 'support-matrix.json'), 'utf8'))
+const formalMatrix = formalMatrixEarly
 const shippedVersions = formalMatrix.entries
   .filter(entry => entry.status === 'g6-approved' || entry.status === 'released')
   .map(entry => entry.hostVersion)
